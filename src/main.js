@@ -104,18 +104,37 @@ let stream = null;
 function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('cam').srcObject = null; $('cam-empty').hidden = false; $('btn-shutter').disabled = true; }
 async function startCam() {
   stopCam();
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
-    const video = $('cam');
-    video.srcObject = stream; video.classList.toggle('front', state.facing === 'user');
+  if (!navigator.mediaDevices?.getUserMedia) {
+    toast('这个内置浏览器没有摄像头接口，请用「上传照片」或「调起相机」');
+    return;
+  }
+  const video = $('cam');
+  const open = async constraints => {
+    const s = await navigator.mediaDevices.getUserMedia(constraints);
+    video.srcObject = s;
+    video.classList.toggle('front', state.facing === 'user');
     await video.play();
-    $('cam-empty').hidden = true; $('btn-shutter').disabled = false;
-  } catch (error) { toast(`镜头未能开启（${error.name === 'NotAllowedError' ? '没有权限' : error.message}），可改用「上传照片」`); }
+    if (video.readyState < 1) await new Promise(r => video.addEventListener('loadedmetadata', r, { once: true }));
+    return s;
+  };
+  try {
+    stream = await open({ video: { facingMode: { ideal: state.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+  } catch (first) {
+    try { stream = await open({ video: true, audio: false }); }
+    catch (error) {
+      const why = error.name === 'NotAllowedError' ? '相机权限被拒绝，请到系统设置里允许' : error.name === 'NotFoundError' ? '没有找到摄像头' : error.message;
+      toast(`镜头未能开启：${why}。可改用「上传照片」或「调起相机」`);
+      return;
+    }
+  }
+  $('cam-empty').hidden = true; $('btn-shutter').disabled = false;
 }
 $('btn-cam-start').addEventListener('click', startCam);
 $('cam-facing').addEventListener('change', e => { state.facing = e.target.value; if (stream) startCam(); });
 $('btn-shutter').addEventListener('click', () => {
-  const video = $('cam'), c = document.createElement('canvas');
+  const video = $('cam');
+  if (!video.videoWidth || !video.videoHeight) { toast('画面还没准备好，稍等一下再拍'); return; }
+  const c = document.createElement('canvas');
   c.width = video.videoWidth; c.height = video.videoHeight;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   if (state.facing === 'user') { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
@@ -123,15 +142,28 @@ $('btn-shutter').addEventListener('click', () => {
   acceptPhoto(fitImage(ctx.getImageData(0, 0, c.width, c.height), 1400));
 });
 async function fileToImage(file) {
-  let bmp;
-  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
-  catch { bmp = await createImageBitmap(file); }
-  const c = document.createElement('canvas');
-  c.width = bmp.width; c.height = bmp.height;
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(bmp, 0, 0);
-  return fitImage(ctx.getImageData(0, 0, c.width, c.height), 1400);
+  // 不用 createImageBitmap：iOS 的 WKWebView 对 File/HEIC 支持不稳，容易把 web 进程弄崩。
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.decoding = 'async';
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('这张照片解不开（可能是 HEIC 或文件损坏），换一张试试'));
+      img.src = url;
+    });
+    if (!img.naturalWidth || !img.naturalHeight) throw new Error('这张照片没有可用的画面');
+    const k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
+    return ctx.getImageData(0, 0, w, h);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 const onFile = async (input, fn) => { const f = input.files?.[0]; input.value = ''; if (!f) return; try { await fn(await fileToImage(f)); } catch (e) { toast('这张图读不出来：' + (e.message || e)); } };
 $('file-photo').addEventListener('change', e => onFile(e.target, acceptPhoto));
@@ -482,6 +514,7 @@ $('btn-export-home').addEventListener('click', async () => { await renderHome();
 (async () => {
   initFoil();
   await Promise.all(BUNDLED_FONTS.map(([family]) => document.fonts.load('24px ' + family).catch(() => {})));
+  if (new URLSearchParams(location.search).has('selftest')) runSelfTest();
   renderStyleGrid();
   await renderHome();
   setStep('home');
@@ -495,3 +528,51 @@ $('btn-export-home').addEventListener('click', async () => { await renderHome();
 })();
 // 调试钩子：控制台里可以看 window.artforge
 window.artforge = state;
+window.artforge.fileToImage = fileToImage;
+
+// 设备自检：在 iOS 壳里打开 ?selftest=1，把结果直接印在页面上。
+async function runSelfTest() {
+  const lines = [];
+  const add = (name, ok, extra = '') => lines.push(`${ok ? '✓' : '✗'} ${name}${extra ? ' · ' + extra : ''}`);
+  add('安全上下文', location.protocol === 'https:', location.origin);
+  add('navigator.mediaDevices', Boolean(navigator.mediaDevices), typeof navigator.mediaDevices?.getUserMedia);
+  add('createImageBitmap', typeof createImageBitmap === 'function');
+  add('WebGL2', Boolean(document.createElement('canvas').getContext('webgl2')));
+  add('canvas.toBlob', typeof HTMLCanvasElement.prototype.toBlob === 'function');
+  try {
+    // 造一张 JPEG，再走一遍 fileToImage（和用户上传照片完全同一条路）
+    const src = document.createElement('canvas');
+    src.width = 320; src.height = 240;
+    const g = src.getContext('2d');
+    g.fillStyle = '#c33'; g.fillRect(0, 0, 320, 240);
+    g.fillStyle = '#fff'; g.font = '28px system-ui'; g.fillText('SELFTEST', 60, 130);
+    const blob = await new Promise(r => src.toBlob(r, 'image/jpeg', 0.9));
+    add('canvas.toBlob 出图', Boolean(blob), blob ? Math.round(blob.size / 1024) + ' KB' : '');
+    const file = new File([blob], 'selftest.jpg', { type: 'image/jpeg' });
+    const img = await fileToImage(file);
+    add('fileToImage 解码', img.width === 320 && img.height === 240, `${img.width}×${img.height}`);
+    // 导出路径
+    const out = document.createElement('canvas');
+    out.width = 64; out.height = 64;
+    out.getContext('2d').drawImage(src, 0, 0, 64, 64);
+    const png = await new Promise(r => out.toBlob(r, 'image/png'));
+    add('PNG 导出', Boolean(png), png ? Math.round(png.size / 1024) + ' KB' : '');
+    // 相机能力（模拟器没有摄像头，这里预期是 NotAllowed/NotFound 才算接口正常）
+    if (navigator.mediaDevices?.getUserMedia) {
+      try {
+        const s = await navigator.mediaDevices.getUserMedia({ video: true });
+        s.getTracks().forEach(t => t.stop());
+        add('摄像头', true, '已获取视频流');
+      } catch (error) {
+        add('摄像头接口', ['NotFoundError', 'NotAllowedError', 'NotReadableError', 'OverconstrainedError'].includes(error.name), error.name);
+      }
+    } else add('摄像头接口', false, '缺少 getUserMedia');
+  } catch (error) {
+    add('自检异常', false, error.message);
+  }
+  const panel = document.createElement('pre');
+  panel.id = 'selftest';
+  panel.textContent = '设备自检\n' + lines.join('\n') + '\n\nUA: ' + navigator.userAgent;
+  panel.style.cssText = 'position:fixed;inset:12px 12px auto 12px;z-index:9999;margin:0;padding:16px;background:#0c0b10;color:#ececf2;border:1px solid #c9c8d4;border-radius:12px;font:13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:60vh;overflow:auto';
+  document.body.append(panel);
+}
