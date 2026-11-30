@@ -1,5 +1,6 @@
 // 古诗装置面板：白话 → 逐词挑选古语 → 成文 → 送到画面。
 // 引擎与词表原样取自寄怀（public/poem-device/），这里只负责界面。
+import { uid } from './uid.js';
 
 const EXAMPLES = ['今天我很累，只想一个人安静地待着。', '我想你，但不想回家。', '风吹过窗户，我想起了小时候。', '夜深了，城市的灯还亮着。'];
 const AUX = /^(了|着|过)$/u;
@@ -166,11 +167,11 @@ export async function mountPoemDevice(root, { onInsert }) {
   const applyCustom = remember => {
     const t = translation.tokens.find(t => t.id === activeId), text = $('pd-custom').value.trim();
     if (!t || !/^\p{Script=Han}{1,6}$/u.test(text)) { status.textContent = '词库只收一至六个汉字。'; return; }
-    const candidate = { id: `custom-${crypto.randomUUID()}`, text, meaning: `自行替换「${t.source}」`, note: '自写表达，不附会古籍出处。', custom: true, evidence: [] };
+    const candidate = { id: `custom-${uid()}`, text, meaning: `自行替换「${t.source}」`, note: '自写表达，不附会古籍出处。', custom: true, evidence: [] };
     t.candidates = t.candidates.filter(c => !c.custom).concat(candidate);
     delete t.deleted; t.selectedId = candidate.id;
     if (remember && !lexicon.some(e => e.aliases.includes(t.source))) {
-      const entry = { id: `user-${crypto.randomUUID()}`, aliases: [t.source], candidates: [{ text, meaning: '你为本机补充的对应；请按语境判断。', note: '本机自建词条，不附会古籍出处。', attestations: [] }] };
+      const entry = { id: `user-${uid()}`, aliases: [t.source], candidates: [{ text, meaning: '你为本机补充的对应；请按语境判断。', note: '本机自建词条，不附会古籍出处。', attestations: [] }] };
       lexicon.push(entry); saveUser(loadUser().concat(entry));
     }
     renderMap(); renderDetail();

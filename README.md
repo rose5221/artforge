@@ -10,7 +10,7 @@
 - iPad / iPhone 用 Safari 打开同一地址；「保存到相册」走系统分享面板。
 - 手机上预览固定在屏幕上半，参数面板在下面独立滚动；首页、底板、文字页都按竖屏重排过。
 
-**完整离线未签名 IPA（v1.3，107 MB）**：`build/ipa-full/artforge-offline-unsigned.ipa`（也在 Releases 里）。网页本体、88 MB 抠图模型、onnxruntime WASM、字体、古诗词表全部打进 App；App 内起一个只监听 `127.0.0.1` 的静态服务器，WKWebView 从 `http://127.0.0.1:41888/` 加载，不依赖外网。带相机授权回调（WKUIDelegate）与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选。装好后先在首页点「设备自检」，真机排查可用启动参数 `-selftest` / `-modeltest`。v1.2 的 28 KB 壳只加载线上地址，已被 v1.3 取代。
+**完整离线未签名 IPA（v1.4，107 MB）**：`build/ipa-full/artforge-offline-unsigned.ipa`（也在 Releases 里）。网页本体、88 MB 抠图模型、onnxruntime WASM、字体、古诗词表全部打进 App；App 内起一个只监听 `127.0.0.1` 的静态服务器，WKWebView 从 `http://127.0.0.1:41888/` 加载，不依赖外网。带相机授权回调（WKUIDelegate）与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选。装好后先在首页点「设备自检」，真机排查可用启动参数 `-selftest` / `-modeltest`。v1.2 / v1.3 的 28 KB 壳只加载线上地址，已被 v1.4 取代；v1.4 改用标准 Scene 生命周期，兼容 iOS 27。
 
 **本地运行（可多线程，抠图约 2 秒）**：
 
@@ -68,7 +68,7 @@ tests/e2e.mjs      全流程回归（含自动抠图）
 tests/pixel.mjs    像素流程 + 手机竖屏回归（不跑模型，约 10 秒）
 tests/pages.mjs    子路径部署回归（GitHub Pages /artforge/）
 tests/skin.mjs     镭射箔灯位回归
-ios/Artforge/       WKWebView 壳 + LocalServer.swift（包内 127.0.0.1 静态服务器）
+ios/Artforge/       WKWebView 壳 + SceneDelegate.swift + LocalServer.swift（包内 127.0.0.1 静态服务器）
 ```
 
 ## 验证

@@ -1,13 +1,13 @@
 // 底板工作台：fabric.js 负责选中、拖动、缩放、旋转、文字编辑；这里只管「工程数据 ↔ 画布对象」的来回。
 import * as fabric from 'fabric';
 import { renderTexture } from './textures.js';
+import { uid } from './uid.js';
 
 export const SHADOWS = {
   none: null,
   soft: { color: 'rgba(0,0,0,0.35)', blur: 36, offsetX: 10, offsetY: 26 },
   hard: { color: 'rgba(0,0,0,0.78)', blur: 0, offsetX: 16, offsetY: 16 },
 };
-const uid = () => crypto.randomUUID();
 const round = v => Math.round(v * 1000) / 1000;
 
 export function createBench(canvasEl, project, hooks = {}) {

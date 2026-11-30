@@ -1,5 +1,6 @@
 // 造物装置：拍摄 → 抠图 → 艺术装置 → 底板 → 排版 → 出图
 import { PIXEL_STYLE, PIXEL_PRESETS, defaults, applyPixel, applyPreset } from './pixel.js';
+import { uid } from './uid.js';
 import { TEXTURES, renderTexture } from './textures.js';
 import { createMask, paintLine, shiftEdge, featherMask, compose, trimTransparent, fitImage } from './cutout.js';
 import { autoCutout } from './segment.js';
@@ -93,7 +94,7 @@ async function removeProject(entry) {
 $('btn-new').addEventListener('click', () => {
   const [w, h] = $('new-ratio').value.split('x').map(Number);
   const d = new Date();
-  state.project = { id: crypto.randomUUID(), name: $('new-name').value.trim() || `作品 ${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`,
+  state.project = { id: uid(), name: $('new-name').value.trim() || `作品 ${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`,
     canvas: { w, h }, background: { type: 'texture', texture: 'paper', colorA: '#f6f1e7', colorB: '#6b7280', seed: 7 }, materials: [], items: [], createdAt: new Date().toISOString() };
   state.dirty = false;
   setStep('capture');
@@ -479,7 +480,7 @@ function pixelMaterialCanvas(target = 1280) {
 }
 $('btn-art-add').addEventListener('click', async () => {
   if (!state.pixelCanvas) return;
-  const material = { id: crypto.randomUUID(), name: `像素 ${state.project.materials.length + 1}`, styleId: 'pixel', params: { ...state.params }, art: pixelMaterialCanvas().toDataURL('image/png') };
+  const material = { id: uid(), name: `像素 ${state.project.materials.length + 1}`, styleId: 'pixel', params: { ...state.params }, art: pixelMaterialCanvas().toDataURL('image/png') };
   state.project.materials.push(material);
   await enterBench('bench', async () => { await state.bench.addMaterial(material); });
   renderMaterials(); switchTab('items'); toast('已加入底板，可拖动、缩放、旋转');

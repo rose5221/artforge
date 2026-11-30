@@ -2,6 +2,7 @@
 import { get, set, del, getMany } from 'idb-keyval';
 
 const INDEX = 'artforge:projects';
+const clone = typeof structuredClone === 'function' ? structuredClone : value => JSON.parse(JSON.stringify(value));
 const keyOf = id => `artforge:project:${id}`;
 
 export async function listProjects() {
@@ -12,7 +13,7 @@ export async function listProjects() {
 
 export async function saveProject(project, thumb) {
   project.updatedAt = new Date().toISOString();
-  await set(keyOf(project.id), structuredClone(project));
+  await set(keyOf(project.id), clone(project));
   const index = (await get(INDEX)) || [];
   const entry = { id: project.id, name: project.name, updatedAt: project.updatedAt, thumb, count: project.materials.length };
   const rest = index.filter(e => e.id !== project.id);
