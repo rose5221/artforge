@@ -9,7 +9,7 @@
 - 首次进入会下载约 88 MB 抠图模型（约 30–60 秒，之后走浏览器缓存），没有跨源隔离时自动退回单线程，抠图约 7 秒。
 - iPad / iPhone 用 Safari 打开同一地址；「保存到相册」走系统分享面板。
 
-**未签名 IPA**：`build/ipa/artforge-unsigned.ipa`（也在 Releases 里）。这是一个 WKWebView 壳，加载上面的在线地址，带相机权限与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选，用你自己的证书或 TrollStore 直接装。
+**未签名 IPA（v1.1）**：`build/ipa/artforge-unsigned.ipa`（也在 Releases 里）。WKWebView 壳，加载上面的在线地址，带相机授权回调（WKUIDelegate）与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选。装好后先在首页点「设备自检」，逐项确认相机、解码、导出是否可用。
 
 **本地运行（可多线程，抠图约 2 秒）**：
 
