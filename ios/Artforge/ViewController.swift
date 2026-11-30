@@ -30,7 +30,8 @@ final class ViewController: UIViewController, WKScriptMessageHandler, WKNavigati
 
     private var launchURL: URL {
         // 启动参数带 -selftest 时打开设备自检页，方便在真机上排查
-        if ProcessInfo.processInfo.arguments.contains("-selftest") {
+        let env = ProcessInfo.processInfo.environment["ARTFORGE_SELFTEST"] == "1"
+        if env || ProcessInfo.processInfo.arguments.contains("-selftest") {
             return URL(string: appURL.absoluteString + "?selftest=1") ?? appURL
         }
         return appURL
