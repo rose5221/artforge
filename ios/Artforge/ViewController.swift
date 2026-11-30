@@ -1,0 +1,57 @@
+import UIKit
+import WebKit
+import Photos
+
+final class ViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
+    private var webView: WKWebView!
+    private let appURL = URL(string: "https://rose5221.github.io/artforge/")!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .black
+        let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+        config.websiteDataStore = .default()
+        let controller = WKUserContentController()
+        controller.add(self, name: "saveImage")
+        config.userContentController = controller
+        webView = WKWebView(frame: view.bounds, configuration: config)
+        webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        webView.navigationDelegate = self
+        webView.allowsBackForwardNavigationGestures = true
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.isOpaque = false
+        webView.backgroundColor = .black
+        view.addSubview(webView)
+        load()
+    }
+
+    private func load() { webView.load(URLRequest(url: appURL)) }
+
+    // 网页「保存到相册」走这里：把 base64 PNG 写进系统相册。
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "saveImage",
+              let body = message.body as? [String: Any],
+              let encoded = body["data"] as? String,
+              let data = Data(base64Encoded: encoded),
+              let image = UIImage(data: data) else { return }
+        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+            guard status == .authorized || status == .limited else { return }
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetChangeRequest.creationRequestForAsset(from: image)
+            }) { done, _ in
+                DispatchQueue.main.async {
+                    self.webView.evaluateJavaScript("window.__nativeSaved && window.__nativeSaved(\(done))")
+                }
+            }
+        }
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        // 断网时两秒后重试，不把用户丢在黑屏里
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.load() }
+    }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+}

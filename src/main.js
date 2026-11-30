@@ -458,6 +458,17 @@ $('export-scale').addEventListener('change', async () => { await makeExport(); }
 $('btn-download').addEventListener('click', () => { if (!state.exportBlob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(state.exportBlob); a.download = `${state.project.name}.png`; a.click(); });
 $('btn-save-album').addEventListener('click', async () => {
   if (!state.exportBlob) return;
+  // 装在 iOS 壳里时走原生相册写入（网页里的分享面板存图不稳定）
+  const native = window.webkit?.messageHandlers?.saveImage;
+  if (native) {
+    toast('正在存入相册…');
+    const bytes = new Uint8Array(await state.exportBlob.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    window.__nativeSaved = ok => toast(ok ? '已存入相册' : '未能存入相册，请检查相册权限');
+    native.postMessage({ data: btoa(bin), name: `${state.project.name}.png` });
+    return;
+  }
   const file = new File([state.exportBlob], `${state.project.name}.png`, { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], title: state.project.name }); return; } catch (e) { if (e.name === 'AbortError') return; }
