@@ -1,0 +1,3951 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "attribution": {
+    "title": "中文维基词典 literary 义项复核反向扩展包",
+    "authors": "中文维基词典各词条贡献者；寄怀项目对所选释义作简体改写、反向别名审选及使用提示编写。",
+    "sourceName": "中文维基词典，经 Kaikki.org / Wiktextract 提取",
+    "sourceUrl": "https://zh.wiktionary.org/",
+    "datasetUrl": "https://kaikki.org/zhwiktionary/%E6%BC%A2%E8%AA%9E/tags/RY/literary/kaikki.org-dictionary-%E6%BC%A2%E8%AA%9E-tag-literary.jsonl",
+    "datasetFile": "open-dictionary-3d796d-kaikki-zh-literary-20261101.jsonl",
+    "datasetSha256": "58d9aa157fa86f44eeb35be4bc25253613f181f5da4dd89063c39e799e884920",
+    "datasetRecordCount": 2794,
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "手工选择160个可反向检索的独立literary义项，每条仅设一个经审选的白话别名；将释义转简并重写，另加语义与用法限制；候选保留原词或记录明确列出的非异体简体形式。",
+    "creditNotice": "原词及真实词条链接逐条列于dictionarySource；原文释义、源文件行号及义项索引逐条列于provenance。原作者贡献记录可在对应维基词典页面的历史记录中查阅。",
+    "reuseNotice": "本独立扩展包及其改写内容按CC BY-SA 4.0提供；再分发须保留合理署名与许可链接、说明改动，并依同一许可共享演绎材料。此声明不改变项目其他独立文件的许可。",
+    "selectionBoundary": "仅采用所选义项自身含literary标记、词性明确且没有外部词典合并来源疑点的独立释义；排除unknown、专名、方言义和异体指向。未复制例句、引文译文、音频或外部词典定义。",
+    "reviewBoundary": "依据已下载记录审查，不逐页联网抓取或追溯修订史。literary是来源的书面语标签，不保证所有候选均为先秦古语；本包只供字词选用，不作整句翻译或诗句推荐。",
+    "deduplicationBoundary": "已核对当前基础lexicon及grammar包的别名与候选，无精确重复；并行编写的life、feelings等包仍须在最终汇总时去重。"
+  },
+  "entries": [
+    {
+      "id": "wiktionary-7-0",
+      "aliases": [
+        "伪善者"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-7-0:0",
+          "text": "乡愿",
+          "meaning": "表面装作有德行、实际虚伪的人。",
+          "note": "贬称；不用于真诚善良的人，也不泛指乡间居民。",
+          "dictionarySource": {
+            "word": "鄉愿",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%84%89%E6%84%BF",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 7,
+        "sense": 0,
+        "originalGloss": "偽善者"
+      }
+    },
+    {
+      "id": "wiktionary-23-0",
+      "aliases": [
+        "十五岁"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-23-0:0",
+          "text": "志学之年",
+          "meaning": "指十五岁的年纪。",
+          "note": "传统年龄称谓；不表示任何年龄的开始求学，古今计龄方式须核对。",
+          "dictionarySource": {
+            "word": "志學之年",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BF%97%E5%AD%B8%E4%B9%8B%E5%B9%B4",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 23,
+        "sense": 0,
+        "originalGloss": "指人十五歲的年齡"
+      }
+    },
+    {
+      "id": "wiktionary-29-0",
+      "aliases": [
+        "小步走"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-29-0:0",
+          "text": "彳亍",
+          "meaning": "以小步缓行。",
+          "note": "选取行走义，不自动加入犹豫不决的心理。",
+          "dictionarySource": {
+            "word": "彳亍",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BD%B3%E4%BA%8D",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 29,
+        "sense": 0,
+        "originalGloss": "小步走"
+      }
+    },
+    {
+      "id": "wiktionary-54-0",
+      "aliases": [
+        "换衣服"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-54-0:0",
+          "text": "更衣",
+          "meaning": "换下原来穿着的衣服，另换衣服。",
+          "note": "限换衣，不取如厕的委婉用法。",
+          "dictionarySource": {
+            "word": "更衣",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%9B%B4%E8%A1%A3",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 54,
+        "sense": 0,
+        "originalGloss": "更換衣服"
+      }
+    },
+    {
+      "id": "wiktionary-57-0",
+      "aliases": [
+        "关键之处"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-57-0:0",
+          "text": "肯綮",
+          "meaning": "事情或道理中最紧要的地方。",
+          "note": "比喻用法，不是普通的位置、地点。",
+          "dictionarySource": {
+            "word": "肯綮",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%82%AF%E7%B6%AE",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 57,
+        "sense": 0,
+        "originalGloss": "比喻事理的扼要處"
+      }
+    },
+    {
+      "id": "wiktionary-59-0",
+      "aliases": [
+        "嘲弄"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-59-0:0",
+          "text": "揶揄",
+          "meaning": "用言语取笑、嘲弄别人。",
+          "note": "带戏弄或讥笑意味，不等于友善的赞美。",
+          "dictionarySource": {
+            "word": "揶揄",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%8F%B6%E6%8F%84",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 59,
+        "sense": 0,
+        "originalGloss": "嘲笑；嘲弄"
+      }
+    },
+    {
+      "id": "wiktionary-67-0",
+      "aliases": [
+        "舆论"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-67-0:0",
+          "text": "世论",
+          "meaning": "社会上众人的议论。",
+          "note": "指公众的议论，不是某一个人的私下意见。",
+          "dictionarySource": {
+            "word": "世論",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%B8%96%E8%AB%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 67,
+        "sense": 0,
+        "originalGloss": "輿論"
+      }
+    },
+    {
+      "id": "wiktionary-74-1",
+      "aliases": [
+        "青春年华"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-74-1:0",
+          "text": "韶华",
+          "meaning": "人生年轻而美好的岁月。",
+          "note": "只取青年时期义，不泛指所有时间或春天景色。",
+          "dictionarySource": {
+            "word": "韶華",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%9F%B6%E8%8F%AF",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 74,
+        "sense": 1,
+        "originalGloss": "青年時期，青春年華"
+      }
+    },
+    {
+      "id": "wiktionary-78-0",
+      "aliases": [
+        "凶暴"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-78-0:0",
+          "text": "暴戾",
+          "meaning": "性情或行为粗暴凶恶。",
+          "note": "有强烈贬义，不把普通的果断或严肃改成凶恶。",
+          "dictionarySource": {
+            "word": "暴戾",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%9A%B4%E6%88%BE",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 78,
+        "sense": 0,
+        "originalGloss": "粗暴兇惡"
+      }
+    },
+    {
+      "id": "wiktionary-120-0",
+      "aliases": [
+        "怜恤"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-120-0:0",
+          "text": "哀矜",
+          "meaning": "怜悯并体恤他人的遭遇。",
+          "note": "对象通常是受苦或值得怜悯的人，不只是自己悲伤。",
+          "dictionarySource": {
+            "word": "哀矜",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%93%80%E7%9F%9C",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 120,
+        "sense": 0,
+        "originalGloss": "哀憐，體恤"
+      }
+    },
+    {
+      "id": "wiktionary-370-0",
+      "aliases": [
+        "监狱"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-370-0:0",
+          "text": "囹圄",
+          "meaning": "关押犯人的牢狱。",
+          "note": "指拘禁场所；比喻处境受困时须有相应语境。",
+          "dictionarySource": {
+            "word": "囹圄",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%9B%B9%E5%9C%84",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 370,
+        "sense": 0,
+        "originalGloss": "監獄"
+      }
+    },
+    {
+      "id": "wiktionary-375-0",
+      "aliases": [
+        "高龄老人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-375-0:0",
+          "text": "耄耋",
+          "meaning": "年纪很大的老人。",
+          "note": "泛称高龄者，本条不据此推定精确年龄。",
+          "dictionarySource": {
+            "word": "耄耋",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%80%84%E8%80%8B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 375,
+        "sense": 0,
+        "originalGloss": "年紀很大的老人"
+      }
+    },
+    {
+      "id": "wiktionary-381-0",
+      "aliases": [
+        "贪图不该得到的东西"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-381-0:0",
+          "text": "觊觎",
+          "meaning": "怀着非分之心，希望得到不应归己的东西。",
+          "note": "带贬义和非分欲求，不能替代一般的愿望或喜爱。",
+          "dictionarySource": {
+            "word": "覬覦",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%A6%AC%E8%A6%A6",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 381,
+        "sense": 0,
+        "originalGloss": "希望得到不該擁有的東西"
+      }
+    },
+    {
+      "id": "wiktionary-388-0",
+      "aliases": [
+        "剥夺"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-388-0:0",
+          "text": "褫夺",
+          "meaning": "夺去他人原有的事物或权利。",
+          "note": "书面语，着重夺去；不只是借用或暂时保管。",
+          "dictionarySource": {
+            "word": "褫奪",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%A4%AB%E5%A5%AA",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 388,
+        "sense": 0,
+        "originalGloss": "奪取，剝奪"
+      }
+    },
+    {
+      "id": "wiktionary-389-0",
+      "aliases": [
+        "闪闪发光"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-389-0:0",
+          "text": "熠熠",
+          "meaning": "光芒闪亮的样子。",
+          "note": "描写光耀状态，不直接表示声音或人的名声。",
+          "dictionarySource": {
+            "word": "熠熠",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%86%A0%E7%86%A0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 389,
+        "sense": 0,
+        "originalGloss": "閃亮光耀的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-392-1",
+      "aliases": [
+        "烟雾弥漫"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-392-1:0",
+          "text": "氤氲",
+          "meaning": "烟云、薄雾等弥漫缭绕的样子。",
+          "note": "限烟云水气一类景象，不取阴阳二气和合的旧义。",
+          "dictionarySource": {
+            "word": "氤氳",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%B0%A4%E6%B0%B3",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 392,
+        "sense": 1,
+        "originalGloss": "煙雲瀰漫的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-402-0",
+      "aliases": [
+        "流离失所的灾民"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-402-0:0",
+          "text": "哀鸿",
+          "meaning": "因灾难而失去安定居所的百姓。",
+          "note": "比喻用法，须有灾难、流离背景，不泛指旅客。",
+          "dictionarySource": {
+            "word": "哀鴻",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%93%80%E9%B4%BB",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 402,
+        "sense": 0,
+        "originalGloss": "比喻流離失所的災民"
+      }
+    },
+    {
+      "id": "wiktionary-404-1",
+      "aliases": [
+        "乐于学习"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-404-1:0",
+          "text": "爱习",
+          "meaning": "喜好学习或修习某种学问、技艺。",
+          "note": "突出乐于修习，不表示已经熟练或已经学成。",
+          "dictionarySource": {
+            "word": "愛習",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%84%9B%E7%BF%92",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 404,
+        "sense": 1,
+        "originalGloss": "喜好修習；樂於學習"
+      }
+    },
+    {
+      "id": "wiktionary-408-0",
+      "aliases": [
+        "使国家安定"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-408-0:0",
+          "text": "安国",
+          "meaning": "使国家恢复或保持安定。",
+          "note": "以国家为对象，不用于安慰一个人。",
+          "dictionarySource": {
+            "word": "安國",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AE%89%E5%9C%8B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 408,
+        "sense": 0,
+        "originalGloss": "使國家安定"
+      }
+    },
+    {
+      "id": "wiktionary-409-0",
+      "aliases": [
+        "水波平静"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-409-0:0",
+          "text": "安澜",
+          "meaning": "水面平稳，没有明显波动。",
+          "note": "限水波状态，不自动扩展为天下太平。",
+          "dictionarySource": {
+            "word": "安瀾",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AE%89%E7%80%BE",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 409,
+        "sense": 0,
+        "originalGloss": "水波平靜"
+      }
+    },
+    {
+      "id": "wiktionary-418-0",
+      "aliases": [
+        "随音乐起舞"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-418-0:0",
+          "text": "按舞",
+          "meaning": "随着音乐的节奏跳舞。",
+          "note": "含随乐而舞的条件，不泛指一切身体动作。",
+          "dictionarySource": {
+            "word": "按舞",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%8C%89%E8%88%9E",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 418,
+        "sense": 0,
+        "originalGloss": "隨音樂起舞"
+      }
+    },
+    {
+      "id": "wiktionary-424-0",
+      "aliases": [
+        "仪表雄伟"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-424-0:0",
+          "text": "昂藏",
+          "meaning": "人的外表与气度显得雄伟轩昂。",
+          "note": "描写人的仪态，不指建筑高大或物品体积大。",
+          "dictionarySource": {
+            "word": "昂藏",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%98%82%E8%97%8F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 424,
+        "sense": 0,
+        "originalGloss": "人的儀表雄偉，氣宇軒昂"
+      }
+    },
+    {
+      "id": "wiktionary-427-0",
+      "aliases": [
+        "傲慢地斜视"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-427-0:0",
+          "text": "傲睨",
+          "meaning": "带着傲慢、轻视的态度斜眼看人。",
+          "note": "包含轻蔑态度，不能替代普通的侧目或观看。",
+          "dictionarySource": {
+            "word": "傲睨",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%82%B2%E7%9D%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 427,
+        "sense": 0,
+        "originalGloss": "倨傲斜視，目空一切"
+      }
+    },
+    {
+      "id": "wiktionary-434-0",
+      "aliases": [
+        "无辜的人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-434-0:0",
+          "text": "白客",
+          "meaning": "没有过错而无辜的人。",
+          "note": "选古代书面义，不取现代网络安全领域的称呼。",
+          "dictionarySource": {
+            "word": "白客",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%99%BD%E5%AE%A2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 434,
+        "sense": 0,
+        "originalGloss": "無辜的人"
+      }
+    },
+    {
+      "id": "wiktionary-438-0",
+      "aliases": [
+        "倾盆大雨"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-438-0:0",
+          "text": "白雨",
+          "meaning": "雨势很大的暴雨。",
+          "note": "限猛烈的大雨，不用于毛毛雨或一般降雨。",
+          "dictionarySource": {
+            "word": "白雨",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%99%BD%E9%9B%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 438,
+        "sense": 0,
+        "originalGloss": "暴雨、傾盆大雨"
+      }
+    },
+    {
+      "id": "wiktionary-440-0",
+      "aliases": [
+        "各种工匠"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-440-0:0",
+          "text": "百工",
+          "meaning": "从事不同工艺的工匠们。",
+          "note": "集合称谓，不是恰好一百人，也不取官员义。",
+          "dictionarySource": {
+            "word": "百工",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%99%BE%E5%B7%A5",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 440,
+        "sense": 0,
+        "originalGloss": "各種工匠"
+      }
+    },
+    {
+      "id": "wiktionary-451-0",
+      "aliases": [
+        "色彩绚丽"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-451-0:0",
+          "text": "斑斓",
+          "meaning": "多种颜色鲜明而美丽的样子。",
+          "note": "描写色彩，不能仅凭事物很多或杂乱就套用。",
+          "dictionarySource": {
+            "word": "斑斕",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%96%91%E6%96%95",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 451,
+        "sense": 0,
+        "originalGloss": "色彩絢麗的樣子。"
+      }
+    },
+    {
+      "id": "wiktionary-455-0",
+      "aliases": [
+        "担保推荐"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-455-0:0",
+          "text": "保荐",
+          "meaning": "以担保的方式向他人推荐。",
+          "note": "比一般推荐多了担保意味，不用于随口介绍。",
+          "dictionarySource": {
+            "word": "保薦",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BF%9D%E8%96%A6",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 455,
+        "sense": 0,
+        "originalGloss": "保舉推薦"
+      }
+    },
+    {
+      "id": "wiktionary-458-0",
+      "aliases": [
+        "身体不适"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-458-0:0",
+          "text": "抱恙",
+          "meaning": "生了病或身体不舒服。",
+          "note": "指健康不适，不用于情绪不快；不据此判断病情轻重。",
+          "dictionarySource": {
+            "word": "抱恙",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%8A%B1%E6%81%99",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 458,
+        "sense": 0,
+        "originalGloss": "生病，身體不適"
+      }
+    },
+    {
+      "id": "wiktionary-466-0",
+      "aliases": [
+        "溃败逃散"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-466-0:0",
+          "text": "奔溃",
+          "meaning": "在溃败中奔逃、散开。",
+          "note": "含败散意味，不等于普通奔跑或主动有序撤离。",
+          "dictionarySource": {
+            "word": "奔潰",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%A5%94%E6%BD%B0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 466,
+        "sense": 0,
+        "originalGloss": "奔逃潰散"
+      }
+    },
+    {
+      "id": "wiktionary-468-0",
+      "aliases": [
+        "极为相像"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-468-0:0",
+          "text": "逼肖",
+          "meaning": "与所比较的对象十分相似。",
+          "note": "相似程度很高，不表示两者就是同一事物。",
+          "dictionarySource": {
+            "word": "逼肖",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%80%BC%E8%82%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 468,
+        "sense": 0,
+        "originalGloss": "非常相似；極像"
+      }
+    },
+    {
+      "id": "wiktionary-476-0",
+      "aliases": [
+        "看不起"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-476-0:0",
+          "text": "鄙夷",
+          "meaning": "对人或事物抱有轻视态度。",
+          "note": "是态度上的轻视，不是眼睛看不清。",
+          "dictionarySource": {
+            "word": "鄙夷",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%84%99%E5%A4%B7",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 476,
+        "sense": 0,
+        "originalGloss": "輕視，小看"
+      }
+    },
+    {
+      "id": "wiktionary-478-0",
+      "aliases": [
+        "保佑"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-478-0:0",
+          "text": "庇佑",
+          "meaning": "给予保护，使免受伤害。",
+          "note": "常带祈愿、受护持意味，不等于保证某事成功。",
+          "dictionarySource": {
+            "word": "庇佑",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BA%87%E4%BD%91",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 478,
+        "sense": 0,
+        "originalGloss": "保佑"
+      }
+    },
+    {
+      "id": "wiktionary-489-0",
+      "aliases": [
+        "香气浓郁"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-489-0:0",
+          "text": "馝馞",
+          "meaning": "香气浓厚而充盈。",
+          "note": "专写香味浓，不用于恶臭或一般气味重。",
+          "dictionarySource": {
+            "word": "馝馞",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%A6%9D%E9%A6%9E",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 489,
+        "sense": 0,
+        "originalGloss": "香氣茂盛、濃郁的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-491-0",
+      "aliases": [
+        "退礼致谢"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-491-0:0",
+          "text": "璧谢",
+          "meaning": "退还对方的赠礼，同时感谢其心意。",
+          "note": "两个动作缺一不可；不是收下礼物后的普通道谢。",
+          "dictionarySource": {
+            "word": "璧謝",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%92%A7%E8%AC%9D",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 491,
+        "sense": 0,
+        "originalGloss": "退還贈禮，並感謝其心意"
+      }
+    },
+    {
+      "id": "wiktionary-492-0",
+      "aliases": [
+        "边境城镇"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-492-0:0",
+          "text": "边邑",
+          "meaning": "位于边境地区的城镇。",
+          "note": "保留边境条件，不泛指所有城市。",
+          "dictionarySource": {
+            "word": "邊邑",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%82%8A%E9%82%91",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 492,
+        "sense": 0,
+        "originalGloss": "邊境的城邑；或泛指邊境地區"
+      }
+    },
+    {
+      "id": "wiktionary-496-0",
+      "aliases": [
+        "抽打"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-496-0:0",
+          "text": "鞭笞",
+          "meaning": "用鞭等抽打。",
+          "note": "取实际击打义，不自动转为言语批评。",
+          "dictionarySource": {
+            "word": "鞭笞",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%9E%AD%E7%AC%9E",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 496,
+        "sense": 0,
+        "originalGloss": "打；抽打"
+      }
+    },
+    {
+      "id": "wiktionary-509-0",
+      "aliases": [
+        "暴风"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-509-0:0",
+          "text": "飙风",
+          "meaning": "猛烈急疾的风。",
+          "note": "风势很强，不适用于轻柔微风。",
+          "dictionarySource": {
+            "word": "飆風",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%A3%86%E9%A2%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 509,
+        "sense": 0,
+        "originalGloss": "疾風；旋風；暴風"
+      }
+    },
+    {
+      "id": "wiktionary-513-0",
+      "aliases": [
+        "部署兵力"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-513-0:0",
+          "text": "陈兵",
+          "meaning": "将军队、兵力布置在一定位置。",
+          "note": "限军事部署，不表示战斗必然已经开始。",
+          "dictionarySource": {
+            "word": "陳兵",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%99%B3%E5%85%B5",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 513,
+        "sense": 0,
+        "originalGloss": "部署兵力、軍隊"
+      }
+    },
+    {
+      "id": "wiktionary-519-1",
+      "aliases": [
+        "文采与内涵兼备"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-519-1:0",
+          "text": "彬彬",
+          "meaning": "文采与内在修养相称而兼备的样子。",
+          "note": "不只表示外貌好看，也不简化为单纯客气。",
+          "dictionarySource": {
+            "word": "彬彬",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BD%AC%E5%BD%AC",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 519,
+        "sense": 1,
+        "originalGloss": "文采和內涵兼具的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-520-0",
+      "aliases": [
+        "文采华美"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-520-0:0",
+          "text": "彬蔚",
+          "meaning": "文章的文采华美而丰盛。",
+          "note": "侧重文采，不泛指自然植被茂密。",
+          "dictionarySource": {
+            "word": "彬蔚",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BD%AC%E8%94%9A",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 520,
+        "sense": 0,
+        "originalGloss": "文彩華美繁盛的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-525-0",
+      "aliases": [
+        "冰柱"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-525-0:0",
+          "text": "冰箸",
+          "meaning": "凝结成条柱状的冰。",
+          "note": "箸取形状联想，不指真正的筷子。",
+          "dictionarySource": {
+            "word": "冰箸",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%86%B0%E7%AE%B8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 525,
+        "sense": 0,
+        "originalGloss": "冰柱"
+      }
+    },
+    {
+      "id": "wiktionary-527-1",
+      "aliases": [
+        "战争"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-527-1:0",
+          "text": "兵戈",
+          "meaning": "兵力相争的战争或战事。",
+          "note": "取战争义，不泛指口角，也不取单件兵器义。",
+          "dictionarySource": {
+            "word": "兵戈",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%85%B5%E6%88%88",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 527,
+        "sense": 1,
+        "originalGloss": "戰爭；爭鬥"
+      }
+    },
+    {
+      "id": "wiktionary-529-0",
+      "aliases": [
+        "军事家"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-529-0:0",
+          "text": "兵家",
+          "meaning": "通晓用兵之道的人。",
+          "note": "指懂军事、善用兵者，不泛指所有士兵。",
+          "dictionarySource": {
+            "word": "兵家",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%85%B5%E5%AE%B6",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 529,
+        "sense": 0,
+        "originalGloss": "通曉用兵的人；軍事家"
+      }
+    },
+    {
+      "id": "wiktionary-534-0",
+      "aliases": [
+        "执掌政权"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-534-0:0",
+          "text": "秉政",
+          "meaning": "掌握并治理政事。",
+          "note": "政治语境，不用于管理普通家务。",
+          "dictionarySource": {
+            "word": "秉政",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%A7%89%E6%94%BF",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 534,
+        "sense": 0,
+        "originalGloss": "執政，掌理政權"
+      }
+    },
+    {
+      "id": "wiktionary-535-0",
+      "aliases": [
+        "向上级报告"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-535-0:0",
+          "text": "禀报",
+          "meaning": "下级向上级报告事情。",
+          "note": "保留上下级方向，不用于上级向下属宣布命令。",
+          "dictionarySource": {
+            "word": "稟報",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%A8%9F%E5%A0%B1",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 535,
+        "sense": 0,
+        "originalGloss": "下屬對上級報告"
+      }
+    },
+    {
+      "id": "wiktionary-539-0",
+      "aliases": [
+        "病床"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-539-0:0",
+          "text": "病榻",
+          "meaning": "病人卧病所用的床铺。",
+          "note": "须有患病背景，不泛指普通寝床。",
+          "dictionarySource": {
+            "word": "病榻",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%97%85%E6%A6%BB",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 539,
+        "sense": 0,
+        "originalGloss": "病人的床鋪"
+      }
+    },
+    {
+      "id": "wiktionary-541-0",
+      "aliases": [
+        "忙中抽空"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-541-0:0",
+          "text": "拨冗",
+          "meaning": "从繁忙事务中抽出时间。",
+          "note": "礼貌用语，常用于请对方抽空；不是无事可做。",
+          "dictionarySource": {
+            "word": "撥冗",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%92%A5%E5%86%97",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 541,
+        "sense": 0,
+        "originalGloss": "於繁忙中抽出時間"
+      }
+    },
+    {
+      "id": "wiktionary-546-0",
+      "aliases": [
+        "流亡"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-546-0:0",
+          "text": "播越",
+          "meaning": "离开原来的居处，逃亡在外。",
+          "note": "含流离、逃亡背景，不用于普通旅行。",
+          "dictionarySource": {
+            "word": "播越",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%92%AD%E8%B6%8A",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 546,
+        "sense": 0,
+        "originalGloss": "流亡，逃亡"
+      }
+    },
+    {
+      "id": "wiktionary-547-2",
+      "aliases": [
+        "不相上下的人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-547-2:0",
+          "text": "伯仲",
+          "meaning": "才干相当、难分高下的双方。",
+          "note": "取才能相当义；不据此断言双方有兄弟关系。",
+          "dictionarySource": {
+            "word": "伯仲",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BC%AF%E4%BB%B2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 547,
+        "sense": 2,
+        "originalGloss": "才能相當，不相上下者"
+      }
+    },
+    {
+      "id": "wiktionary-548-0",
+      "aliases": [
+        "猫头鹰"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-548-0:0",
+          "text": "鸱鸺",
+          "meaning": "猫头鹰或与其相似的鸟。",
+          "note": "传统鸟名范围未必对应单一现代物种，精确分类时慎用。",
+          "dictionarySource": {
+            "word": "鴟鵂",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%B4%9F%E9%B5%82",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 548,
+        "sense": 0,
+        "originalGloss": "貓頭鷹或像貓頭鷹的鳥類"
+      }
+    },
+    {
+      "id": "wiktionary-556-1",
+      "aliases": [
+        "弥补"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-556-1:0",
+          "text": "补苴",
+          "meaning": "补足欠缺或修补不足。",
+          "note": "取弥补义，不限定为实际缝补衣物。",
+          "dictionarySource": {
+            "word": "補苴",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%A3%9C%E8%8B%B4",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 556,
+        "sense": 1,
+        "originalGloss": "彌補"
+      }
+    },
+    {
+      "id": "wiktionary-560-0",
+      "aliases": [
+        "不再犯同样的错"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-560-0:0",
+          "text": "不贰过",
+          "meaning": "不重复自己已经犯过的过错。",
+          "note": "不是从未犯错，也不保证此后没有其他错误。",
+          "dictionarySource": {
+            "word": "不貳過",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%B8%8D%E8%B2%B3%E9%81%8E",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 560,
+        "sense": 0,
+        "originalGloss": "不重複自己的過錯"
+      }
+    },
+    {
+      "id": "wiktionary-569-0",
+      "aliases": [
+        "世间罕有"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-569-0:0",
+          "text": "不世",
+          "meaning": "非同寻常，世上很少能遇到。",
+          "note": "常修饰才干、功业等，不表示完全不存在。",
+          "dictionarySource": {
+            "word": "不世",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%B8%8D%E4%B8%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 569,
+        "sense": 0,
+        "originalGloss": "非常，世間所罕有"
+      }
+    },
+    {
+      "id": "wiktionary-570-1",
+      "aliases": [
+        "不能如愿"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-570-1:0",
+          "text": "不遂",
+          "meaning": "所盼望的事情未能按心愿实现。",
+          "note": "不表示完全没有行动，也不等于主动放弃。",
+          "dictionarySource": {
+            "word": "不遂",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%B8%8D%E9%81%82",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 570,
+        "sense": 1,
+        "originalGloss": "不能如願"
+      }
+    },
+    {
+      "id": "wiktionary-578-0",
+      "aliases": [
+        "抒发心情"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-578-0:0",
+          "text": "布臆",
+          "meaning": "把自己内心的情绪表达出来。",
+          "note": "指自身情绪的抒发，不泛指传达他人的消息。",
+          "dictionarySource": {
+            "word": "布臆",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%B8%83%E8%87%86",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 578,
+        "sense": 0,
+        "originalGloss": "抒發自己的情緒"
+      }
+    },
+    {
+      "id": "wiktionary-580-0",
+      "aliases": [
+        "派出军队"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-580-0:0",
+          "text": "出师",
+          "meaning": "派遣军队出动。",
+          "note": "军事义，不取学徒完成学习的出师义。",
+          "dictionarySource": {
+            "word": "出師",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%87%BA%E5%B8%AB",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 580,
+        "sense": 0,
+        "originalGloss": "派遣軍隊"
+      }
+    },
+    {
+      "id": "wiktionary-588-0",
+      "aliases": [
+        "最初的想法"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-588-0:0",
+          "text": "初意",
+          "meaning": "一开始的本意或想法。",
+          "note": "保留最初这一时间条件，不直接代表现在的主张。",
+          "dictionarySource": {
+            "word": "初意",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%88%9D%E6%84%8F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 588,
+        "sense": 0,
+        "originalGloss": "初衷"
+      }
+    },
+    {
+      "id": "wiktionary-589-0",
+      "aliases": [
+        "才能与品德"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-589-0:0",
+          "text": "才德",
+          "meaning": "一个人的才能和德行。",
+          "note": "兼指两方面，不能只凭技术熟练就认定兼备。",
+          "dictionarySource": {
+            "word": "才德",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%89%8D%E5%BE%B7",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 589,
+        "sense": 0,
+        "originalGloss": "才能與德行"
+      }
+    },
+    {
+      "id": "wiktionary-591-0",
+      "aliases": [
+        "除夕"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-591-0:0",
+          "text": "除夜",
+          "meaning": "旧年最后一夜，即除夕。",
+          "note": "通常按农历岁末理解，不泛指普通夜晚。",
+          "dictionarySource": {
+            "word": "除夜",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%99%A4%E5%A4%9C",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 591,
+        "sense": 0,
+        "originalGloss": "除夕"
+      }
+    },
+    {
+      "id": "wiktionary-596-0",
+      "aliases": [
+        "采集民歌"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-596-0:0",
+          "text": "采风",
+          "meaning": "搜集民间流传的歌谣。",
+          "note": "限采集民歌，不扩大为所有外出采访或旅游。",
+          "dictionarySource": {
+            "word": "採風",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%8E%A1%E9%A2%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 596,
+        "sense": 0,
+        "originalGloss": "採集民間歌謠"
+      }
+    },
+    {
+      "id": "wiktionary-599-0",
+      "aliases": [
+        "夕阳余晖"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-599-0:0",
+          "text": "残阳",
+          "meaning": "太阳将落时留下的光辉。",
+          "note": "限日落时分，不指清晨或正午阳光。",
+          "dictionarySource": {
+            "word": "殘陽",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%AE%98%E9%99%BD",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 599,
+        "sense": 0,
+        "originalGloss": "夕陽餘暉"
+      }
+    },
+    {
+      "id": "wiktionary-603-0",
+      "aliases": [
+        "伤口伤痕"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-603-0:0",
+          "text": "疮痍",
+          "meaning": "身体受到损伤后留下的创口或伤痕。",
+          "note": "选身体创伤义；不自动加入战乱或社会凋敝的比喻。",
+          "dictionarySource": {
+            "word": "瘡痍",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%98%A1%E7%97%8D",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 603,
+        "sense": 0,
+        "originalGloss": "創傷、傷痕"
+      }
+    },
+    {
+      "id": "wiktionary-606-0",
+      "aliases": [
+        "空阔迷蒙"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-606-0:0",
+          "text": "苍茫",
+          "meaning": "景象辽远而迷蒙，看不分明。",
+          "note": "常用于旷野、天地等景象，不单指内心迷惑。",
+          "dictionarySource": {
+            "word": "蒼茫",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%92%BC%E8%8C%AB",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 606,
+        "sense": 0,
+        "originalGloss": "曠遠迷茫的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-607-0",
+      "aliases": [
+        "百姓"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-607-0:0",
+          "text": "苍生",
+          "meaning": "普通的人民百姓。",
+          "note": "集合称呼，不取字面的青色生物。",
+          "dictionarySource": {
+            "word": "蒼生",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%92%BC%E7%94%9F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 607,
+        "sense": 0,
+        "originalGloss": "百姓，人民"
+      }
+    },
+    {
+      "id": "wiktionary-608-0",
+      "aliases": [
+        "草木青翠茂盛"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-608-0:0",
+          "text": "苍郁",
+          "meaning": "草木颜色青翠、长势繁茂。",
+          "note": "限草木景象，不泛指产业兴旺。",
+          "dictionarySource": {
+            "word": "蒼鬱",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%92%BC%E9%AC%B1",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 608,
+        "sense": 0,
+        "originalGloss": "草木青翠茂盛"
+      }
+    },
+    {
+      "id": "wiktionary-611-0",
+      "aliases": [
+        "生火做饭"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-611-0:0",
+          "text": "炊爨",
+          "meaning": "起火烧煮饭食。",
+          "note": "包含烹煮行为，不只是吃饭或取暖。",
+          "dictionarySource": {
+            "word": "炊爨",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%82%8A%E7%88%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 611,
+        "sense": 0,
+        "originalGloss": "生火做飯"
+      }
+    },
+    {
+      "id": "wiktionary-614-1",
+      "aliases": [
+        "母亲的恩情"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-614-1:0",
+          "text": "春晖",
+          "meaning": "比喻慈母给予子女的恩惠。",
+          "note": "有明确母子关系的比喻；不泛指任何人的帮助。",
+          "dictionarySource": {
+            "word": "春暉",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%98%A5%E6%9A%89",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 614,
+        "sense": 1,
+        "originalGloss": "慈母的恩惠"
+      }
+    },
+    {
+      "id": "wiktionary-618-0",
+      "aliases": [
+        "说话的语气"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-618-0:0",
+          "text": "辞气",
+          "meaning": "说话时的言辞与口气。",
+          "note": "关注表达的语气，不只是声音大小。",
+          "dictionarySource": {
+            "word": "辭氣",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%BE%AD%E6%B0%A3",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 618,
+        "sense": 0,
+        "originalGloss": "言辭語氣"
+      }
+    },
+    {
+      "id": "wiktionary-620-0",
+      "aliases": [
+        "诗词文章"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-620-0:0",
+          "text": "辞章",
+          "meaning": "诗、词、曲及文章等文字作品的统称。",
+          "note": "指文字作品，不单指个人的口头谈话。",
+          "dictionarySource": {
+            "word": "辭章",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%BE%AD%E7%AB%A0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 620,
+        "sense": 0,
+        "originalGloss": "詩、詞、曲、文章等的總稱"
+      }
+    },
+    {
+      "id": "wiktionary-624-0",
+      "aliases": [
+        "参军"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-624-0:0",
+          "text": "从戎",
+          "meaning": "加入军队，投身军旅。",
+          "note": "表示入伍，不等于每一次参加战斗。",
+          "dictionarySource": {
+            "word": "從戎",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BE%9E%E6%88%8E",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 624,
+        "sense": 0,
+        "originalGloss": "參軍"
+      }
+    },
+    {
+      "id": "wiktionary-626-0",
+      "aliases": [
+        "姿态优美"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-626-0:0",
+          "text": "婵娟",
+          "meaning": "姿态曼妙、优雅的样子。",
+          "note": "本条为形容姿态，不取美女或月亮的名词义。",
+          "dictionarySource": {
+            "word": "嬋娟",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AC%8B%E5%A8%9F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 626,
+        "sense": 0,
+        "originalGloss": "曼妙優雅"
+      }
+    },
+    {
+      "id": "wiktionary-630-0",
+      "aliases": [
+        "险峻的山石"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-630-0:0",
+          "text": "巉岩",
+          "meaning": "高险陡峭的山岩。",
+          "note": "保留山石对象，不泛指抽象处境危险。",
+          "dictionarySource": {
+            "word": "巉巖",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%B7%89%E5%B7%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 630,
+        "sense": 0,
+        "originalGloss": "險峻的山石"
+      }
+    },
+    {
+      "id": "wiktionary-633-0",
+      "aliases": [
+        "讨好奉承"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-633-0:0",
+          "text": "谄谀",
+          "meaning": "用奉承的话或行为讨好别人。",
+          "note": "贬义，不等于真诚赞许。",
+          "dictionarySource": {
+            "word": "諂諛",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%AB%82%E8%AB%9B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 633,
+        "sense": 0,
+        "originalGloss": "谄媚阿谀。"
+      }
+    },
+    {
+      "id": "wiktionary-634-1",
+      "aliases": [
+        "心胸狭窄"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-634-1:0",
+          "text": "促狭",
+          "meaning": "气量小，不能宽容他人。",
+          "note": "只取性情义，不取空间狭窄或捉弄人的义项。",
+          "dictionarySource": {
+            "word": "促狹",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BF%83%E7%8B%B9",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 634,
+        "sense": 1,
+        "originalGloss": "心胸狹窄的，氣量小的"
+      }
+    },
+    {
+      "id": "wiktionary-644-0",
+      "aliases": [
+        "放声大哭"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-644-0:0",
+          "text": "长号",
+          "meaning": "大声号哭。",
+          "note": "号读 háo；不是乐器长号，也不是一般呼喊。",
+          "dictionarySource": {
+            "word": "長號",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%95%B7%E8%99%9F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 644,
+        "sense": 0,
+        "originalGloss": "大聲號哭"
+      }
+    },
+    {
+      "id": "wiktionary-647-0",
+      "aliases": [
+        "推测"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-647-0:0",
+          "text": "忖度",
+          "meaning": "根据已有情况揣测、估量。",
+          "note": "属于推想，不表示事实已经查明。",
+          "dictionarySource": {
+            "word": "忖度",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BF%96%E5%BA%A6",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 647,
+        "sense": 0,
+        "originalGloss": "揣測；估量；思量；推測"
+      }
+    },
+    {
+      "id": "wiktionary-648-1",
+      "aliases": [
+        "心愿"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-648-1:0",
+          "text": "寸心",
+          "meaning": "内心所存的愿望。",
+          "note": "取心愿义，不是生理器官或长度单位。",
+          "dictionarySource": {
+            "word": "寸心",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AF%B8%E5%BF%83",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 648,
+        "sense": 1,
+        "originalGloss": "心事，心願"
+      }
+    },
+    {
+      "id": "wiktionary-659-0",
+      "aliases": [
+        "病危"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-659-0:0",
+          "text": "大渐",
+          "meaning": "病情严重，已接近生命危险。",
+          "note": "比普通身体不适严重得多，不能任意加重病情。",
+          "dictionarySource": {
+            "word": "大漸",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%A4%A7%E6%BC%B8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 659,
+        "sense": 0,
+        "originalGloss": "病危"
+      }
+    },
+    {
+      "id": "wiktionary-667-1",
+      "aliases": [
+        "夸大的话"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-667-1:0",
+          "text": "大言",
+          "meaning": "夸张失实的言论。",
+          "note": "有不实、夸大的判断，不只是说话声音大。",
+          "dictionarySource": {
+            "word": "大言",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%A4%A7%E8%A8%80",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 667,
+        "sense": 1,
+        "originalGloss": "誇大不實的言論"
+      }
+    },
+    {
+      "id": "wiktionary-668-0",
+      "aliases": [
+        "远大志向"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-668-0:0",
+          "text": "大志",
+          "meaning": "远大的志向和决心。",
+          "note": "须有志向远大的意味，不指临时的小打算。",
+          "dictionarySource": {
+            "word": "大志",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%A4%A7%E5%BF%97",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 668,
+        "sense": 0,
+        "originalGloss": "大的決心；雄心；志向"
+      }
+    },
+    {
+      "id": "wiktionary-671-0",
+      "aliases": [
+        "墨绿色"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-671-0:0",
+          "text": "黛绿",
+          "meaning": "浓深如墨的绿色。",
+          "note": "指深绿色，不等于纯黑或所有绿色。",
+          "dictionarySource": {
+            "word": "黛綠",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%BB%9B%E7%B6%A0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 671,
+        "sense": 0,
+        "originalGloss": "深綠，墨綠"
+      }
+    },
+    {
+      "id": "wiktionary-681-0",
+      "aliases": [
+        "恩惠"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-681-0:0",
+          "text": "德泽",
+          "meaning": "由他人施予的恩德、惠泽。",
+          "note": "有受恩、受惠意味，不泛指天气的雨水。",
+          "dictionarySource": {
+            "word": "德澤",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BE%B7%E6%BE%A4",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 681,
+        "sense": 0,
+        "originalGloss": "德惠恩澤"
+      }
+    },
+    {
+      "id": "wiktionary-694-0",
+      "aliases": [
+        "相互矛盾"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-694-0:0",
+          "text": "抵牾",
+          "meaning": "彼此冲突、不能相合。",
+          "note": "用于意见、说法等不相合，不取身体碰撞义。",
+          "dictionarySource": {
+            "word": "抵牾",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%8A%B5%E7%89%BE",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 694,
+        "sense": 0,
+        "originalGloss": "互相衝突"
+      }
+    },
+    {
+      "id": "wiktionary-701-0",
+      "aliases": [
+        "地窖"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-701-0:0",
+          "text": "地窨",
+          "meaning": "地下储物或使用的窖室。",
+          "note": "指地下空间，不泛指地面上的仓库。",
+          "dictionarySource": {
+            "word": "地窨",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%9C%B0%E7%AA%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 701,
+        "sense": 0,
+        "originalGloss": "地窖"
+      }
+    },
+    {
+      "id": "wiktionary-707-0",
+      "aliases": [
+        "仔细听"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-707-0:0",
+          "text": "谛听",
+          "meaning": "专注而仔细地听。",
+          "note": "比单纯听见多了注意力集中，不保证已经理解。",
+          "dictionarySource": {
+            "word": "諦聽",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%AB%A6%E8%81%BD",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 707,
+        "sense": 0,
+        "originalGloss": "仔細聆聽"
+      }
+    },
+    {
+      "id": "wiktionary-708-0",
+      "aliases": [
+        "紧急求援"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-708-0:0",
+          "text": "告急",
+          "meaning": "因情势危急而请求援助。",
+          "note": "既有紧急情况又有求援行为，不是普通通知。",
+          "dictionarySource": {
+            "word": "告急",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%91%8A%E6%80%A5",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 708,
+        "sense": 0,
+        "originalGloss": "因情況危急而請求救助"
+      }
+    },
+    {
+      "id": "wiktionary-718-0",
+      "aliases": [
+        "继续"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-718-0:0",
+          "text": "赓续",
+          "meaning": "把原有的事情接着进行下去。",
+          "note": "带接续意味，不是另起无关的新事。",
+          "dictionarySource": {
+            "word": "賡續",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%B3%A1%E7%BA%8C",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 718,
+        "sense": 0,
+        "originalGloss": "繼續"
+      }
+    },
+    {
+      "id": "wiktionary-720-1",
+      "aliases": [
+        "有操守"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-720-1:0",
+          "text": "耿介",
+          "meaning": "为人坚持操守、有气节。",
+          "note": "褒义人格评价，不把任性或固执自动视作有气节。",
+          "dictionarySource": {
+            "word": "耿介",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%80%BF%E4%BB%8B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 720,
+        "sense": 1,
+        "originalGloss": "有操守、氣節"
+      }
+    },
+    {
+      "id": "wiktionary-724-0",
+      "aliases": [
+        "弓箭"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-724-0:0",
+          "text": "弓矢",
+          "meaning": "弓与箭的合称。",
+          "note": "同时包含发射用的弓和射出的箭，不泛指现代枪械。",
+          "dictionarySource": {
+            "word": "弓矢",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BC%93%E7%9F%A2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 724,
+        "sense": 0,
+        "originalGloss": "弓箭，弓和箭"
+      }
+    },
+    {
+      "id": "wiktionary-731-0",
+      "aliases": [
+        "革新"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-731-0:0",
+          "text": "鼎新",
+          "meaning": "除旧更新，使事物有所改进。",
+          "note": "有更新改革意味，不是普通地重复旧事。",
+          "dictionarySource": {
+            "word": "鼎新",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%BC%8E%E6%96%B0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 731,
+        "sense": 0,
+        "originalGloss": "更新，革新"
+      }
+    },
+    {
+      "id": "wiktionary-735-0",
+      "aliases": [
+        "任职"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-735-0:0",
+          "text": "供职",
+          "meaning": "担任某个职务。",
+          "note": "常须交代任职机构或职务，不泛指任何劳动。",
+          "dictionarySource": {
+            "word": "供職",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BE%9B%E8%81%B7",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 735,
+        "sense": 0,
+        "originalGloss": "擔任職務"
+      }
+    },
+    {
+      "id": "wiktionary-736-0",
+      "aliases": [
+        "宫殿"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-736-0:0",
+          "text": "宫阙",
+          "meaning": "帝王的宫殿建筑。",
+          "note": "保留宫廷建筑身份，不用于普通住宅。",
+          "dictionarySource": {
+            "word": "宮闕",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AE%AE%E9%97%95",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 736,
+        "sense": 0,
+        "originalGloss": "宮殿"
+      }
+    },
+    {
+      "id": "wiktionary-745-0",
+      "aliases": [
+        "探究深奥的道理"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-745-0:0",
+          "text": "钩玄",
+          "meaning": "探求深远精微的道理。",
+          "note": "对象是精深义理，不泛指搜寻具体物件。",
+          "dictionarySource": {
+            "word": "鉤玄",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%89%A4%E7%8E%84",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 745,
+        "sense": 0,
+        "originalGloss": "探求精深的道理。"
+      }
+    },
+    {
+      "id": "wiktionary-746-0",
+      "aliases": [
+        "又冷又饿"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-746-0:0",
+          "text": "冻馁",
+          "meaning": "同时受寒冷和饥饿之苦。",
+          "note": "寒、饿两项并存，不只表示天气冷。",
+          "dictionarySource": {
+            "word": "凍餒",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%87%8D%E9%A4%92",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 746,
+        "sense": 0,
+        "originalGloss": "寒冷而飢餓；生活困苦"
+      }
+    },
+    {
+      "id": "wiktionary-750-0",
+      "aliases": [
+        "结仇"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-750-0:0",
+          "text": "构怨",
+          "meaning": "与他人结下仇怨。",
+          "note": "比一时意见不同更重，不等于普通争论。",
+          "dictionarySource": {
+            "word": "構怨",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%A7%8B%E6%80%A8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 750,
+        "sense": 0,
+        "originalGloss": "結怨，結仇"
+      }
+    },
+    {
+      "id": "wiktionary-755-0",
+      "aliases": [
+        "七十岁"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-755-0:0",
+          "text": "古稀",
+          "meaning": "指人的七十岁年纪。",
+          "note": "传统年龄称谓，不泛指所有老人。",
+          "dictionarySource": {
+            "word": "古稀",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%8F%A4%E7%A8%80",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 755,
+        "sense": 0,
+        "originalGloss": "人年齡七十歲"
+      }
+    },
+    {
+      "id": "wiktionary-761-0",
+      "aliases": [
+        "滥用武力"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-761-0:0",
+          "text": "黩武",
+          "meaning": "无节制地用兵征伐。",
+          "note": "强烈贬义，不用于正当防卫或中性的军事行动。",
+          "dictionarySource": {
+            "word": "黷武",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%BB%B7%E6%AD%A6",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 761,
+        "sense": 0,
+        "originalGloss": "用兵無度，濫行攻伐"
+      }
+    },
+    {
+      "id": "wiktionary-766-0",
+      "aliases": [
+        "专心好学"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-766-0:0",
+          "text": "笃学",
+          "meaning": "专心致力于学习。",
+          "note": "突出好学与用功，不表示已经博学多才。",
+          "dictionarySource": {
+            "word": "篤學",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%AF%A4%E5%AD%B8",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 766,
+        "sense": 0,
+        "originalGloss": "專心好學"
+      }
+    },
+    {
+      "id": "wiktionary-767-0",
+      "aliases": [
+        "专心致志"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-767-0:0",
+          "text": "笃志",
+          "meaning": "把心志专注于所做的事。",
+          "note": "指专注状态，不把任何愿望都称为笃志。",
+          "dictionarySource": {
+            "word": "篤志",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%AF%A4%E5%BF%97",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 767,
+        "sense": 0,
+        "originalGloss": "專心致志"
+      }
+    },
+    {
+      "id": "wiktionary-778-0",
+      "aliases": [
+        "克制欲望"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-778-0:0",
+          "text": "寡欲",
+          "meaning": "约束并减少自己的欲望。",
+          "note": "不等于完全没有欲望，也不等于物质匮乏。",
+          "dictionarySource": {
+            "word": "寡欲",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AF%A1%E6%AC%B2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 778,
+        "sense": 0,
+        "originalGloss": "節制欲望"
+      }
+    },
+    {
+      "id": "wiktionary-780-0",
+      "aliases": [
+        "荒谬反常"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-780-0:0",
+          "text": "乖谬",
+          "meaning": "违背情理而显得荒谬。",
+          "note": "贬义判断，不把普通差异说成违背情理。",
+          "dictionarySource": {
+            "word": "乖謬",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%B9%96%E8%AC%AC",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 780,
+        "sense": 0,
+        "originalGloss": "荒謬反常，違背情理"
+      }
+    },
+    {
+      "id": "wiktionary-782-0",
+      "aliases": [
+        "涉及"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-782-0:0",
+          "text": "关涉",
+          "meaning": "与某人或某事有联系、牵连。",
+          "note": "只表关联，不自动认定因果或责任。",
+          "dictionarySource": {
+            "word": "關涉",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%97%9C%E6%B6%89",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 782,
+        "sense": 0,
+        "originalGloss": "有所關聯、牽涉"
+      }
+    },
+    {
+      "id": "wiktionary-791-0",
+      "aliases": [
+        "您的来信"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-791-0:0",
+          "text": "朵云",
+          "meaning": "对他人来信的敬称。",
+          "note": "书信敬语，不用于自称自己的信，也不是云彩。",
+          "dictionarySource": {
+            "word": "朵雲",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%9C%B5%E9%9B%B2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 791,
+        "sense": 0,
+        "originalGloss": "他人的來信"
+      }
+    },
+    {
+      "id": "wiktionary-799-0",
+      "aliases": [
+        "准则"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-799-0:0",
+          "text": "圭臬",
+          "meaning": "可供遵循的典范或标准。",
+          "note": "作名词，不是命令对方遵守的动词。",
+          "dictionarySource": {
+            "word": "圭臬",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%9C%AD%E8%87%AC",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 799,
+        "sense": 0,
+        "originalGloss": "典範，準則"
+      }
+    },
+    {
+      "id": "wiktionary-803-0",
+      "aliases": [
+        "好言劝诫"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-803-0:0",
+          "text": "规谏",
+          "meaning": "用善意、合宜的话劝告和规劝。",
+          "note": "带劝改意味，不是单纯责骂或指责。",
+          "dictionarySource": {
+            "word": "規諫",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%A6%8F%E8%AB%AB",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 803,
+        "sense": 0,
+        "originalGloss": "以善言相勸誡"
+      }
+    },
+    {
+      "id": "wiktionary-831-0",
+      "aliases": [
+        "花还没开"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-831-0:0",
+          "text": "含苞",
+          "meaning": "花朵仍包在花苞里，尚未开放。",
+          "note": "限已经有花苞的状态，不泛指所有不开花的植物。",
+          "dictionarySource": {
+            "word": "含苞",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%90%AB%E8%8B%9E",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 831,
+        "sense": 0,
+        "originalGloss": "花朵含著花苞，尚未綻放"
+      }
+    },
+    {
+      "id": "wiktionary-832-0",
+      "aliases": [
+        "恩将仇报"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-832-0:0",
+          "text": "反噬",
+          "meaning": "转而伤害曾有恩于自己的人。",
+          "note": "保留受恩后加害的关系，不泛指一切反击。",
+          "dictionarySource": {
+            "word": "反噬",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%8F%8D%E5%99%AC",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 832,
+        "sense": 0,
+        "originalGloss": "謀害有恩於己的人，恩將仇報"
+      }
+    },
+    {
+      "id": "wiktionary-834-0",
+      "aliases": [
+        "贫寒家庭"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-834-0:0",
+          "text": "寒门",
+          "meaning": "家境贫寒、地位低微的人家。",
+          "note": "此处非自谦称呼，不单指房屋寒冷。",
+          "dictionarySource": {
+            "word": "寒門",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AF%92%E9%96%80",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 834,
+        "sense": 0,
+        "originalGloss": "貧賤的家庭"
+      }
+    },
+    {
+      "id": "wiktionary-835-0",
+      "aliases": [
+        "乘船游玩"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-835-0:0",
+          "text": "泛舟",
+          "meaning": "乘着船游赏。",
+          "note": "含游玩的目的，不泛指所有船运或渡河。",
+          "dictionarySource": {
+            "word": "泛舟",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%B3%9B%E8%88%9F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 835,
+        "sense": 0,
+        "originalGloss": "乘船遊玩"
+      }
+    },
+    {
+      "id": "wiktionary-839-0",
+      "aliases": [
+        "佛寺"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-839-0:0",
+          "text": "梵宇",
+          "meaning": "佛教寺院。",
+          "note": "限佛教寺院，不泛指道观或所有宗教建筑。",
+          "dictionarySource": {
+            "word": "梵宇",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%A2%B5%E5%AE%87",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 839,
+        "sense": 0,
+        "originalGloss": "佛教寺廟"
+      }
+    },
+    {
+      "id": "wiktionary-842-0",
+      "aliases": [
+        "荷花"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-842-0:0",
+          "text": "菡萏",
+          "meaning": "荷的花朵。",
+          "note": "所指为荷花，不把其他水生花卉一并替换。",
+          "dictionarySource": {
+            "word": "菡萏",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%8F%A1%E8%90%8F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 842,
+        "sense": 0,
+        "originalGloss": "荷花"
+      }
+    },
+    {
+      "id": "wiktionary-858-0",
+      "aliases": [
+        "成名"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-858-0:0",
+          "text": "蜚声",
+          "meaning": "声名传播开来，为人所知。",
+          "note": "指名声传扬，不是发出声音；常接闻名的范围。",
+          "dictionarySource": {
+            "word": "蜚聲",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%9C%9A%E8%81%B2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 858,
+        "sense": 0,
+        "originalGloss": "出名，揚名"
+      }
+    },
+    {
+      "id": "wiktionary-870-0",
+      "aliases": [
+        "把事情办砸"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-870-0:0",
+          "text": "偾事",
+          "meaning": "使原本要办的事情失败。",
+          "note": "表示坏了事情，不仅是过程中遇到一点困难。",
+          "dictionarySource": {
+            "word": "僨事",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%83%A8%E4%BA%8B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 870,
+        "sense": 0,
+        "originalGloss": "敗事，壞事，使事情無法成功"
+      }
+    },
+    {
+      "id": "wiktionary-885-0",
+      "aliases": [
+        "拍手"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-885-0:0",
+          "text": "拊手",
+          "meaning": "两手相拍。",
+          "note": "动作本身不限定赞成、欢喜或惊讶的情绪。",
+          "dictionarySource": {
+            "word": "拊手",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%8B%8A%E6%89%8B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 885,
+        "sense": 0,
+        "originalGloss": "拍手"
+      }
+    },
+    {
+      "id": "wiktionary-886-0",
+      "aliases": [
+        "请修改拙作"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-886-0:0",
+          "text": "斧正",
+          "meaning": "请别人修改、删订自己的文字或作品。",
+          "note": "敬辞，用于请对方指正自己的作品，不用于命令下属改稿。",
+          "dictionarySource": {
+            "word": "斧正",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%96%A7%E6%AD%A3",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 886,
+        "sense": 0,
+        "originalGloss": "請人修改、刪削自己的文字或作品"
+      }
+    },
+    {
+      "id": "wiktionary-889-0",
+      "aliases": [
+        "交付出版"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-889-0:0",
+          "text": "付梓",
+          "meaning": "把书稿交去排印出版。",
+          "note": "仍指交付排印，不保证书已印成或已经发行。",
+          "dictionarySource": {
+            "word": "付梓",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BB%98%E6%A2%93",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 889,
+        "sense": 0,
+        "originalGloss": "送交出版社排印書籍"
+      }
+    },
+    {
+      "id": "wiktionary-895-0",
+      "aliases": [
+        "改变计划"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-895-0:0",
+          "text": "改图",
+          "meaning": "改变原先的计划或打算。",
+          "note": "不指修改图画；所改的计划需由上下文交代。",
+          "dictionarySource": {
+            "word": "改圖",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%94%B9%E5%9C%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 895,
+        "sense": 0,
+        "originalGloss": "改變計劃、心意"
+      }
+    },
+    {
+      "id": "wiktionary-905-0",
+      "aliases": [
+        "学识广博"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-905-0:0",
+          "text": "浩博",
+          "meaning": "学问知识广泛而丰富。",
+          "note": "取学识义，不把空间广大或数量众多一概替换。",
+          "dictionarySource": {
+            "word": "浩博",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%B5%A9%E5%8D%9A",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 905,
+        "sense": 0,
+        "originalGloss": "形容書卷、學識或言辭等廣大而豐富"
+      }
+    },
+    {
+      "id": "wiktionary-924-0",
+      "aliases": [
+        "博学的读书人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-924-0:0",
+          "text": "鸿儒",
+          "meaning": "学问广博的读书人。",
+          "note": "含博学评价，不泛指任何识字者。",
+          "dictionarySource": {
+            "word": "鴻儒",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%B4%BB%E5%84%92",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 924,
+        "sense": 0,
+        "originalGloss": "博學的讀書人"
+      }
+    },
+    {
+      "id": "wiktionary-935-0",
+      "aliases": [
+        "吓得发抖"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-935-0:0",
+          "text": "觳觫",
+          "meaning": "因害怕而身体颤抖。",
+          "note": "保留恐惧原因，不用于寒冷、疾病造成的发抖。",
+          "dictionarySource": {
+            "word": "觳觫",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%A7%B3%E8%A7%AB",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 935,
+        "sense": 0,
+        "originalGloss": "因恐懼而顫抖"
+      }
+    },
+    {
+      "id": "wiktionary-958-0",
+      "aliases": [
+        "追念古人古事"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-958-0:0",
+          "text": "怀古",
+          "meaning": "追想、怀念古代的人与事。",
+          "note": "对象属于古代，不泛指回忆自己最近的经历。",
+          "dictionarySource": {
+            "word": "懷古",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%87%B7%E5%8F%A4",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 958,
+        "sense": 0,
+        "originalGloss": "追念古人古事"
+      }
+    },
+    {
+      "id": "wiktionary-963-0",
+      "aliases": [
+        "替人求情"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-963-0:0",
+          "text": "缓颊",
+          "meaning": "以委婉的话劝解，为别人求情。",
+          "note": "有婉言说情意味，不只是一般的帮助。",
+          "dictionarySource": {
+            "word": "緩頰",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%B7%A9%E9%A0%B0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 963,
+        "sense": 0,
+        "originalGloss": "婉言勸解，替人求情"
+      }
+    },
+    {
+      "id": "wiktionary-1000-0",
+      "aliases": [
+        "抓获犯人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1000-0:0",
+          "text": "缉获",
+          "meaning": "经过搜捕而抓到犯人。",
+          "note": "限缉捕语境，不用于找到遗失物品。",
+          "dictionarySource": {
+            "word": "緝獲",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%B7%9D%E7%8D%B2",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1000,
+        "sense": 0,
+        "originalGloss": "捕獲犯人"
+      }
+    },
+    {
+      "id": "wiktionary-1002-0",
+      "aliases": [
+        "考察古事"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1002-0:0",
+          "text": "稽古",
+          "meaning": "考察、研究古代的事情。",
+          "note": "着重考究，不只是追念或感伤。",
+          "dictionarySource": {
+            "word": "稽古",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%A8%BD%E5%8F%A4",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1002,
+        "sense": 0,
+        "originalGloss": "考察古事"
+      }
+    },
+    {
+      "id": "wiktionary-1003-0",
+      "aliases": [
+        "审查核实"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1003-0:0",
+          "text": "稽考",
+          "meaning": "对资料或事实进行审查、考证。",
+          "note": "须有查证行为，不表示未经检验的猜测。",
+          "dictionarySource": {
+            "word": "稽考",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%A8%BD%E8%80%83",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1003,
+        "sense": 0,
+        "originalGloss": "審查核實；探究考證"
+      }
+    },
+    {
+      "id": "wiktionary-1014-0",
+      "aliases": [
+        "救济百姓"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1014-0:0",
+          "text": "济民",
+          "meaning": "向困苦的百姓提供救助。",
+          "note": "对象是人民百姓，不专指帮助某个朋友。",
+          "dictionarySource": {
+            "word": "濟民",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%BF%9F%E6%B0%91",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1014,
+        "sense": 0,
+        "originalGloss": "救濟百姓"
+      }
+    },
+    {
+      "id": "wiktionary-1016-0",
+      "aliases": [
+        "雨后的明月"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1016-0:0",
+          "text": "霁月",
+          "meaning": "雨过天晴后出现的明月。",
+          "note": "必须有雨后放晴的条件，不泛指所有月亮。",
+          "dictionarySource": {
+            "word": "霽月",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%9C%BD%E6%9C%88",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1016,
+        "sense": 0,
+        "originalGloss": "雨後的明月"
+      }
+    },
+    {
+      "id": "wiktionary-1019-0",
+      "aliases": [
+        "好兆头"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1019-0:0",
+          "text": "佳兆",
+          "meaning": "被认为预示好事的征兆。",
+          "note": "表示征兆而非结果已经实现，也不作事实保证。",
+          "dictionarySource": {
+            "word": "佳兆",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BD%B3%E5%85%86",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1019,
+        "sense": 0,
+        "originalGloss": "好的徵兆"
+      }
+    },
+    {
+      "id": "wiktionary-1024-0",
+      "aliases": [
+        "打盹"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1024-0:0",
+          "text": "假寐",
+          "meaning": "短暂地小睡。",
+          "note": "限小睡，不取假装睡着的解释。",
+          "dictionarySource": {
+            "word": "假寐",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%81%87%E5%AF%90",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1024,
+        "sense": 0,
+        "originalGloss": "小睡/打盹"
+      }
+    },
+    {
+      "id": "wiktionary-1025-0",
+      "aliases": [
+        "把罪责推给别人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1025-0:0",
+          "text": "嫁祸",
+          "meaning": "将自己应承担的罪责转移到他人身上。",
+          "note": "带蓄意推罪的贬义，不等于中性地转交工作。",
+          "dictionarySource": {
+            "word": "嫁禍",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AB%81%E7%A6%8D",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1025,
+        "sense": 0,
+        "originalGloss": "把自己應負的罪責，轉移給他人"
+      }
+    },
+    {
+      "id": "wiktionary-1037-0",
+      "aliases": [
+        "孤单行走"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1037-0:0",
+          "text": "踽踽",
+          "meaning": "一个人孤单走路的样子。",
+          "note": "既含独行又含孤单情状，不泛指静坐独处。",
+          "dictionarySource": {
+            "word": "踽踽",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%B8%BD%E8%B8%BD",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1037,
+        "sense": 0,
+        "originalGloss": "孤單行走的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-1041-0",
+      "aliases": [
+        "免除赋税劳役"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1041-0:0",
+          "text": "蠲复",
+          "meaning": "免去应纳的赋税或应服的劳役。",
+          "note": "限赋税、劳役一类负担，不泛指任何费用减免。",
+          "dictionarySource": {
+            "word": "蠲復",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%A0%B2%E5%BE%A9",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1041,
+        "sense": 0,
+        "originalGloss": "免除賦稅或勞役"
+      }
+    },
+    {
+      "id": "wiktionary-1046-0",
+      "aliases": [
+        "老人精神健旺"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1046-0:0",
+          "text": "矍铄",
+          "meaning": "老年人身体健壮、精神充足的样子。",
+          "note": "须以老年人为对象，不泛指年轻人有活力。",
+          "dictionarySource": {
+            "word": "矍鑠",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%9F%8D%E9%91%A0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1046,
+        "sense": 0,
+        "originalGloss": "老年人強健很有精神的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-1055-0",
+      "aliases": [
+        "看穿"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1055-0:0",
+          "text": "勘破",
+          "meaning": "辨明并看透事物的内情。",
+          "note": "不是视线穿过物体，也不是仅仅看见。",
+          "dictionarySource": {
+            "word": "勘破",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%8B%98%E7%A0%B4",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1055,
+        "sense": 0,
+        "originalGloss": "看透，看穿"
+      }
+    },
+    {
+      "id": "wiktionary-1058-0",
+      "aliases": [
+        "平定动乱"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1058-0:0",
+          "text": "戡乱",
+          "meaning": "镇定、平息作乱之事。",
+          "note": "政治、军事语境，不用于整理杂物或安抚一般争吵。",
+          "dictionarySource": {
+            "word": "戡亂",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%88%A1%E4%BA%82",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1058,
+        "sense": 0,
+        "originalGloss": "平定亂事"
+      }
+    },
+    {
+      "id": "wiktionary-1061-0",
+      "aliases": [
+        "已故的父母"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1061-0:0",
+          "text": "考妣",
+          "meaning": "已经去世的父亲和母亲。",
+          "note": "仅用于亡故父母，不能用于健在者。",
+          "dictionarySource": {
+            "word": "考妣",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%80%83%E5%A6%A3",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1061,
+        "sense": 0,
+        "originalGloss": "稱已死的父母"
+      }
+    },
+    {
+      "id": "wiktionary-1077-0",
+      "aliases": [
+        "磕头"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1077-0:0",
+          "text": "叩首",
+          "meaning": "伏身以头叩地行礼。",
+          "note": "具体礼仪动作，不把一般致意或鞠躬改为磕头。",
+          "dictionarySource": {
+            "word": "叩首",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%8F%A9%E9%A6%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1077,
+        "sense": 0,
+        "originalGloss": "叩頭"
+      }
+    },
+    {
+      "id": "wiktionary-1088-0",
+      "aliases": [
+        "兄弟"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1088-0:0",
+          "text": "昆弟",
+          "meaning": "兄与弟的合称。",
+          "note": "保留男性亲属范围，不泛指所有兄弟姐妹。",
+          "dictionarySource": {
+            "word": "昆弟",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%98%86%E5%BC%9F",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1088,
+        "sense": 0,
+        "originalGloss": "兄弟"
+      }
+    },
+    {
+      "id": "wiktionary-1108-0",
+      "aliases": [
+        "老年妇女"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1108-0:0",
+          "text": "老妪",
+          "meaning": "年纪大的妇女。",
+          "note": "有性别和年龄条件，不适用于年轻女子。",
+          "dictionarySource": {
+            "word": "老嫗",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%80%81%E5%AB%97",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1108,
+        "sense": 0,
+        "originalGloss": "老年婦女"
+      }
+    },
+    {
+      "id": "wiktionary-1112-0",
+      "aliases": [
+        "瘦弱"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1112-0:0",
+          "text": "羸弱",
+          "meaning": "身体瘦而虚弱。",
+          "note": "描写体质，不泛指能力差或权势小。",
+          "dictionarySource": {
+            "word": "羸弱",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E7%BE%B8%E5%BC%B1",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1112,
+        "sense": 0,
+        "originalGloss": "瘦弱"
+      }
+    },
+    {
+      "id": "wiktionary-1126-0",
+      "aliases": [
+        "细小的水波"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1126-0:0",
+          "text": "涟漪",
+          "meaning": "水面泛起的细微波纹。",
+          "note": "本条为实际水波，不自动改成心情变化的比喻。",
+          "dictionarySource": {
+            "word": "漣漪",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%BC%A3%E6%BC%AA",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1126,
+        "sense": 0,
+        "originalGloss": "水面上細微的波紋"
+      }
+    },
+    {
+      "id": "wiktionary-1146-0",
+      "aliases": [
+        "好名声"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1146-0:0",
+          "text": "令名",
+          "meaning": "良好的名誉、声望。",
+          "note": "指声誉，不是好听的姓名。",
+          "dictionarySource": {
+            "word": "令名",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E4%BB%A4%E5%90%8D",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1146,
+        "sense": 0,
+        "originalGloss": "美好的名聲、聲譽"
+      }
+    },
+    {
+      "id": "wiktionary-1155-0",
+      "aliases": [
+        "逐一陈述"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1155-0:0",
+          "text": "胪陈",
+          "meaning": "按项逐个陈述清楚。",
+          "note": "强调逐项说明，不只是随意说几句话。",
+          "dictionarySource": {
+            "word": "臚陳",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%87%9A%E9%99%B3",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1155,
+        "sense": 0,
+        "originalGloss": "逐一陳述"
+      }
+    },
+    {
+      "id": "wiktionary-1158-0",
+      "aliases": [
+        "齐心合力"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1158-0:0",
+          "text": "勠力",
+          "meaning": "共同出力，一同努力。",
+          "note": "须有合力参与者，不用于一个人独自用力。",
+          "dictionarySource": {
+            "word": "勠力",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%8B%A0%E5%8A%9B",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1158,
+        "sense": 0,
+        "originalGloss": "合力，齊力，共同努力"
+      }
+    },
+    {
+      "id": "wiktionary-1182-0",
+      "aliases": [
+        "媒人"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1182-0:0",
+          "text": "媒妁",
+          "meaning": "为他人撮合婚姻的人。",
+          "note": "只取婚姻媒介，不泛指买卖中介。",
+          "dictionarySource": {
+            "word": "媒妁",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AA%92%E5%A6%81",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1182,
+        "sense": 0,
+        "originalGloss": "媒人"
+      }
+    },
+    {
+      "id": "wiktionary-1191-0",
+      "aliases": [
+        "停止战争"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1191-0:0",
+          "text": "弭兵",
+          "meaning": "平息战事，停止用兵。",
+          "note": "是止息战争，不只是一次战斗中的短暂停顿。",
+          "dictionarySource": {
+            "word": "弭兵",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%BC%AD%E5%85%B5",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1191,
+        "sense": 0,
+        "originalGloss": "平息戰爭，停止出兵"
+      }
+    },
+    {
+      "id": "wiktionary-1195-0",
+      "aliases": [
+        "百姓疾苦"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1195-0:0",
+          "text": "民瘼",
+          "meaning": "人民在生活中承受的痛苦与困苦。",
+          "note": "民生语境，不限于疾病，也不是某个人的私怨。",
+          "dictionarySource": {
+            "word": "民瘼",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%B0%91%E7%98%BC",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1195,
+        "sense": 0,
+        "originalGloss": "人民的疾苦"
+      }
+    },
+    {
+      "id": "wiktionary-1218-0",
+      "aliases": [
+        "质朴不善言辞"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1218-0:0",
+          "text": "木讷",
+          "meaning": "为人质朴迟钝，不擅长言语表达。",
+          "note": "同时带质朴和不善辞令意味，不把暂时沉默等同木讷。",
+          "dictionarySource": {
+            "word": "木訥",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%9C%A8%E8%A8%A5",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1218,
+        "sense": 0,
+        "originalGloss": "質樸遲鈍，沒有口才"
+      }
+    },
+    {
+      "id": "wiktionary-1229-0",
+      "aliases": [
+        "旅店"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1229-0:0",
+          "text": "逆旅",
+          "meaning": "供旅客投宿的旅馆。",
+          "note": "是住宿处的名词，不指逆向行走或不顺的旅程。",
+          "dictionarySource": {
+            "word": "逆旅",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E9%80%86%E6%97%85",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1229,
+        "sense": 0,
+        "originalGloss": "旅館，旅社"
+      }
+    },
+    {
+      "id": "wiktionary-1231-0",
+      "aliases": [
+        "年龄"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1231-0:0",
+          "text": "年齿",
+          "meaning": "人的年岁。",
+          "note": "用于人的年龄，不泛指树龄、楼龄或物品年限。",
+          "dictionarySource": {
+            "word": "年齒",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%B9%B4%E9%BD%92",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1231,
+        "sense": 0,
+        "originalGloss": "年歲，年齡"
+      }
+    },
+    {
+      "id": "wiktionary-1234-0",
+      "aliases": [
+        "吞吞吐吐"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1234-0:0",
+          "text": "嗫嚅",
+          "meaning": "想说却又不敢说，言语迟疑不畅。",
+          "note": "保留不敢说的情状，不用于单纯口吃或忘词。",
+          "dictionarySource": {
+            "word": "囁嚅",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%9B%81%E5%9A%85",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1234,
+        "sense": 0,
+        "originalGloss": "有話想說又不敢說，吞吞吐吐的樣子"
+      }
+    },
+    {
+      "id": "wiktionary-1235-0",
+      "aliases": [
+        "社会安定"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1235-0:0",
+          "text": "宁靖",
+          "meaning": "社会秩序平稳安定。",
+          "note": "指公共秩序，不只表示个人心里平静。",
+          "dictionarySource": {
+            "word": "寧靖",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%AF%A7%E9%9D%96",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1235,
+        "sense": 0,
+        "originalGloss": "社會秩序安定"
+      }
+    },
+    {
+      "id": "wiktionary-1375-0",
+      "aliases": [
+        "降职"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1375-0:0",
+          "text": "左迁",
+          "meaning": "被降低官职或职位。",
+          "note": "传统官场语境尤常见，不是向左移动，也不等于彻底免职。",
+          "dictionarySource": {
+            "word": "左遷",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E5%B7%A6%E9%81%B7",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1375,
+        "sense": 0,
+        "originalGloss": "降職"
+      }
+    },
+    {
+      "id": "wiktionary-1397-0",
+      "aliases": [
+        "反省自己"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-1397-0:0",
+          "text": "自省",
+          "meaning": "审视自己的思想和行为。",
+          "note": "反省对象是自身，不用于指责别人。",
+          "dictionarySource": {
+            "word": "自省",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%87%AA%E7%9C%81",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 1397,
+        "sense": 0,
+        "originalGloss": "自我省察"
+      }
+    },
+    {
+      "id": "wiktionary-2562-0",
+      "aliases": [
+        "真心诚意"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-2562-0:0",
+          "text": "悃诚",
+          "meaning": "待人诚恳，出于真心。",
+          "note": "评价心意与态度，不等于已经作出承诺。",
+          "dictionarySource": {
+            "word": "悃誠",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E6%82%83%E8%AA%A0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 2562,
+        "sense": 0,
+        "originalGloss": "誠懇，真心誠意"
+      }
+    },
+    {
+      "id": "wiktionary-2659-0",
+      "aliases": [
+        "大不相同"
+      ],
+      "candidates": [
+        {
+          "id": "wiktionary-2659-0:0",
+          "text": "迥异",
+          "meaning": "彼此差别很大，明显不同。",
+          "note": "程度远强于略有差异，不只表示两个对象不是同一个。",
+          "dictionarySource": {
+            "word": "迥異",
+            "sourceUrl": "https://zh.wiktionary.org/wiki/%E8%BF%A5%E7%95%B0",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "provenance": {
+        "row": 2659,
+        "sense": 0,
+        "originalGloss": "相差極大，大不相同"
+      }
+    }
+  ],
+  "modifications": [
+    "与独立基础词表重合的白话索引不重复装载；保留逐条原始行号、义项与释义。"
+  ]
+}

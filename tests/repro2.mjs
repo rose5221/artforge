@@ -1,0 +1,43 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-first-run'] });
+const page = await browser.newPage(); await page.setViewport({ width: 1024, height: 768, isMobile: true, hasTouch: true });
+page.on('pageerror', e => console.log('pageerror', String(e).slice(0, 300)));
+const vis = s => page.evaluate(x => { const el = document.querySelector(x); if (!el) return 'missing'; const r = el.getBoundingClientRect(); return { hidden: el.hidden, w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y) }; }, s);
+await page.goto('http://127.0.0.1:4188', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => !document.getElementById('view-home').hidden);
+await page.click('#btn-new');
+await page.waitForFunction(() => !document.getElementById('view-capture').hidden);
+await (await page.$('#file-photo')).uploadFile('tests/fixtures/portrait.jpg');
+await page.waitForFunction(() => !document.getElementById('view-cutout').hidden && document.getElementById('cutout-canvas').width > 0, { timeout: 30000 });
+await page.click('#btn-auto');
+await page.waitForFunction(() => document.getElementById('cutout-progress').hidden, { timeout: 120000 });
+await page.click('#btn-cutout-ok');
+await page.waitForFunction(() => !document.getElementById('view-art').hidden);
+await page.click('#btn-art-add');
+await page.waitForFunction(() => !document.getElementById('view-bench').hidden, { timeout: 30000 });
+await new Promise(r => setTimeout(r, 800));
+await page.click('#btn-bench-next');
+await page.waitForFunction(() => !document.getElementById('type-actions').hidden, { timeout: 20000 });
+console.log('type actions:', JSON.stringify(await vis('#type-actions')));
+console.log('btn-type-back:', JSON.stringify(await vis('#btn-type-back')));
+// 横排 + 古诗装置插入
+await page.click('#text-direction [data-dir="horizontal"]');
+console.log('direction on =', await page.$eval('#text-direction .on', e => e.dataset.dir));
+await page.waitForFunction(() => /组词义对应/.test(document.getElementById('pd-status')?.textContent || ''), { timeout: 30000 });
+await page.type('#pd-input', '今天我很累，只想一个人安静地待着。');
+await page.click('#pd-run');
+await page.waitForFunction(() => !document.getElementById('pd-map').hidden);
+await page.click('#pd-insert');
+await new Promise(r => setTimeout(r, 700));
+const txt = await page.evaluate(() => {
+  const o = window.artforge.bench.canvas.getObjects().find(o => o.af && o.af.type === 'text');
+  return o ? { text: o.text, w: o.width, h: o.height, left: o.left, top: o.top, lines: o.textLines?.length } : null;
+});
+console.log('horizontal text:', JSON.stringify(txt));
+await page.screenshot({ path: '/tmp/artforge-e2e/repro2-type.png' });
+// 点回底板
+await page.click('#btn-type-back');
+await new Promise(r => setTimeout(r, 1000));
+console.log('after type-back: bench =', JSON.stringify(await vis('#view-bench')), 'typeActions =', JSON.stringify(await vis('#type-actions')));
+await page.screenshot({ path: '/tmp/artforge-e2e/repro2-back.png' });
+await browser.close();

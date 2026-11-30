@@ -1,0 +1,1381 @@
+[
+ {
+  "id": "abs-city",
+  "aliases": [
+   "城市"
+  ],
+  "candidates": [
+   {
+    "text": "城郭",
+    "meaning": "城墙围起的都邑，偏古义。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "市井",
+    "meaning": "街市与人间烟火。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "钢铁之林",
+    "meaning": "把高楼比作林，偏现代诗。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-future",
+  "aliases": [
+   "未来"
+  ],
+  "candidates": [
+   {
+    "text": "来日",
+    "meaning": "往后的日子。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "他年",
+    "meaning": "将来的某一年。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "明日",
+    "meaning": "近在眼前的将来。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-memory",
+  "aliases": [
+   "记忆",
+   "回忆"
+  ],
+  "candidates": [
+   {
+    "text": "旧忆",
+    "meaning": "从前的记忆。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "往迹",
+    "meaning": "旧日留下的痕迹。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "残忆",
+    "meaning": "只剩碎片的记忆。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-time",
+  "aliases": [
+   "时间"
+  ],
+  "candidates": [
+   {
+    "text": "流光",
+    "meaning": "流动而逝的时光。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "时序",
+    "meaning": "时间与节令的次序。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "岁月",
+    "meaning": "年岁的推移。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-lonely",
+  "aliases": [
+   "孤独"
+  ],
+  "candidates": [
+   {
+    "text": "孤绝",
+    "meaning": "孤身到极处。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "寂寥",
+    "meaning": "空旷而静。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "独处",
+    "meaning": "一个人待着。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-dream",
+  "aliases": [
+   "梦",
+   "做梦"
+  ],
+  "candidates": [
+   {
+    "text": "梦寐",
+    "meaning": "睡梦之中。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "幻境",
+    "meaning": "不实的境地。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "残梦",
+    "meaning": "将醒未醒的梦。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-light",
+  "aliases": [
+   "光",
+   "光线"
+  ],
+  "candidates": [
+   {
+    "text": "光华",
+    "meaning": "流动的光。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "明灭",
+    "meaning": "一亮一暗。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "流光",
+    "meaning": "可指光，也可指时。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-sound",
+  "aliases": [
+   "声音"
+  ],
+  "candidates": [
+   {
+    "text": "声息",
+    "meaning": "极轻的响动。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "余响",
+    "meaning": "响过之后残留的声。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "残响",
+    "meaning": "快消失的回声。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-night",
+  "aliases": [
+   "夜晚",
+   "夜里"
+  ],
+  "candidates": [
+   {
+    "text": "夜阑",
+    "meaning": "夜将尽。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "宵分",
+    "meaning": "半夜。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "长夜",
+    "meaning": "漫长的夜。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-dawn",
+  "aliases": [
+   "清晨",
+   "早晨"
+  ],
+  "candidates": [
+   {
+    "text": "侵晓",
+    "meaning": "天将亮。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "平旦",
+    "meaning": "天刚亮。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "晨光",
+    "meaning": "早晨的光。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-wind",
+  "aliases": [
+   "风"
+  ],
+  "candidates": [
+   {
+    "text": "长风",
+    "meaning": "远来的风。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "风息",
+    "meaning": "风的呼吸。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-rain",
+  "aliases": [
+   "雨"
+  ],
+  "candidates": [
+   {
+    "text": "霖雨",
+    "meaning": "久下不停的雨。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "细雨",
+    "meaning": "细密的雨。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "雨脚",
+    "meaning": "落下的雨丝。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-cloud",
+  "aliases": [
+   "云"
+  ],
+  "candidates": [
+   {
+    "text": "浮云",
+    "meaning": "飘着的云。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "云气",
+    "meaning": "聚散的云。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-sea",
+  "aliases": [
+   "海",
+   "大海"
+  ],
+  "candidates": [
+   {
+    "text": "沧海",
+    "meaning": "青苍的大海。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "溟渤",
+    "meaning": "极深的海。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-road",
+  "aliases": [
+   "路"
+  ],
+  "candidates": [
+   {
+    "text": "途程",
+    "meaning": "要走的路。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "行路",
+    "meaning": "走在路上。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-lamp",
+  "aliases": [
+   "灯"
+  ],
+  "candidates": [
+   {
+    "text": "灯火",
+    "meaning": "夜里亮着的灯。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "孤灯",
+    "meaning": "一盏独亮的灯。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-window",
+  "aliases": [
+   "窗",
+   "窗户"
+  ],
+  "candidates": [
+   {
+    "text": "轩窗",
+    "meaning": "有窗棂的窗。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "纸窗",
+    "meaning": "糊纸的窗。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-shadow",
+  "aliases": [
+   "影子",
+   "影"
+  ],
+  "candidates": [
+   {
+    "text": "形影",
+    "meaning": "身与影。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "暗影",
+    "meaning": "暗处的影。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-heart",
+  "aliases": [
+   "心"
+  ],
+  "candidates": [
+   {
+    "text": "心绪",
+    "meaning": "心里的情状。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "寸心",
+    "meaning": "方寸之心。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "心旌",
+    "meaning": "摇动的心。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-pain",
+  "aliases": [
+   "痛",
+   "疼痛"
+  ],
+  "candidates": [
+   {
+    "text": "痛楚",
+    "meaning": "难忍的痛。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "隐痛",
+    "meaning": "不声张的痛。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-love",
+  "aliases": [
+   "爱",
+   "喜欢"
+  ],
+  "candidates": [
+   {
+    "text": "眷恋",
+    "meaning": "舍不得放。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "心悦",
+    "meaning": "心里喜欢。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "偏爱",
+    "meaning": "只偏向一个。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-hate",
+  "aliases": [
+   "恨"
+  ],
+  "candidates": [
+   {
+    "text": "怨怼",
+    "meaning": "积在心里的怨。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "怅恨",
+    "meaning": "失意而恨。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-desire",
+  "aliases": [
+   "欲望"
+  ],
+  "candidates": [
+   {
+    "text": "欲念",
+    "meaning": "心里起的念。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "贪求",
+    "meaning": "想要的太多。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-void",
+  "aliases": [
+   "虚空"
+  ],
+  "candidates": [
+   {
+    "text": "太虚",
+    "meaning": "至大至空之处。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "空无",
+    "meaning": "什么都没有。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-cosmos",
+  "aliases": [
+   "宇宙"
+  ],
+  "candidates": [
+   {
+    "text": "寰宇",
+    "meaning": "四方上下。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "天地",
+    "meaning": "天与地。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-phone",
+  "aliases": [
+   "手机"
+  ],
+  "candidates": [
+   {
+    "text": "方寸",
+    "meaning": "一方小屏，也指心。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "掌中",
+    "meaning": "在掌心里。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-net",
+  "aliases": [
+   "网络",
+   "互联网"
+  ],
+  "candidates": [
+   {
+    "text": "网罗",
+    "meaning": "交织的网。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "无形之网",
+    "meaning": "看不见的网。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-signal",
+  "aliases": [
+   "信号"
+  ],
+  "candidates": [
+   {
+    "text": "信标",
+    "meaning": "远处发的讯号。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "电波",
+    "meaning": "空中往来的波。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-data",
+  "aliases": [
+   "数据"
+  ],
+  "candidates": [
+   {
+    "text": "虚数",
+    "meaning": "不实之数。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "数策",
+    "meaning": "以数相计。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-machine",
+  "aliases": [
+   "机器"
+  ],
+  "candidates": [
+   {
+    "text": "机械",
+    "meaning": "机巧之器。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "铁骨",
+    "meaning": "铁的骨架。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-metal",
+  "aliases": [
+   "金属"
+  ],
+  "candidates": [
+   {
+    "text": "金铁",
+    "meaning": "金与铁。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "冷金",
+    "meaning": "冷的金属。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-concrete",
+  "aliases": [
+   "混凝土"
+  ],
+  "candidates": [
+   {
+    "text": "灰壁",
+    "meaning": "灰色的墙。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "石骨",
+    "meaning": "石的骨架。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-neon",
+  "aliases": [
+   "霓虹"
+  ],
+  "candidates": [
+   {
+    "text": "霓光",
+    "meaning": "霓彩之光。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "彩灯",
+    "meaning": "彩色的灯。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-ruin",
+  "aliases": [
+   "废墟"
+  ],
+  "candidates": [
+   {
+    "text": "残垣",
+    "meaning": "断墙。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "废垒",
+    "meaning": "废弃的营垒。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-star",
+  "aliases": [
+   "星星",
+   "星"
+  ],
+  "candidates": [
+   {
+    "text": "星子",
+    "meaning": "细小的星。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "寒星",
+    "meaning": "清冷的星。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-moon",
+  "aliases": [
+   "月亮"
+  ],
+  "candidates": [
+   {
+    "text": "明月",
+    "meaning": "明亮的月。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "冷月",
+    "meaning": "清冷的月。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-sun",
+  "aliases": [
+   "太阳"
+  ],
+  "candidates": [
+   {
+    "text": "白日",
+    "meaning": "白亮的日。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "曦光",
+    "meaning": "初日之光。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-snow",
+  "aliases": [
+   "雪"
+  ],
+  "candidates": [
+   {
+    "text": "飞雪",
+    "meaning": "飘落的雪。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "寒英",
+    "meaning": "雪的别称。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-fire",
+  "aliases": [
+   "火"
+  ],
+  "candidates": [
+   {
+    "text": "焰",
+    "meaning": "火苗。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "火舌",
+    "meaning": "舔动的火。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-water",
+  "aliases": [
+   "水"
+  ],
+  "candidates": [
+   {
+    "text": "水色",
+    "meaning": "水的颜色。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "寒波",
+    "meaning": "冷的水波。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-mountain",
+  "aliases": [
+   "山"
+  ],
+  "candidates": [
+   {
+    "text": "远山",
+    "meaning": "远处的山。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "青山",
+    "meaning": "青翠的山。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-river",
+  "aliases": [
+   "河",
+   "河流"
+  ],
+  "candidates": [
+   {
+    "text": "长河",
+    "meaning": "长长的河。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "川流",
+    "meaning": "不停的水。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-bridge",
+  "aliases": [
+   "桥"
+  ],
+  "candidates": [
+   {
+    "text": "长桥",
+    "meaning": "长长的桥。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "石梁",
+    "meaning": "石桥。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-room",
+  "aliases": [
+   "房间"
+  ],
+  "candidates": [
+   {
+    "text": "空室",
+    "meaning": "空的屋子。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "四壁",
+    "meaning": "四面墙。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-door",
+  "aliases": [
+   "门"
+  ],
+  "candidates": [
+   {
+    "text": "门扉",
+    "meaning": "门扇。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "柴门",
+    "meaning": "简陋的门。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-mirror",
+  "aliases": [
+   "镜子"
+  ],
+  "candidates": [
+   {
+    "text": "明镜",
+    "meaning": "清亮的镜。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "鉴",
+    "meaning": "可作镜，也可作照见。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-photo",
+  "aliases": [
+   "照片"
+  ],
+  "candidates": [
+   {
+    "text": "旧影",
+    "meaning": "旧日的影像。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "小照",
+    "meaning": "小幅的像。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-silence",
+  "aliases": [
+   "沉默",
+   "安静"
+  ],
+  "candidates": [
+   {
+    "text": "寂然",
+    "meaning": "静而无声。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "无声",
+    "meaning": "没有声音。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-wait",
+  "aliases": [
+   "等待"
+  ],
+  "candidates": [
+   {
+    "text": "伫候",
+    "meaning": "久立等候。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "守候",
+    "meaning": "守着等。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-leave",
+  "aliases": [
+   "离开"
+  ],
+  "candidates": [
+   {
+    "text": "辞去",
+    "meaning": "告辞而去。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "远行",
+    "meaning": "往远处去。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-return",
+  "aliases": [
+   "回来"
+  ],
+  "candidates": [
+   {
+    "text": "归返",
+    "meaning": "回返。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "还家",
+    "meaning": "回到家里。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-forget",
+  "aliases": [
+   "忘记"
+  ],
+  "candidates": [
+   {
+    "text": "忘却",
+    "meaning": "忘掉。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "遗忘",
+    "meaning": "被时间丢下。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-remember",
+  "aliases": [
+   "记得"
+  ],
+  "candidates": [
+   {
+    "text": "犹记",
+    "meaning": "还记得。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "尚忆",
+    "meaning": "仍能想起。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-sad",
+  "aliases": [
+   "难过",
+   "伤心"
+  ],
+  "candidates": [
+   {
+    "text": "怅然",
+    "meaning": "若有所失。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "心伤",
+    "meaning": "心里受伤。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-happy",
+  "aliases": [
+   "开心",
+   "高兴"
+  ],
+  "candidates": [
+   {
+    "text": "欣然",
+    "meaning": "高兴的样子。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "欢喜",
+    "meaning": "心里喜悦。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-afraid",
+  "aliases": [
+   "害怕"
+  ],
+  "candidates": [
+   {
+    "text": "惶然",
+    "meaning": "惊慌不安。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "生畏",
+    "meaning": "生出畏惧。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-free",
+  "aliases": [
+   "自由"
+  ],
+  "candidates": [
+   {
+    "text": "自在",
+    "meaning": "无拘无束。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "无羁",
+    "meaning": "没有缰绳。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-secret",
+  "aliases": [
+   "秘密"
+  ],
+  "candidates": [
+   {
+    "text": "隐衷",
+    "meaning": "藏在心里的情由。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "私语",
+    "meaning": "低声说的话。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-lie",
+  "aliases": [
+   "谎言",
+   "撒谎"
+  ],
+  "candidates": [
+   {
+    "text": "虚辞",
+    "meaning": "不实的言辞。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "诳语",
+    "meaning": "骗人的话。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-truth",
+  "aliases": [
+   "真相"
+  ],
+  "candidates": [
+   {
+    "text": "实相",
+    "meaning": "本来的样子。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "本真",
+    "meaning": "本来的真。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-fate",
+  "aliases": [
+   "命运"
+  ],
+  "candidates": [
+   {
+    "text": "天命",
+    "meaning": "天所注定。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "数命",
+    "meaning": "气数。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-soul",
+  "aliases": [
+   "灵魂"
+  ],
+  "candidates": [
+   {
+    "text": "神魂",
+    "meaning": "魂灵。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "精魄",
+    "meaning": "精神与魂魄。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-body",
+  "aliases": [
+   "身体"
+  ],
+  "candidates": [
+   {
+    "text": "形骸",
+    "meaning": "形体的躯壳。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "身躯",
+    "meaning": "身子。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-eyes",
+  "aliases": [
+   "眼睛"
+  ],
+  "candidates": [
+   {
+    "text": "双眸",
+    "meaning": "两只眼。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "目光",
+    "meaning": "眼的去处。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-hair",
+  "aliases": [
+   "头发"
+  ],
+  "candidates": [
+   {
+    "text": "鬓发",
+    "meaning": "鬓边的发。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "青丝",
+    "meaning": "黑发。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-clothes",
+  "aliases": [
+   "衣服"
+  ],
+  "candidates": [
+   {
+    "text": "衣裳",
+    "meaning": "上衣下裳。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "衫",
+    "meaning": "薄衣。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-wine",
+  "aliases": [
+   "酒"
+  ],
+  "candidates": [
+   {
+    "text": "浊酒",
+    "meaning": "未滤的酒。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "清樽",
+    "meaning": "清酒的杯。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-music",
+  "aliases": [
+   "音乐"
+  ],
+  "candidates": [
+   {
+    "text": "丝竹",
+    "meaning": "弦管之音。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "乐音",
+    "meaning": "乐的声音。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-song",
+  "aliases": [
+   "歌",
+   "唱歌"
+  ],
+  "candidates": [
+   {
+    "text": "歌吟",
+    "meaning": "且歌且吟。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "长歌",
+    "meaning": "放声而歌。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-picture",
+  "aliases": [
+   "画"
+  ],
+  "candidates": [
+   {
+    "text": "丹青",
+    "meaning": "画的事。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "图卷",
+    "meaning": "一卷画。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-book",
+  "aliases": [
+   "书"
+  ],
+  "candidates": [
+   {
+    "text": "书卷",
+    "meaning": "成卷的书。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "简册",
+    "meaning": "编起来的简。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ },
+ {
+  "id": "abs-poem",
+  "aliases": [
+   "诗"
+  ],
+  "candidates": [
+   {
+    "text": "诗章",
+    "meaning": "成章的诗。",
+    "note": "抽象义项补充，按语境选用。"
+   },
+   {
+    "text": "韵语",
+    "meaning": "有韵的句子。",
+    "note": "抽象义项补充，按语境选用。"
+   }
+  ]
+ }
+]

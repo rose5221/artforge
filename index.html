@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>造物装置 · 视觉艺术生成装置</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="btn-home" title="回到工程列表">造物装置<small>VISUAL ART DEVICE</small></button>
+  <ol class="steps" id="steps">
+    <li data-step="capture"><i>01</i>拍摄</li><li data-step="cutout"><i>02</i>抠图</li><li data-step="art"><i>03</i>装置</li>
+    <li data-step="bench"><i>04</i>底板</li><li data-step="type"><i>05</i>排版</li><li data-step="export"><i>06</i>出图</li>
+  </ol>
+  <div class="top-actions"><span id="project-tag"></span></div>
+</header>
+
+<main>
+  <section id="view-home" class="view" hidden>
+    <div class="home">
+      <div class="card start">
+        <div class="foil-face" data-foil="dark" data-tilt aria-hidden="true"></div>
+        <p class="mono caption">1500 NM GRATING · ORDERS 1 : 0.5 : 0.3</p>
+        <h1>拍下它，<br>把现实装进九台艺术装置。</h1>
+        <p class="lead">实时拍摄 → 抠出素材 → 过一道艺术装置 → 摆到底板上 → 排字出图。全部在本机完成，照片不出这台设备。</p>
+        <label class="field"><span>工程名称</span><input id="new-name" maxlength="24" placeholder="给这一批作品起个名字"></label>
+        <label class="field"><span>底板比例</span>
+          <select id="new-ratio">
+            <option value="1500x2000">竖版 3:4</option><option value="1600x1600">方形 1:1</option><option value="2000x1500">横版 4:3</option>
+            <option value="1080x1920">手机屏 9:16</option><option value="1748x2480">A4 竖</option>
+          </select></label>
+        <button data-foil="light" data-tilt class="btn primary xl" id="btn-new">新建工程，开始拍</button>
+      </div>
+      <div class="card archive">
+        <div class="card-head"><h2>工程存档</h2><span id="archive-count"></span></div>
+        <div id="project-list" class="project-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-capture" class="view" hidden>
+    <div class="stage card">
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="scan" id="scan" hidden><i></i><b>正在扫描</b></div>
+      <div class="cam-empty" id="cam-empty"><p>镜头未开启</p><small>也可以直接上传照片，或在 iPad 上点「调起相机」。</small></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="btn-cam-start">开启镜头</button>
+      <select id="cam-facing"><option value="environment">后置镜头</option><option value="user">前置镜头</option></select>
+      <button data-foil="light" data-tilt class="btn primary xl" id="btn-shutter" disabled>拍摄</button>
+      <label class="btn">上传照片<input type="file" id="file-photo" accept="image/*" hidden></label>
+      <label class="btn">调起相机<input type="file" id="file-capture" accept="image/*" capture="environment" hidden></label>
+      <button class="btn ghost" id="btn-capture-back">返回工程</button>
+    </div>
+  </section>
+
+  <section id="view-cutout" class="view" hidden>
+    <div class="stage card checker" id="cutout-stage"><canvas id="cutout-canvas"></canvas>
+      <div class="progress" id="cutout-progress" hidden><div class="spinner"></div><span id="cutout-progress-text"></span></div>
+    </div>
+    <aside class="panel">
+      <h3>抠图</h3>
+      <button data-foil="light" data-tilt class="btn primary wide" id="btn-auto">自动抠图</button>
+      <div class="seg" id="brush-mode"><button data-mode="restore" class="on">保留</button><button data-mode="erase">抹除</button></div>
+      <label class="field"><span>笔刷 <b id="brush-size-v"></b></span><input type="range" id="brush-size" min="8" max="160" value="48"></label>
+      <label class="field"><span>笔刷硬度</span><input type="range" id="brush-hard" min="0" max="1" step="0.05" value="0.6"></label>
+      <div class="row two">
+        <label class="field"><span>边缘收缩</span><input type="range" id="brush-edge" min="-40" max="40" value="0"></label>
+        <label class="field"><span>羽化</span><input type="range" id="brush-feather" min="0" max="20" value="0"></label>
+      </div>
+      <div class="row">
+        <button class="btn small" id="btn-mask-undo">撤销</button><button class="btn small" id="btn-mask-all">全选</button><button class="btn small" id="btn-mask-none">清空</button><button class="btn small" id="btn-mask-reset">回到自动</button>
+      </div>
+      <div class="row end">
+        <button class="btn ghost" id="btn-cutout-back">重拍</button>
+        <button data-foil="light" data-tilt class="btn primary" id="btn-cutout-ok">就这块素材</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="view-art" class="view" hidden>
+    <div class="stage card checker art-stage"><canvas id="art-preview"></canvas><div class="stage-tools"><button class="btn small" id="btn-art-compare">按住看原图</button></div></div>
+    <aside class="panel art-panel">
+      <h3>艺术装置</h3>
+      <div class="style-grid" id="style-grid"></div>
+      <div class="art-name"><b id="art-name"></b><span id="art-en"></span><p id="art-desc"></p></div>
+      <div class="params" id="art-params"></div>
+      <div class="tint-block">
+        <div class="tint-head"><span>调色</span><small>主色压在暗部，辅色提亮高光</small></div>
+        <div class="row two">
+          <label class="field"><span>主色</span><input type="color" id="tint-a" value="#ff5ec4"></label>
+          <label class="field"><span>辅色</span><input type="color" id="tint-b" value="#7ef0ff"></label>
+        </div>
+        <label class="field"><span>染色强度 <b id="tint-v">0%</b></span><input type="range" id="tint-mix" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <div class="row"><button class="btn" id="btn-art-reroll">再掷一次</button></div>
+      <div class="row end">
+        <button class="btn ghost" id="btn-art-rephoto">重拍</button>
+        <button data-foil="light" data-tilt class="btn primary wide" id="btn-art-add">加入底板</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="view-bench" class="view" hidden>
+    <div class="stage card bench-holder" id="bench-holder"><canvas id="bench"></canvas></div>
+    <aside class="panel bench-panel">
+      <div class="panel-scroll">
+      <nav class="tabs" id="bench-tabs">
+        <button data-tab="board" class="on">底板</button><button data-tab="items">素材</button><button data-tab="text">文字</button>
+      </nav>
+      <div class="pane" data-pane="board">
+        <label class="field"><span>底板类型</span><select id="bg-type"><option value="texture">颜色 + 纹理</option><option value="image">上传图片</option></select></label>
+        <div id="bg-texture" class="sub">
+          <div class="swatches" id="bg-textures"></div>
+          <div class="row two">
+            <label class="field"><span>颜色一</span><input type="color" id="bg-color-a" value="#f6f1e7"></label>
+            <label class="field" id="bg-color-b-field"><span>颜色二</span><input type="color" id="bg-color-b" value="#6b7280"></label>
+          </div>
+          <div class="row"><label class="field grow"><span>换一种纹路</span><button class="btn small" id="bg-reroll">重掷种子</button></label></div>
+        </div>
+        <div id="bg-image" class="sub" hidden>
+          <label class="btn wide">选择图片<input type="file" id="file-bg" accept="image/*" hidden></label>
+          <p class="hint">图片会铺满底板，按比例裁切。</p>
+        </div>
+      </div>
+      <div class="pane" data-pane="items" hidden>
+        <h4>素材库 <small>点一下，再放一份到底板上</small></h4>
+        <div class="materials" id="material-list"></div>
+        <h4>选中的对象</h4>
+        <div class="sel-tools" id="sel-tools">
+          <div class="row wrap">
+            <button class="btn small" data-act="front">置顶</button><button class="btn small" data-act="back">置底</button>
+            <button class="btn small" data-act="flip">水平翻转</button><button class="btn small" data-act="copy">复制</button>
+            <button class="btn small danger" data-act="delete">删除</button>
+          </div>
+          <label class="field"><span>透明度 <b id="sel-opacity-v"></b></span><input type="range" id="sel-opacity" min="0.1" max="1" step="0.05" value="1"></label>
+          <div class="seg" id="sel-shadow"><button data-shadow="none">无阴影</button><button data-shadow="soft" class="on">柔影</button><button data-shadow="hard">硬影</button></div>
+        </div>
+        <p class="hint" id="sel-hint">点画面里的素材，可以拖动、缩放、旋转。</p>
+      </div>
+      <div class="pane" data-pane="text" hidden>
+        <details class="poem-fold" open><summary>古诗装置 <small>白话换古语，再把字放到画面上</small></summary><div id="poem-device"></div></details>
+        <details class="poem-fold"><summary>直接写 <small>自己粘贴一句话</small></summary>
+          <textarea id="text-input" rows="3" placeholder="粘贴或输入要排上去的文字"></textarea>
+          <div class="row"><button class="btn small" id="btn-clipboard">从剪贴板粘贴</button><button class="btn small" id="btn-text-input-add">贴到画面</button></div>
+        </details>
+        <label class="field"><span>字体</span><select id="text-font"></select></label>
+        <div class="row two">
+          <label class="field"><span>字号 <b id="text-size-v"></b></span><input type="range" id="text-size" min="24" max="260" value="96"></label>
+          <label class="field"><span>行距</span><input type="range" id="text-line" min="0.9" max="2.2" step="0.05" value="1.3"></label>
+        </div>
+        <div class="row two">
+          <label class="field"><span>字色</span><input type="color" id="text-color" value="#111111"></label>
+          <label class="field"><span>描边色</span><input type="color" id="text-stroke" value="#ffffff"></label>
+        </div>
+        <div class="row two">
+          <label class="field"><span>描边宽 <b id="text-stroke-v"></b></span><input type="range" id="text-stroke-w" min="0" max="14" value="0"></label>
+          <label class="field"><span>字间距</span><input type="range" id="text-spacing" min="-100" max="800" value="0"></label>
+        </div>
+        <div class="seg" id="text-direction"><button data-dir="vertical" class="on">竖排</button><button data-dir="horizontal">横排</button></div>
+        <div class="seg" id="text-align"><button data-align="left" class="on">左齐</button><button data-align="center">居中</button><button data-align="right">右齐</button></div>
+        <div class="seg" id="text-shadow"><button data-shadow="none" class="on">无影</button><button data-shadow="soft">投影</button></div>
+      </div>
+      </div>
+      <div class="row end bench-actions" id="bench-actions">
+        <button class="btn" id="btn-bench-save" title="保留工程存档，回去继续拍">暂存 · 继续拍</button>
+        <button data-foil="light" data-tilt class="btn primary" id="btn-bench-next" title="保留存档并进入字体排版">产出</button>
+      </div>
+      <div class="row end bench-actions" id="type-actions" hidden>
+        <button class="btn ghost" id="btn-type-back">回底板</button>
+        <button class="btn" id="btn-type-skip" title="不加文字，直接出图">跳过，直接出图</button>
+        <button data-foil="light" data-tilt class="btn primary" id="btn-type-next" title="带着文字出图">出图</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="view-export" class="view" hidden>
+    <div class="stage card export-stage"><img id="export-preview" alt="出图预览"></div>
+    <aside class="panel">
+      <h3>出图</h3>
+      <label class="field"><span>输出尺寸</span><select id="export-scale"><option value="1">标准（<span id="export-size-1"></span>）</option><option value="2" selected>高清 ×2（<span id="export-size-2"></span>）</option></select></label>
+      <button data-foil="light" data-tilt class="btn primary wide xl" id="btn-save-album">保存到相册</button>
+      <button class="btn wide" id="btn-download">下载 PNG</button>
+      <div class="row">
+        <button class="btn ghost" id="btn-export-back">回到底板</button>
+        <button class="btn ghost" id="btn-export-home">回到工程</button>
+      </div>
+      <p class="hint">iPad / iPhone 上会弹出系统分享面板，选「存储图像」即可存进相册。Mac 上是直接下载。</p>
+    </aside>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<div id="busy" class="busy" hidden><div class="spinner"></div><span id="busy-text">处理中</span></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
