@@ -717,14 +717,22 @@ window.artforge.fileToImage = fileToImage;
 // 设备自检：在 iOS 壳里打开 ?selftest=1，把结果直接印在页面上。
 async function runSelfTest() {
   const lines = [];
-  const add = (name, ok, extra = '') => lines.push(`${ok ? '✓' : '✗'} ${name}${extra ? ' · ' + extra : ''}`);
-  add('安全上下文', location.protocol === 'https:', location.origin);
+  const panel = document.createElement('pre');
+  panel.id = 'selftest';
+  panel.style.cssText = 'position:fixed;inset:12px 12px auto 12px;z-index:9999;margin:0;padding:16px;background:#0c0b10;color:#ececf2;border:1px solid #c9c8d4;border-radius:12px;font:13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:78vh;overflow:auto';
+  document.body.append(panel);
+  const render = () => { panel.textContent = '设备自检\n' + lines.join('\n') + '\n\nUA: ' + navigator.userAgent; };
+  const add = (name, ok, extra = '') => { lines.push(`${ok ? '✓' : '✗'} ${name}${extra ? ' · ' + extra : ''}`); render(); };
+  render();
+
+  add('安全上下文', location.protocol === 'https:' || location.hostname === '127.0.0.1', location.origin);
+  add('跨源隔离', Boolean(self.crossOriginIsolated), self.crossOriginIsolated ? '多线程 WASM 可用' : '退回单线程');
   add('navigator.mediaDevices', Boolean(navigator.mediaDevices), typeof navigator.mediaDevices?.getUserMedia);
   add('createImageBitmap', typeof createImageBitmap === 'function');
   add('WebGL2', Boolean(document.createElement('canvas').getContext('webgl2')));
   add('canvas.toBlob', typeof HTMLCanvasElement.prototype.toBlob === 'function');
+
   try {
-    // 造一张 JPEG，再走一遍 fileToImage（和用户上传照片完全同一条路）
     const src = document.createElement('canvas');
     src.width = 320; src.height = 240;
     const g = src.getContext('2d');
@@ -735,28 +743,107 @@ async function runSelfTest() {
     const file = new File([blob], 'selftest.jpg', { type: 'image/jpeg' });
     const img = await fileToImage(file);
     add('fileToImage 解码', img.width === 320 && img.height === 240, `${img.width}×${img.height}`);
-    // 导出路径
     const out = document.createElement('canvas');
     out.width = 64; out.height = 64;
     out.getContext('2d').drawImage(src, 0, 0, 64, 64);
     const png = await new Promise(r => out.toBlob(r, 'image/png'));
     add('PNG 导出', Boolean(png), png ? Math.round(png.size / 1024) + ' KB' : '');
-    // 相机能力（模拟器没有摄像头，这里预期是 NotAllowed/NotFound 才算接口正常）
-    if (navigator.mediaDevices?.getUserMedia) {
-      try {
-        const s = await navigator.mediaDevices.getUserMedia({ video: true });
-        s.getTracks().forEach(t => t.stop());
-        add('摄像头', true, '已获取视频流');
-      } catch (error) {
-        add('摄像头接口', ['NotFoundError', 'NotAllowedError', 'NotReadableError', 'OverconstrainedError'].includes(error.name), error.name);
-      }
-    } else add('摄像头接口', false, '缺少 getUserMedia');
   } catch (error) {
-    add('自检异常', false, error.message);
+    add('解码 / 导出', false, error.message);
   }
-  const panel = document.createElement('pre');
-  panel.id = 'selftest';
-  panel.textContent = '设备自检\n' + lines.join('\n') + '\n\nUA: ' + navigator.userAgent;
-  panel.style.cssText = 'position:fixed;inset:12px 12px auto 12px;z-index:9999;margin:0;padding:16px;background:#0c0b10;color:#ececf2;border:1px solid #c9c8d4;border-radius:12px;font:13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:60vh;overflow:auto';
-  document.body.append(panel);
+
+  // 包内静态资源：古诗词表、抠图模型（HEAD 只看大小，不下载 88 MB）
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}poem-device/data/lexicon.json`, { cache: 'no-store' });
+    const list = await r.json();
+    add('古诗词表', r.ok && Array.isArray(list), `${r.status} · ${Array.isArray(list) ? list.length : 0} 组`);
+  } catch (error) {
+    add('古诗词表', false, error.message);
+  }
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}models/isnet/onnx/model_fp16.onnx`, { method: 'HEAD' });
+    const mb = Math.round((+(r.headers.get('content-length') || 0)) / 1048576);
+    add('抠图模型文件', r.ok && mb > 50, `${r.status} · ${mb} MB`);
+  } catch (error) {
+    add('抠图模型文件', false, error.message);
+  }
+
+  // 本地存档：IndexedDB + localStorage
+  try {
+    const ok = await new Promise((resolve, reject) => {
+      const req = indexedDB.open('artforge-selftest', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('kv');
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const db = req.result;
+        try {
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put('ok', 'k');
+          tx.oncomplete = () => {
+            const get = db.transaction('kv', 'readonly').objectStore('kv').get('k');
+            get.onsuccess = () => { const good = get.result === 'ok'; db.close(); indexedDB.deleteDatabase('artforge-selftest'); resolve(good); };
+            get.onerror = () => reject(get.error);
+          };
+          tx.onerror = () => reject(tx.error);
+        } catch (error) { reject(error); }
+      };
+    });
+    add('IndexedDB', ok);
+  } catch (error) {
+    add('IndexedDB', false, error.message);
+  }
+  try {
+    localStorage.setItem('artforge-selftest', '1');
+    add('localStorage', localStorage.getItem('artforge-selftest') === '1');
+    localStorage.removeItem('artforge-selftest');
+  } catch (error) {
+    add('localStorage', false, error.message);
+  }
+
+  // 像素引擎：不经过相机，直接喂一张渐变图
+  try {
+    const c = document.createElement('canvas');
+    c.width = 48; c.height = 48;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 48, 48);
+    grad.addColorStop(0, '#e33'); grad.addColorStop(1, '#36c');
+    g.fillStyle = grad; g.fillRect(0, 0, 48, 48);
+    const result = applyPixel(g.getImageData(0, 0, 48, 48), defaults());
+    add('像素引擎', result.meta.w > 0 && result.meta.colors > 0, `${result.meta.w}×${result.meta.h} · ${result.meta.colors} 色`);
+  } catch (error) {
+    add('像素引擎', false, error.message);
+  }
+
+  // 相机接口（模拟器没有摄像头，NotFound 也算接口正常）
+  if (navigator.mediaDevices?.getUserMedia) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      stream.getTracks().forEach(t => t.stop());
+      add('摄像头', true, '已获取视频流');
+    } catch (error) {
+      add('摄像头接口', ['NotFoundError', 'NotAllowedError', 'NotReadableError', 'OverconstrainedError'].includes(error.name), error.name);
+    }
+  } else add('摄像头接口', false, '缺少 getUserMedia');
+
+  // 慢测试：真正加载 ISNet 跑一次推理
+  if (new URLSearchParams(location.search).get('selftest') === 'model') {
+    lines.push('… 正在加载抠图模型并推理');
+    render();
+    const index = lines.length - 1;
+    try {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#c9a98a'; g.fillRect(0, 0, 256, 256);
+      g.fillStyle = '#d43a2f'; g.beginPath(); g.arc(128, 128, 82, 0, Math.PI * 2); g.fill();
+      const mask = await autoCutout(g.getImageData(0, 0, 256, 256), msg => { lines[index] = '… ' + msg; render(); });
+      const foreground = mask.reduce((sum, value) => sum + (value > 0.5 ? 1 : 0), 0);
+      lines.splice(index, 1);
+      add('抠图模型推理', mask.length === 256 * 256 && foreground > 0, `${foreground} px 前景`);
+    } catch (error) {
+      lines.splice(index, 1);
+      add('抠图模型推理', false, error.message);
+    }
+  }
+  render();
 }

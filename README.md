@@ -10,7 +10,7 @@
 - iPad / iPhone 用 Safari 打开同一地址；「保存到相册」走系统分享面板。
 - 手机上预览固定在屏幕上半，参数面板在下面独立滚动；首页、底板、文字页都按竖屏重排过。
 
-**未签名 IPA（v1.2）**：`build/ipa/artforge-unsigned.ipa`（也在 Releases 里）。WKWebView 壳，加载上面的在线地址，带相机授权回调（WKUIDelegate）与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选。装好后先在首页点「设备自检」，逐项确认相机、解码、导出是否可用。
+**完整离线未签名 IPA（v1.3，107 MB）**：`build/ipa-full/artforge-offline-unsigned.ipa`（也在 Releases 里）。网页本体、88 MB 抠图模型、onnxruntime WASM、字体、古诗词表全部打进 App；App 内起一个只监听 `127.0.0.1` 的静态服务器，WKWebView 从 `http://127.0.0.1:41888/` 加载，不依赖外网。带相机授权回调（WKUIDelegate）与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选。装好后先在首页点「设备自检」，真机排查可用启动参数 `-selftest` / `-modeltest`。v1.2 的 28 KB 壳只加载线上地址，已被 v1.3 取代。
 
 **本地运行（可多线程，抠图约 2 秒）**：
 
@@ -68,6 +68,7 @@ tests/e2e.mjs      全流程回归（含自动抠图）
 tests/pixel.mjs    像素流程 + 手机竖屏回归（不跑模型，约 10 秒）
 tests/pages.mjs    子路径部署回归（GitHub Pages /artforge/）
 tests/skin.mjs     镭射箔灯位回归
+ios/Artforge/       WKWebView 壳 + LocalServer.swift（包内 127.0.0.1 静态服务器）
 ```
 
 ## 验证
@@ -84,6 +85,10 @@ BASE=/artforge/ npm run build
 mkdir -p /tmp/artforge-pages && ln -sf "$PWD/dist" /tmp/artforge-pages/artforge
 (cd /tmp/artforge-pages && python3 -m http.server 4191 --bind 127.0.0.1 &)
 node tests/pages.mjs http://127.0.0.1:4191/artforge/
+
+# 离线 IPA 自检（模拟器）：包内服务器、模型、存储、像素引擎、摄像头
+xcrun simctl launch booted com.rose5221.artforge -selftest
+xcrun simctl launch booted com.rose5221.artforge -modeltest
 ```
 
 截图落在 `/tmp/artforge-e2e/` 与 `/tmp/artforge-pixel/`。

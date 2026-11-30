@@ -9,8 +9,8 @@
   <key>CFBundleName</key><string>造物装置</string>
   <key>CFBundleDisplayName</key><string>造物装置</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.2</string>
-  <key>CFBundleVersion</key><string>3</string>
+  <key>CFBundleShortVersionString</key><string>1.3</string>
+  <key>CFBundleVersion</key><string>4</string>
   <key>MinimumOSVersion</key><string>15.0</string>
   <key>LSRequiresIPhoneOS</key><true/>
   <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
@@ -19,6 +19,17 @@
   <key>DTPlatformVersion</key><string>27.2</string>
   <key>DTXcode</key><string>2720</string>
   <key>NSPhotoLibraryUsageDescription</key><string>用于从相册选择要抠图的照片。</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key><true/>
+    <key>NSExceptionDomains</key>
+    <dict>
+      <key>127.0.0.1</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+      </dict>
+    </dict>
+  </dict>
   <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
   <key>UILaunchScreen</key><dict/>
   <key>UISupportedInterfaceOrientations</key>
