@@ -4,6 +4,15 @@
 
 ## 打开
 
+**在线版（推荐，打开就能用）**：https://rose5221.github.io/artforge/
+
+- 首次进入会下载约 88 MB 抠图模型（约 30–60 秒，之后走浏览器缓存），没有跨源隔离时自动退回单线程，抠图约 7 秒。
+- iPad / iPhone 用 Safari 打开同一地址；「保存到相册」走系统分享面板。
+
+**未签名 IPA**：`build/ipa/artforge-unsigned.ipa`（也在 Releases 里）。这是一个 WKWebView 壳，加载上面的在线地址，带相机权限与原生「存相册」桥。签名方式：Sideloadly / AltStore / TrollStore 任选，用你自己的证书或 TrollStore 直接装。
+
+**本地运行（可多线程，抠图约 2 秒）**：
+
 - 双击 `打开造物装置.command`（首次会自动构建并下载抠图模型，约 96 MB，带 SHA-256 校验），或
 - 命令行：`npm install && npm run build && npm start`，再打开 http://127.0.0.1:4188
 
