@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>造物装置 · 视觉艺术生成装置</title>
+<title>造物装置 · 像素工坊</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 <header class="top">
-  <button class="brand" id="btn-home" title="回到工程列表">造物装置<small>VISUAL ART DEVICE</small></button>
+  <button class="brand" id="btn-home" title="回到工程列表">造物装置<small>PIXEL FORGE</small></button>
   <ol class="steps" id="steps">
-    <li data-step="capture"><i>01</i>拍摄</li><li data-step="cutout"><i>02</i>抠图</li><li data-step="art"><i>03</i>装置</li>
+    <li data-step="capture"><i>01</i>拍摄</li><li data-step="cutout"><i>02</i>抠图</li><li data-step="art"><i>03</i>像素</li>
     <li data-step="bench"><i>04</i>底板</li><li data-step="type"><i>05</i>排版</li><li data-step="export"><i>06</i>出图</li>
   </ol>
   <div class="top-actions"><span id="project-tag"></span></div>
@@ -24,8 +24,8 @@
       <div class="card start">
         <div class="foil-face" data-foil="dark" data-tilt aria-hidden="true"></div>
         <p class="mono caption">1500 NM GRATING · ORDERS 1 : 0.5 : 0.3</p>
-        <h1>拍下它，<br>把现实装进九台艺术装置。</h1>
-        <p class="lead">实时拍摄 → 抠出素材 → 过一道艺术装置 → 摆到底板上 → 排字出图。全部在本机完成，照片不出这台设备。</p>
+        <h1>拍下它，<br>把现实炼成一枚像素精灵。</h1>
+        <p class="lead">实时拍摄 → 抠出素材 → 压成像素 → 摆到底板上 → 排字出图。调色板、抖动、描边、受光都能拧，全部在本机完成，照片不出这台设备。</p>
         <label class="field"><span>工程名称</span><input id="new-name" maxlength="24" placeholder="给这一批作品起个名字"></label>
         <label class="field"><span>底板比例</span>
           <select id="new-ratio">
@@ -83,22 +83,32 @@
   </section>
 
   <section id="view-art" class="view" hidden>
-    <div class="stage card checker art-stage"><canvas id="art-preview"></canvas><div class="stage-tools"><button class="btn small" id="btn-art-compare">按住看原图</button></div></div>
+    <div class="stage card checker art-stage">
+      <canvas id="art-preview"></canvas>
+      <div class="pixel-grid" id="pixel-grid" hidden aria-hidden="true"></div>
+      <div class="stage-tools">
+        <button class="btn small" id="btn-art-compare">按住看原图</button>
+        <button class="btn small" id="btn-art-grid">像素网格</button>
+        <button class="btn small" id="btn-art-save">存像素图</button>
+      </div>
+      <span class="pixel-stats" id="pixel-stats"></span>
+    </div>
     <aside class="panel art-panel">
-      <h3>艺术装置</h3>
-      <div class="style-grid" id="style-grid"></div>
-      <div class="art-name"><b id="art-name"></b><span id="art-en"></span><p id="art-desc"></p></div>
-      <div class="params" id="art-params"></div>
-      <div class="tint-block">
-        <div class="tint-head"><span>调色</span><small>主色压在暗部，辅色提亮高光</small></div>
+      <div class="art-head"><h3>像素装置</h3><span class="mono">PIXEL ART</span></div>
+      <div class="art-name"><b id="art-name">像素艺术</b><p id="art-desc"></p></div>
+      <div class="palette-strip" id="pixel-palette" aria-label="当前调色板"></div>
+      <div class="preset-strip" id="preset-strip" aria-label="像素预设"></div>
+      <details class="tint-fold">
+        <summary>染色 <small>主色压暗部，辅色提亮高光；染色后再进调色板</small></summary>
         <div class="row two">
           <label class="field"><span>主色</span><input type="color" id="tint-a" value="#ff5ec4"></label>
           <label class="field"><span>辅色</span><input type="color" id="tint-b" value="#7ef0ff"></label>
         </div>
         <label class="field"><span>染色强度 <b id="tint-v">0%</b></span><input type="range" id="tint-mix" min="0" max="1" step="0.01" value="0"></label>
-      </div>
+      </details>
+      <div class="params" id="art-params"></div>
       <div class="row"><button class="btn" id="btn-art-reroll">再掷一次</button></div>
-      <div class="row end">
+      <div class="row end art-actions">
         <button class="btn ghost" id="btn-art-rephoto">重拍</button>
         <button data-foil="light" data-tilt class="btn primary wide" id="btn-art-add">加入底板</button>
       </div>

@@ -12,7 +12,7 @@ const round = v => Math.round(v * 1000) / 1000;
 
 export function createBench(canvasEl, project, hooks = {}) {
   const holder = canvasEl.parentElement; // 先取：fabric 随后会把 canvas 包进自己的容器
-  const canvas = new fabric.Canvas(canvasEl, { preserveObjectStacking: true, uniformScaling: true, selection: false, stopContextMenu: true });
+  const canvas = new fabric.Canvas(canvasEl, { preserveObjectStacking: true, uniformScaling: true, selection: false, stopContextMenu: true, imageSmoothingEnabled: false });
   let background = null, placed = 0;
 
   const emitSelect = target => hooks.onSelect?.(target?.af ? target : null);
@@ -70,8 +70,9 @@ export function createBench(canvasEl, project, hooks = {}) {
   // 一句长诗横排时会比底板还宽：按比例缩到画布内，不裁字。
   function fitText(t) {
     const maxW = project.canvas.w * 0.9, maxH = project.canvas.h * 0.82;
-    const k = Math.min(1, maxW / Math.max(1, t.width), maxH / Math.max(1, t.height));
-    if (k < 1) t.scale(k);
+    // getScaledWidth 已经含缩放；旧写法拿未缩放宽度算，反复改字号会把字越缩越小。
+    const k = Math.min(1, maxW / Math.max(1, t.getScaledWidth()), maxH / Math.max(1, t.getScaledHeight()));
+    if (k < 1) t.set({ scaleX: t.scaleX * k, scaleY: t.scaleY * k });
   }
 
   function applyTransform(obj, item) {
@@ -95,6 +96,7 @@ export function createBench(canvasEl, project, hooks = {}) {
 
   async function makeImage(material, item = {}) {
     const img = await fabric.FabricImage.fromURL(material.art);
+    img.imageSmoothing = false; // 像素素材放大时保持硬边，不进插值
     img.af = { type: 'image', id: item.id || uid(), materialId: material.id };
     if (item.scaleX != null) applyTransform(img, item);
     else {

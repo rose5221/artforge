@@ -4,7 +4,11 @@ import Photos
 
 final class ViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
     private var webView: WKWebView!
-    private let appURL = URL(string: "https://rose5221.github.io/artforge/")!
+    // 正式包加载线上地址；模拟器/真机排查时可用 ARTFORGE_URL 指到本机服务。
+    private var appURL: URL {
+        if let raw = ProcessInfo.processInfo.environment["ARTFORGE_URL"], let url = URL(string: raw) { return url }
+        return URL(string: "https://rose5221.github.io/artforge/")!
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()

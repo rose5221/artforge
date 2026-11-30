@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
 const port = Number(process.env.PORT || 4188);
+const host = process.env.HOST || '127.0.0.1';
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -32,8 +33,8 @@ http.createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('没有这个文件。');
   }
-}).listen(port, '127.0.0.1', () => {
-  const url = `http://127.0.0.1:${port}`;
+}).listen(port, host, () => {
+  const url = `http://${host === '0.0.0.0' ? '127.0.0.1' : host}:${port}`;
   console.log(`造物装置已启动 · ${url}`);
   if (process.env.OPEN_BROWSER === '1') spawn('open', [url], { stdio: 'ignore' }).unref();
 });

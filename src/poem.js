@@ -14,7 +14,15 @@ export async function mountPoemDevice(root, { onInsert }) {
       <textarea id="pd-input" rows="3" maxlength="1200" placeholder="用平常的话说一句，装置会为每个词找出古语的候选，由你来挑。"></textarea>
       <div class="pd-examples">${EXAMPLES.map(e => `<button type="button" class="chip">${e}</button>`).join('')}</div>
       <div class="pd-row"><button type="button" class="btn primary" id="pd-run">换字</button><span class="pd-status" id="pd-status">词表载入中…</span></div>
-      <div class="pd-abstract"><span class="pd-label">抽象词 · 点一下接到成文里</span><div class="pd-abstract-list" id="pd-abstract-list"></div></div>
+      <div class="pd-result">
+        <label class="pd-label" for="pd-out">成文（可直接改字）</label>
+        <textarea id="pd-out" rows="4" placeholder="选完字，这里会是你的句子。"></textarea>
+        <div class="pd-row end"><button type="button" class="btn" id="pd-copy">复制</button><button type="button" data-foil="light" data-tilt class="btn primary" id="pd-insert" disabled>放到画面上</button></div>
+      </div>
+      <details class="pd-abstract">
+        <summary>抽象词 · 点一下接到成文里</summary>
+        <div class="pd-abstract-list" id="pd-abstract-list"></div>
+      </details>
       <div class="pd-map" id="pd-map" hidden></div>
       <div class="pd-detail" id="pd-detail" hidden>
         <div class="pd-detail-head"><span class="pd-source" id="pd-source"></span>
@@ -22,25 +30,30 @@ export async function mountPoemDevice(root, { onInsert }) {
         <div class="pd-cards" id="pd-cards"></div>
         <div class="pd-custom"><input id="pd-custom" maxlength="12" placeholder="有更好的字？自己写一个"><button type="button" class="btn small" id="pd-use">用这个词</button><button type="button" class="btn small" id="pd-remember">用并记住</button></div>
       </div>
-      <div class="pd-result">
-        <label class="pd-label" for="pd-out">成文（可直接改字）</label>
-        <textarea id="pd-out" rows="4" placeholder="选完字，这里会是你的句子。"></textarea>
-        <div class="pd-row end"><button type="button" class="btn" id="pd-copy">复制</button><button type="button" data-foil="light" data-tilt class="btn primary" id="pd-insert" disabled>放到画面上</button></div>
-      </div>
     </div>`;
   // 引擎原样放在 public/poem-device/，按运行时地址加载，不经打包器改写。
-  const { analyzeText, composeTokens } = await import(/* @vite-ignore */ `${import.meta.env.BASE_URL}poem-device/search.js`);
+  // 子路径部署（GitHub Pages /artforge/）下也必须走 BASE_URL，不能写死成根路径。
+  const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
   const $ = id => root.querySelector('#' + id);
   const input = $('pd-input'), map = $('pd-map'), detail = $('pd-detail'), cards = $('pd-cards'), out = $('pd-out'), status = $('pd-status');
+
+  let analyzeText, composeTokens;
+  try {
+    ({ analyzeText, composeTokens } = await import(/* @vite-ignore */ `${BASE}poem-device/search.js`));
+  } catch (error) {
+    console.error(error);
+    status.textContent = '词表引擎未能载入，请刷新重试';
+    return null;
+  }
 
   let lexicon = [], translation = null, activeId = null;
   const loadUser = () => { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } };
   const saveUser = list => localStorage.setItem(STORE, JSON.stringify(list));
   try {
     const [a, b, c] = await Promise.all([
-      fetch('/poem-device/data/lexicon.json').then(r => r.json()),
-      fetch('/poem-device/data/lexicon-wiktionary.json').then(r => r.json()),
-      fetch('/poem-device/data/abstract.json').then(r => r.json()).catch(() => []),
+      fetch(`${BASE}poem-device/data/lexicon.json`).then(r => { if (!r.ok) throw new Error('lexicon ' + r.status); return r.json(); }),
+      fetch(`${BASE}poem-device/data/lexicon-wiktionary.json`).then(r => { if (!r.ok) throw new Error('wiktionary ' + r.status); return r.json(); }),
+      fetch(`${BASE}poem-device/data/abstract.json`).then(r => r.ok ? r.json() : Promise.reject(new Error('abstract ' + r.status))).catch(() => []),
     ]);
     lexicon = [...a, ...b.entries];
     // 词条不许重名，重名会让引擎拒绝整张词表：补充词库只收没被占用过的别名。
@@ -55,7 +68,7 @@ export async function mountPoemDevice(root, { onInsert }) {
     for (const entry of loadUser()) addEntry(entry);
     status.textContent = `${lexicon.length} 组词义对应 · 只在本机运行`;
   } catch (error) {
-    status.textContent = '词表未能载入，请刷新重试';
+    status.textContent = '词表未能载入，可直接在下面写文字';
     console.error(error);
     return null;
   }
@@ -145,6 +158,8 @@ export async function mountPoemDevice(root, { onInsert }) {
     out.dataset.edited = '';
     status.textContent = translation.matchedCount ? `${translation.matchedCount} 个片段有古语可选 · ${translation.unmatchedCount} 个待收录` : '这些片段暂未收录对应词';
     renderMap(); renderDetail();
+    // 手机上面板矮，换完字把成文带进视野；桌面保留词块可见。
+    if (matchMedia('(max-width: 640px)').matches) root.querySelector('.pd-result')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   $('pd-keep').addEventListener('click', () => { const t = translation.tokens.find(t => t.id === activeId); if (t) { delete t.deleted; t.selectedId = null; renderMap(); renderDetail(); } });
   $('pd-delete').addEventListener('click', () => { const t = translation.tokens.find(t => t.id === activeId); if (t) { if (t.deleted) delete t.deleted; else t.deleted = true; renderMap(); renderDetail(); } });

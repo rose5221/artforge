@@ -1,5 +1,27 @@
 // 抠图手修工具：蒙版是 0..1 的浮点透明度，画笔改蒙版，最后与原图合成。
-import { blur1 } from './styles.js';
+
+// 两次一维滑动平均，蒙版收边 / 羽化共用。
+export function blur1(src, w, h, radius) {
+  if (radius <= 0) return Float32Array.from(src);
+  const tmp = new Float32Array(src.length), out = new Float32Array(src.length), win = radius * 2 + 1;
+  for (let y = 0; y < h; y++) {
+    let sum = 0;
+    for (let x = -radius; x <= radius; x++) sum += src[y * w + Math.min(w - 1, Math.max(0, x))];
+    for (let x = 0; x < w; x++) {
+      tmp[y * w + x] = sum / win;
+      sum += src[y * w + Math.min(w - 1, x + radius + 1)] - src[y * w + Math.max(0, x - radius)];
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let sum = 0;
+    for (let y = -radius; y <= radius; y++) sum += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
+    for (let y = 0; y < h; y++) {
+      out[y * w + x] = sum / win;
+      sum += tmp[Math.min(h - 1, y + radius + 1) * w + x] - tmp[Math.max(0, y - radius) * w + x];
+    }
+  }
+  return out;
+}
 
 export function createMask(w, h, fill = 0) {
   return new Float32Array(w * h).fill(fill);

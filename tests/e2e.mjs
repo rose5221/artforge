@@ -1,4 +1,4 @@
-// 全流程验证：驱动本机 Chrome 走一遍 拍摄 → 抠图 → 八种装置 → 底板 → 暂存 → 存档 → 古诗装置 → 出图。
+// 全流程验证：驱动本机 Chrome 走一遍 拍摄 → 抠图 → 像素装置 → 底板 → 暂存 → 古诗 → 出图。
 // 用法：先 `npm run build && node server.mjs &`，再 `node tests/e2e.mjs`。截图落在 /tmp/artforge-e2e/。
 import puppeteer from 'puppeteer-core';
 import { mkdirSync } from 'node:fs';
@@ -52,49 +52,56 @@ await step('手动画笔：抹掉一块再撤销', async () => {
   await page.click('#btn-mask-undo');
 });
 
-await step('确认素材，进入艺术装置', async () => {
+await step('确认素材，进入像素装置', async () => {
   await page.click('#btn-cutout-ok');
   await visible('#view-art');
   await page.waitForFunction(() => document.getElementById('art-preview').width > 0);
+  const stats = await page.$eval('#pixel-stats', el => el.textContent);
+  console.log('  ·', stats);
 });
 
-const styleIds = [];
-await step('全部装置逐个出图', async () => {
-  const total = await page.$$eval('#style-grid .style-card', els => els.length);
-  console.log(`  · 共 ${total} 台`);
-  styleIds.push(...Array.from({ length: total }, (_, i) => i));
+await step('九个像素预设逐个出图', async () => {
+  const total = await page.$$eval('#preset-strip .preset', els => els.length);
+  console.log(`  · 共 ${total} 个预设`);
   for (let i = 0; i < total; i++) {
-    const cards = await page.$$('#style-grid .style-card');
+    const cards = await page.$$('#preset-strip .preset');
     await cards[i].click();
-    await page.waitForFunction(n => document.querySelectorAll('#style-grid .style-card')[n].classList.contains('on') && document.getElementById('art-preview').width > 0, {}, i);
-    await new Promise(r => setTimeout(r, 900));
-    const id = await page.$eval('#style-grid .style-card.on', e => e.textContent.trim());
+    await page.waitForFunction(n => document.querySelectorAll('#preset-strip .preset')[n].classList.contains('on') && document.getElementById('art-preview').width > 0, {}, i);
+    await new Promise(r => setTimeout(r, 500));
+    const name = await page.$eval('#preset-strip .preset.on b', e => e.textContent);
+    const stats = await page.$eval('#pixel-stats', el => el.textContent);
+    console.log(`  · ${name} — ${stats}`);
     const el = await page.$('#art-preview');
-    await el.screenshot({ path: `${out}/style-${i}-${i}.png` });
-    console.log(`  · ${id}`);
+    await el.screenshot({ path: `${out}/preset-${i}.png` });
   }
-  await shot('03-art-all');
+  await shot('03-pixel-presets');
 });
 
-await step('选「金属之心」加入底板', async () => {
-  const cards = await page.$$('#style-grid .style-card');
-  await cards[1].click();
-  await new Promise(r => setTimeout(r, 1500));
+await step('像素网格与参数组', async () => {
+  await page.click('#btn-art-grid');
+  await new Promise(r => setTimeout(r, 300));
+  await shot('04-pixel-grid');
+  await page.click('#btn-art-grid');
+  const groups = await page.$$eval('.param-group summary', els => els.map(e => e.textContent.trim()));
+  console.log('  · 参数组', groups.join(' / '));
+});
+
+await step('加入底板', async () => {
   await page.click('#btn-art-add');
   await visible('#view-bench');
   await new Promise(r => setTimeout(r, 1200));
-  await shot('04-bench');
+  await shot('05-bench');
 });
 
 await step('换底板：大理石 / 网格 / 全息镭射', async () => {
   await page.click('#bench-tabs [data-tab="board"]');
   for (const id of ['marble', 'grid', 'holo']) {
     await page.click(`#bg-textures .swatch[data-id="${id}"]`);
-    await new Promise(r => setTimeout(r, 1500));
-    await shot(`05-bench-bg-${id}`);
+    await new Promise(r => setTimeout(r, 1200));
+    await shot(`06-bench-bg-${id}`);
   }
   await page.click('#bg-textures .swatch[data-id="paper"]');
-  await new Promise(r => setTimeout(r, 1000));
+  await new Promise(r => setTimeout(r, 800));
 });
 
 await step('选中素材：复制、翻转、置顶、硬影', async () => {
@@ -107,7 +114,7 @@ await step('选中素材：复制、翻转、置顶、硬影', async () => {
   await page.click('[data-act="front"]');
   await page.click('#sel-shadow [data-shadow="hard"]');
   await new Promise(r => setTimeout(r, 600));
-  await shot('06-bench-copied');
+  await shot('07-bench-copied');
 });
 
 await step('暂存并继续拍 → 首页出现存档', async () => {
@@ -116,7 +123,7 @@ await step('暂存并继续拍 → 首页出现存档', async () => {
   await page.click('#btn-capture-back');
   await visible('#view-home');
   await page.waitForFunction(() => document.querySelectorAll('.project').length === 1, { timeout: 10000 });
-  await shot('07-home-archive');
+  await shot('08-home-archive');
 });
 
 await step('重新打开存档，产出 → 排版', async () => {
@@ -135,17 +142,17 @@ await step('古诗装置：白话换字并放到画面', async () => {
   await page.click('.pd-token');
   await visible('#pd-cards');
   await page.click('.pd-card .pd-choice');
-  await shot('08-poem-device');
+  await shot('09-poem-device');
   await page.click('#pd-insert');
   await new Promise(r => setTimeout(r, 800));
-  await shot('09-type');
+  await shot('10-type');
 });
 
 await step('出图', async () => {
-  await page.click('#btn-type-skip');
+  await page.click('#btn-type-next');
   await visible('#view-export');
   await page.waitForFunction(() => { const im = document.getElementById('export-preview'); return im.src.startsWith('blob:') && im.naturalWidth > 0; }, { timeout: 60000 });
-  await shot('10-export');
+  await shot('11-export');
   const size = await page.$eval('#export-preview', im => `${im.naturalWidth}×${im.naturalHeight}`);
   console.log(`  · 出图尺寸 ${size}`);
 });

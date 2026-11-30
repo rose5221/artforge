@@ -1,5 +1,5 @@
 // 造物装置：拍摄 → 抠图 → 艺术装置 → 底板 → 排版 → 出图
-import { STYLES, defaults, applyStyle } from './styles.js';
+import { PIXEL_STYLE, PIXEL_PRESETS, defaults, applyPixel, applyPreset } from './pixel.js';
 import { TEXTURES, renderTexture } from './textures.js';
 import { createMask, paintLine, shiftEdge, featherMask, compose, trimTransparent, fitImage } from './cutout.js';
 import { autoCutout } from './segment.js';
@@ -33,8 +33,9 @@ export const FONTS = [...BUNDLED_FONTS, ...SYSTEM_FONTS.filter(([value]) => font
 
 const state = {
   brush: { mode: 'restore', size: 48, hard: 0.6 },
-  style: STYLES[0], params: defaults(STYLES[0]), artImage: null,
-  bench: null, benchMode: 'bench', dirty: false, exportBlob: null, poem: null, step: 'home', facing: 'environment',
+  style: PIXEL_STYLE, params: defaults(), artImage: null, pixelResult: null, pixelCanvas: null, originalCanvas: null,
+  grid: false, preset: null, openGroups: {}, comparing: false,
+  bench: null, benchMode: 'bench', dirty: false, exportBlob: null, poem: null, poemLoading: null, step: 'home', facing: 'environment',
 };
 
 let toastTimer;
@@ -241,22 +242,36 @@ $('btn-cutout-back').addEventListener('click', () => setStep('capture'));
 $('btn-cutout-ok').addEventListener('click', () => {
   const mask = state.mask || createMask(state.photo.width, state.photo.height, 1);
   state.cutout = trimTransparent(compose(state.photo, mask));
-  state.params = defaults(state.style);
-  setStep('art'); renderParams(); renderArt();
+  state.params = defaults();
+  state.preset = null;
+  state.originalCanvas = null; state.pixelCanvas = null; state.pixelResult = null;
+  setStep('art'); renderPresets(); syncTint(); renderParams(); renderArt();
 });
 
-// ---------- 艺术装置 ----------
-function renderStyleGrid() {
-  const grid = $('style-grid');
-  grid.replaceChildren(...STYLES.map(style => {
+// ---------- 像素装置 ----------
+const ART_GROUPS = [
+  ['base', '像素', true],
+  ['color', '颜色', true],
+  ['dither', '抖动', false],
+  ['line', '描边与光', false],
+  ['bg', '背景', false],
+];
+
+function renderPresets() {
+  const strip = $('preset-strip');
+  strip.replaceChildren(...PIXEL_PRESETS.map(preset => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'style-card' + (style === state.style ? ' on' : '');
-    b.innerHTML = `<div class="bars">${style.swatch.map(c => `<i style="background:${c}"></i>`).join('')}</div>${style.name}`;
-    b.addEventListener('click', () => { state.style = style; state.params = defaults(style); renderStyleGrid(); renderParams(); renderArt(); });
+    b.type = 'button'; b.className = 'preset' + (state.preset === preset.id ? ' on' : '');
+    b.innerHTML = `<span class="bars">${preset.swatch.map(c => `<i style="background:${c}"></i>`).join('')}</span><b>${preset.name}</b><small>${preset.en}</small>`;
+    b.addEventListener('click', () => {
+      state.preset = preset.id;
+      state.params = applyPreset(state.params, preset);
+      renderPresets(); syncTint(); renderParams(); renderArt();
+    });
     return b;
   }));
-  $('art-name').textContent = state.style.name; $('art-en').textContent = state.style.en; $('art-desc').textContent = state.style.desc;
-  syncTint();
+  const current = PIXEL_PRESETS.find(p => p.id === state.preset);
+  $('art-name').textContent = current ? current.name : '自由参数';
 }
 function syncTint() {
   $('tint-a').value = state.params.tintA || '#ff5ec4';
@@ -264,59 +279,207 @@ function syncTint() {
   $('tint-mix').value = state.params.tintMix ?? 0;
   $('tint-v').textContent = Math.round((state.params.tintMix ?? 0) * 100) + '%';
 }
+
+function paramField(p) {
+  const wrap = document.createElement('label');
+  wrap.className = 'field';
+  if (p.type === 'choice') {
+    wrap.innerHTML = `<span>${p.label}</span><select>${p.options.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`;
+    const sel = wrap.querySelector('select'); sel.value = state.params[p.key];
+    sel.addEventListener('change', () => { state.params[p.key] = sel.value; state.preset = null; renderPresets(); renderParams(); renderArt(); });
+  } else if (p.type === 'toggle') {
+    wrap.className = 'row';
+    wrap.innerHTML = `<input type="checkbox" ${state.params[p.key] ? 'checked' : ''} style="width:auto"><span>${p.label}</span>`;
+    wrap.querySelector('input').addEventListener('change', e => { state.params[p.key] = e.target.checked; state.preset = null; renderPresets(); renderParams(); renderArt(); });
+  } else if (p.type === 'color') {
+    wrap.innerHTML = `<span>${p.label}</span><input type="color" value="${state.params[p.key]}">`;
+    wrap.querySelector('input').addEventListener('input', e => { state.params[p.key] = e.target.value; state.preset = null; renderPresets(); renderArt(); });
+  } else if (p.type === 'text') {
+    wrap.innerHTML = `<span>${p.label}</span><input type="text" spellcheck="false" value="${String(state.params[p.key] ?? '').replace(/"/g, '&quot;')}">`;
+    const input = wrap.querySelector('input');
+    input.addEventListener('input', () => { state.params[p.key] = input.value; state.preset = null; renderPresets(); scheduleArt(); });
+  } else {
+    const value = +state.params[p.key];
+    wrap.innerHTML = `<span>${p.label} <b>${value.toFixed(2).replace(/\.?0+$/, '')}</b></span><input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${value}">`;
+    const input = wrap.querySelector('input'), val = wrap.querySelector('b');
+    input.addEventListener('input', () => { state.params[p.key] = +input.value; state.preset = null; val.textContent = (+input.value).toFixed(2).replace(/\.?0+$/, ''); scheduleArt(); });
+  }
+  return wrap;
+}
+
 function renderParams() {
   const box = $('art-params');
-  box.replaceChildren(...state.style.params.filter(p => !p.show || p.show(state.params)).map(p => {
-    const wrap = document.createElement('label');
-    wrap.className = 'field';
-    if (p.type === 'seed') {
-      wrap.innerHTML = `<span>随机种子</span>`;
-      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn small'; btn.textContent = `换一组（当前 ${state.params.seed}）`;
-      btn.addEventListener('click', () => { state.params.seed = (state.params.seed % 999) + 1; btn.textContent = `换一组（当前 ${state.params.seed}）`; renderArt(); });
-      wrap.append(btn);
-    } else if (p.type === 'choice') {
-      wrap.innerHTML = `<span>${p.label}</span><select>${p.options.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`;
-      const sel = wrap.querySelector('select'); sel.value = state.params[p.key];
-      sel.addEventListener('change', () => { state.params[p.key] = sel.value; if (p.key === 'palette' && sel.closest('#art-params')) { renderParams(); } renderArt(); });
-    } else if (p.type === 'toggle') {
-      wrap.className = 'row';
-      wrap.innerHTML = `<input type="checkbox" ${state.params[p.key] ? 'checked' : ''} style="width:auto"><span>${p.label}</span>`;
-      wrap.querySelector('input').addEventListener('change', e => { state.params[p.key] = e.target.checked; renderParams(); renderArt(); });
-    } else if (p.type === 'color') {
-      wrap.innerHTML = `<span>${p.label}</span><input type="color" value="${state.params[p.key]}">`;
-      wrap.querySelector('input').addEventListener('input', e => { state.params[p.key] = e.target.value; renderArt(); });
-    } else {
-      wrap.innerHTML = `<span>${p.label} <b>${(+state.params[p.key]).toFixed(2).replace(/\.?0+$/, '')}</b></span><input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${state.params[p.key]}">`;
-      const input = wrap.querySelector('input'), val = wrap.querySelector('b');
-      input.addEventListener('input', () => { state.params[p.key] = +input.value; val.textContent = (+input.value).toFixed(2).replace(/\.?0+$/, ''); scheduleArt(); });
+  const groups = new Map();
+  for (const p of PIXEL_STYLE.params) {
+    if (p.show && !p.show(state.params)) continue;
+    if (!groups.has(p.group)) groups.set(p.group, []);
+    groups.get(p.group).push(p);
+  }
+  const compact = matchMedia('(max-width: 640px)').matches;
+  box.replaceChildren(...ART_GROUPS.filter(([id]) => groups.has(id)).map(([id, title, open]) => {
+    const details = document.createElement('details');
+    details.className = 'param-group';
+    details.open = state.openGroups[id] ?? (compact ? id === 'base' : open);
+    details.addEventListener('toggle', () => { state.openGroups[id] = details.open; });
+    const summary = document.createElement('summary');
+    summary.innerHTML = `<span>${title}</span>`;
+    const body = document.createElement('div');
+    body.className = 'param-body';
+    body.append(...groups.get(id).filter(p => p.type !== 'seed').map(paramField));
+    if (id === 'base') {
+      const seed = groups.get(id).find(p => p.type === 'seed') || PIXEL_STYLE.params.find(p => p.type === 'seed');
+      if (seed) {
+        const row = document.createElement('div');
+        row.className = 'row seed-row';
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'btn small';
+        const label = () => `换一组随机（当前 ${state.params.seed}）`;
+        btn.textContent = label();
+        btn.addEventListener('click', () => { state.params.seed = (state.params.seed % 999) + 1; btn.textContent = label(); renderArt(); });
+        row.append(btn);
+        body.append(row);
+      }
     }
-    return wrap;
+    details.append(summary, body);
+    return details;
   }));
 }
+
 let artTimer;
 function scheduleArt() { clearTimeout(artTimer); artTimer = setTimeout(renderArt, 90); }
-function renderArt() {
-  if (!state.cutout) return;
-  const img = applyStyle(state.style, state.cutout, state.params);
-  const c = $('art-preview');
-  c.width = img.width; c.height = img.height;
-  c.getContext('2d').putImageData(img, 0, 0);
-  state.artImage = img;
+
+function fitArtCanvas() {
+  const c = $('art-preview'), stage = c.parentElement;
+  if (!c.width || !c.height) return;
+  const aw = Math.max(40, stage.clientWidth - 24), ah = Math.max(40, stage.clientHeight - 24);
+  const k = Math.min(aw / c.width, ah / c.height);
+  // 桌面放大时取整数倍，像素块大小一致；手机上优先填满预览区。
+  const scale = matchMedia('(max-width: 640px)').matches ? k : (k >= 1 ? Math.floor(k) : k);
+  c.style.width = Math.max(1, Math.round(c.width * scale)) + 'px';
+  c.style.height = Math.max(1, Math.round(c.height * scale)) + 'px';
+  syncGrid();
 }
-$('btn-art-reroll').addEventListener('click', () => { state.params.seed = (state.params.seed % 999) + 1; renderParams(); renderArt(); });
-$('tint-a').addEventListener('input', e => { state.params.tintA = e.target.value; scheduleArt(); });
-$('tint-b').addEventListener('input', e => { state.params.tintB = e.target.value; scheduleArt(); });
-$('tint-mix').addEventListener('input', e => { state.params.tintMix = +e.target.value; $('tint-v').textContent = Math.round(e.target.value * 100) + '%'; scheduleArt(); });
-(() => {
-  const b = $('btn-art-compare'), c = $('art-preview');
-  const show = orig => { if (!state.cutout) return; const im = orig ? state.cutout : state.artImage; if (!im) return; if (c.width !== im.width) { c.width = im.width; c.height = im.height; } c.getContext('2d').putImageData(im, 0, 0); };
-  b.addEventListener('pointerdown', () => show(true));
-  b.addEventListener('pointerup', () => show(false));
-  b.addEventListener('pointerleave', () => show(false));
+
+function syncGrid() {
+  const c = $('art-preview'), grid = $('pixel-grid');
+  grid.hidden = !state.grid;
+  if (!state.grid) return;
+  grid.style.width = c.style.width; grid.style.height = c.style.height;
+  grid.style.setProperty('--cols', c.width);
+  grid.style.setProperty('--rows', c.height);
+}
+
+function showPixelCanvas(canvas) {
+  const c = $('art-preview');
+  if (c.width !== canvas.width || c.height !== canvas.height) { c.width = canvas.width; c.height = canvas.height; }
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(canvas, 0, 0);
+  fitArtCanvas();
+}
+
+function renderArt(showOriginal = false) {
+  if (!state.cutout) return;
+  if (showOriginal) {
+    if (!state.originalCanvas) {
+      const src = document.createElement('canvas');
+      src.width = state.cutout.width; src.height = state.cutout.height;
+      src.getContext('2d').putImageData(state.cutout, 0, 0);
+      state.originalCanvas = src;
+    }
+    state.pixelResult = null;
+    $('pixel-stats').textContent = `${state.cutout.width} × ${state.cutout.height} px · 原图`;
+    showPixelCanvas(state.originalCanvas);
+    return;
+  }
+  const started = performance.now();
+  const result = applyPixel(state.cutout, state.params);
+  state.pixelResult = result;
+  if (!state.pixelCanvas) state.pixelCanvas = document.createElement('canvas');
+  if (state.pixelCanvas.width !== result.image.width) { state.pixelCanvas.width = result.image.width; state.pixelCanvas.height = result.image.height; }
+  const pctx = state.pixelCanvas.getContext('2d');
+  pctx.putImageData(result.image, 0, 0);
+  showPixelCanvas(state.pixelCanvas);
+  const ms = Math.round(performance.now() - started);
+  $('pixel-stats').textContent = `${result.meta.w} × ${result.meta.h} px · ${result.meta.colors} 色 · 颗粒 ${result.meta.block}${ms > 140 ? ` · ${ms} ms` : ''}`;
+  $('pixel-palette').replaceChildren(...result.meta.palette.map(c => {
+    const i = document.createElement('i');
+    i.style.background = c; i.title = c;
+    return i;
+  }));
+  state.artImage = result.image;
+}
+
+(function wireArtStage() {
+  const stage = $('art-preview').parentElement;
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => fitArtCanvas()).observe(stage);
+  addEventListener('resize', fitArtCanvas);
 })();
+$('btn-art-grid').addEventListener('click', () => {
+  state.grid = !state.grid;
+  $('btn-art-grid').classList.toggle('on', state.grid);
+  syncGrid();
+});
+(() => {
+  const b = $('btn-art-compare');
+  const showOriginal = () => { if (!state.comparing) { state.comparing = true; renderArt(true); } };
+  const showPixel = () => { if (state.comparing) { state.comparing = false; renderArt(false); } };
+  b.addEventListener('pointerdown', showOriginal);
+  b.addEventListener('pointerup', showPixel);
+  b.addEventListener('pointerleave', showPixel);
+  b.addEventListener('pointercancel', showPixel);
+})();
+$('btn-art-reroll').addEventListener('click', () => { state.params.seed = (state.params.seed % 999) + 1; renderParams(); renderArt(); });
+$('tint-a').addEventListener('input', e => { state.params.tintA = e.target.value; state.preset = null; renderPresets(); scheduleArt(); });
+$('tint-b').addEventListener('input', e => { state.params.tintB = e.target.value; state.preset = null; renderPresets(); scheduleArt(); });
+$('tint-mix').addEventListener('input', e => { state.params.tintMix = +e.target.value; state.preset = null; $('tint-v').textContent = Math.round(e.target.value * 100) + '%'; renderPresets(); scheduleArt(); });
 $('btn-art-rephoto').addEventListener('click', () => setStep('capture'));
+async function savePixelPng() {
+  if (!state.pixelCanvas) return;
+  const src = state.pixelCanvas;
+  const k = Math.max(1, Math.min(16, Math.round(1024 / Math.max(src.width, src.height))));
+  const c = document.createElement('canvas');
+  c.width = src.width * k; c.height = src.height * k;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(src, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  if (!blob) { toast('像素图没能生成'); return; }
+  const name = `${state.project?.name || '像素'} · ${src.width}×${src.height}.png`;
+  const native = window.webkit?.messageHandlers?.saveImage;
+  if (native) {
+    toast('正在存像素图…');
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    window.__nativeSaved = ok => toast(ok ? '像素图已存入相册' : '未能存入相册，请检查相册权限');
+    native.postMessage({ data: btoa(bin), name });
+    return;
+  }
+  const file = new File([blob], name, { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('btn-art-save').addEventListener('click', savePixelPng);
+
+function pixelMaterialCanvas(target = 1280) {
+  const src = state.pixelCanvas;
+  const k = Math.max(1, Math.min(16, Math.floor(target / Math.max(src.width, src.height))));
+  const c = document.createElement('canvas');
+  c.width = src.width * k; c.height = src.height * k;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
 $('btn-art-add').addEventListener('click', async () => {
-  const material = { id: crypto.randomUUID(), name: `${state.style.name} ${state.project.materials.length + 1}`, styleId: state.style.id, params: { ...state.params }, art: $('art-preview').toDataURL('image/png') };
+  if (!state.pixelCanvas) return;
+  const material = { id: crypto.randomUUID(), name: `像素 ${state.project.materials.length + 1}`, styleId: 'pixel', params: { ...state.params }, art: pixelMaterialCanvas().toDataURL('image/png') };
   state.project.materials.push(material);
   await enterBench('bench', async () => { await state.bench.addMaterial(material); });
   renderMaterials(); switchTab('items'); toast('已加入底板，可拖动、缩放、旋转');
@@ -340,7 +503,10 @@ async function enterBench(mode, after, historyMode = 'push') {
 function switchTab(name) {
   $$('#bench-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   $$('.panel .pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
-  if (name === 'text') ensurePoem();
+  $('view-bench').classList.toggle('text-mode', name === 'text');
+  const scroll = document.querySelector('#view-bench .panel-scroll');
+  if (scroll) scroll.scrollTop = 0;
+  if (name === 'text') { ensureFont($('text-font').value); ensurePoem(); }
 }
 $$('#bench-tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -430,9 +596,27 @@ $('sel-opacity').addEventListener('input', e => { $('sel-opacity-v').textContent
 $$('#sel-shadow button').forEach(b => b.addEventListener('click', () => { $$('#sel-shadow button').forEach(x => x.classList.toggle('on', x === b)); state.bench?.setShadow(b.dataset.shadow); }));
 
 async function ensurePoem() {
-  if (state.poem !== null) return;
-  state.poem = false;
-  state.poem = await mountPoemDevice($('poem-device'), { onInsert: insertText });
+  if (state.poem) return state.poem;
+  if (state.poemLoading) return state.poemLoading;
+  state.poemLoading = (async () => {
+    try {
+      state.poem = await mountPoemDevice($('poem-device'), { onInsert: insertText });
+    } catch (error) {
+      console.error(error);
+      state.poem = null;
+      toast('古诗词表没载入，可以直接在下面写文字');
+    } finally { state.poemLoading = null; }
+    return state.poem;
+  })();
+  return state.poemLoading;
+}
+
+const loadedFonts = new Set();
+function ensureFont(family) {
+  if (!family || loadedFonts.has(family)) return;
+  loadedFonts.add(family);
+  // 三款中文包合计 8 MB 左右；只拉当前选中的那款，选中别的再补。
+  document.fonts.load('24px ' + family).catch(() => {});
 }
 const seg = (id, key, def) => {
   const read = () => $(id).querySelector('.on')?.dataset[key] ?? def;
@@ -452,7 +636,7 @@ function applyTextStyleToSelection() {
   if (o?.af?.type === 'text') state.bench.applyTextStyle(textSpec(o.af.text));
 }
 for (const id of ['text-size', 'text-line', 'text-spacing', 'text-stroke-w']) $(id).addEventListener('input', () => { if ($('text-size') === $(id)) $('text-size-v').textContent = $('text-size').value; if ($('text-stroke-w') === $(id)) $('text-stroke-v').textContent = $('text-stroke-w').value; applyTextStyleToSelection(); });
-for (const id of ['text-font', 'text-color', 'text-stroke']) $(id).addEventListener('input', applyTextStyleToSelection);
+for (const id of ['text-font', 'text-color', 'text-stroke']) $(id).addEventListener('input', () => { if (id === 'text-font') ensureFont($('text-font').value); applyTextStyleToSelection(); });
 $('text-font').replaceChildren(...FONTS.map(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; return o; }));
 $('text-font').value = FONTS[1][0];
 $('btn-text-input-add').addEventListener('click', () => insertText($('text-input').value));
@@ -513,9 +697,9 @@ $('btn-export-home').addEventListener('click', async () => { await renderHome();
 // ---------- 启动 ----------
 (async () => {
   initFoil();
-  await Promise.all(BUNDLED_FONTS.map(([family]) => document.fonts.load('24px ' + family).catch(() => {})));
   if (new URLSearchParams(location.search).has('selftest')) runSelfTest();
-  renderStyleGrid();
+  renderPresets();
+  renderParams();
   await renderHome();
   setStep('home');
   addEventListener('popstate', e => {

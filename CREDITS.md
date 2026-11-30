@@ -7,7 +7,6 @@
 | @huggingface/transformers.js | Apache-2.0 | 在浏览器里跑 ONNX 分割模型 |
 | onnxruntime-web | MIT | WASM 推理运行时（随工程自托管） |
 | fabric.js | MIT | 底板画布的选中、缩放、旋转、文字 |
-| delaunator | ISC | 低多边形的三角剖分 |
 | idb-keyval | Apache-2.0 | 工程存档（IndexedDB） |
 | vite | MIT | 构建 |
 
@@ -21,11 +20,10 @@
 
 | 内容 | 来源 | 许可 / 性质 |
 |---|---|---|
-| PS1 4×4 抖动偏移表、5 位色阶 | psx-spx 的 GPU 文档（psx-spx.consoledev.net） | 技术文档参考 |
-| 低多边形边缘取样思路 | Ovilia/Polyvia | MIT |
-| 像素排序区间与亮度键（0.25–0.8） | satyarth/pixelsort | MIT |
-| Win98 标题栏渐变与立体边框尺寸 | jdan/98.css | MIT |
-| Aero 玻璃渐变参数 | khang-nd/7.css | MIT |
+| 中位切分调色板（median cut） | Paul Heckbert, *Color Image Quantization for Frame Buffer Display* (1982) | 论文算法 |
+| Bayer 有序抖动矩阵 | Bryce Bayer, *An Optimum Method for Two-Level Rendition of Continuous-Tone Pictures* (1973) | 论文算法 |
+| Floyd–Steinberg / Atkinson / Sierra / Burkes 误差扩散 | 各自公开的误差扩散核 | 公开算法 |
+| Game Boy / PICO-8 / NES / C64 / CGA 调色板 | 各硬件与 PICO-8 的公开色表 | 事实性色值 |
 | 镭射箔的灯光与光栅写法 | yophon/1001-pages 的 holo 页 | 实现参考；颜色按 λ = d·|dot(h,k)| / m 自行计算 |
 
 ## 字体
