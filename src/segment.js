@@ -7,6 +7,8 @@ const base = import.meta.env.BASE_URL;
 env.localModelPath = `${base}models/`;
 env.remoteHost = `${base}models/`; // 兜底：任何找不到的文件都只在本机找，不出外网
 env.backends.onnx.wasm.wasmPaths = `${base}ort/`;
+// 托管环境拿不到 COOP/COEP 时退回单线程，慢一些但能跑。
+if (!self.crossOriginIsolated) { env.backends.onnx.wasm.numThreads = 1; env.backends.onnx.wasm.proxy = false; }
 
 let session = null;
 
