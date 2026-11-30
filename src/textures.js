@@ -50,11 +50,12 @@ const SMOOTH = new Set(['marble', 'clouds', 'waves', 'holo']);
 
 export function renderTexture(id, w, h, { colorA, colorB, seed = 1 } = {}) {
   const def = TEXTURES.find(t => t.id === id) || TEXTURES[0];
+  const key = def.id;
   const A = hexRgb(colorA || def.def[0]), B = hexRgb(colorB || def.def[1] || def.def[0]);
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
-  const scale = SMOOTH.has(id) ? 0.25 : 1;
+  const scale = SMOOTH.has(key) ? 0.25 : 1;
   const cw = Math.ceil(w * scale), ch = Math.ceil(h * scale);
   const img = ctx.createImageData(cw, ch), d = img.data, r = rng(seed * 7919 + 13);
   const put = (i, col) => { d[i] = clamp(col[0]); d[i + 1] = clamp(col[1]); d[i + 2] = clamp(col[2]); d[i + 3] = 255; };
@@ -62,7 +63,7 @@ export function renderTexture(id, w, h, { colorA, colorB, seed = 1 } = {}) {
   for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
     const i = (y * cw + x) * 4;
     let col = A;
-    switch (id) {
+    switch (key) {
       case 'paper': {
         const g = (hash(x, y, seed) - 0.5) * 26, m = (fbm(x / 90, y / 90, seed, 3) - 0.5) * 16;
         col = [A[0] + g + m, A[1] + g + m, A[2] + g + m]; break;

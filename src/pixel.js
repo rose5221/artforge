@@ -12,6 +12,32 @@ const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), pars
 const toHex = c => '#' + c.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
 const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
+// OKLab：在感知均匀空间里取色 / 找最近色，比 sRGB 欧氏距离更接近人眼。
+const srgbToLinear = v => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+const linearToSrgb = v => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+function rgbToOklab(r, g, b) {
+  const R = srgbToLinear(r), G = srgbToLinear(g), B = srgbToLinear(b);
+  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
+  const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
+  const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+  return [
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  ];
+}
+function oklabToRgb(L, A, B) {
+  const l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3);
+  const m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3);
+  const s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+  return [
+    Math.max(0, Math.min(255, linearToSrgb(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s))),
+    Math.max(0, Math.min(255, linearToSrgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s))),
+    Math.max(0, Math.min(255, linearToSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s))),
+  ];
+}
+const labDist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+
 const range = (key, label, min, max, step, def, extra = {}) => ({ key, label, type: 'range', min, max, step, def, ...extra });
 const choice = (key, label, options, def, extra = {}) => ({ key, label, type: 'choice', options, def, ...extra });
 const toggle = (key, label, def, extra = {}) => ({ key, label, type: 'toggle', def, ...extra });
@@ -31,6 +57,13 @@ const PALETTES = {
   ice: ['#050b18', '#0d2440', '#1b4f7a', '#4f9fd4', '#a8e4ff', '#f2ffff'],
   sepia: ['#1b1008', '#3d2512', '#7a4a22', '#b98545', '#e8c98f', '#fff4d6'],
   mono: ['#000000', '#ffffff'],
+  // 以下来自 Lospec 公开色表，作者见 CREDITS；色值本身是事实数据。
+  sweetie16: ['#1a1c2c', '#5d275d', '#b13e53', '#ef7d57', '#ffcd75', '#a7f070', '#38b764', '#257179', '#29366f', '#3b5dc9', '#41a6f6', '#73eff7', '#f4f4f4', '#94b0c2', '#566c86', '#333c57'],
+  endesga32: ['#be4a2f', '#d77643', '#ead4aa', '#e4a672', '#b86f50', '#733e39', '#3e2731', '#a22633', '#e43b44', '#f77622', '#feae34', '#fee761', '#63c74d', '#3e8948', '#265c42', '#193c3e', '#124e89', '#0099db', '#2ce8f5', '#ffffff', '#c0cbdc', '#8b9bb4', '#5a6988', '#3a4466', '#262b44', '#181425', '#ff0044', '#68386c', '#b55088', '#f6757a', '#e8b796', '#c28569'],
+  resurrect64: ['#2e222f', '#3e3546', '#625565', '#966c6c', '#ab947a', '#694f62', '#7f708a', '#9babb2', '#c7dcd0', '#ffffff', '#6e2727', '#b33831', '#ea4f36', '#f57d4a', '#ae2334', '#e83b3b', '#fb6b1d', '#f79617', '#f9c22b', '#7a3045', '#9e4539', '#cd683d', '#e6904e', '#fbb954', '#4c3e24', '#676633', '#a2a947', '#d5e04b', '#fbff86', '#165a4c', '#239063', '#1ebc73', '#91db69', '#cddf6c', '#313638', '#374e4a', '#547e64', '#92a984', '#b2ba90', '#0b5e65', '#0b8a8f', '#0eaf9b', '#30e1b9', '#8ff8e2', '#323353', '#484a77', '#4d65b4', '#4d9be6', '#8fd3ff', '#45293f', '#6b3e75', '#905ea9', '#a884f3', '#eaaded', '#753c54', '#a24b6f', '#cf657f', '#ed8099', '#831c5d', '#c32454', '#f04f78', '#f68181', '#fca790', '#fdcbb0'],
+  apollo: ['#172038', '#253a5e', '#3c5e8b', '#4f8fba', '#73bed3', '#a4dddb', '#19332d', '#25562e', '#468232', '#75a743', '#a8ca58', '#d0da91', '#4d2b32', '#7a4841', '#ad7757', '#c09473', '#d7b594', '#e7d5b3', '#341c27', '#602c2c', '#884b2b', '#be772b', '#de9e41', '#e8c170', '#241527', '#411d31', '#752438', '#a53030', '#cf573c', '#da863e', '#1e1d39', '#402751', '#7a367b', '#a23e8c', '#c65197', '#df84a5', '#090a14', '#10141f', '#151d28', '#202e37', '#394a50', '#577277', '#819796', '#a8b5b2', '#c7cfcc', '#ebede9'],
+  nyx8: ['#08141e', '#0f2a3f', '#20394f', '#4e495f', '#816271', '#997577', '#c3a38a', '#f6d6bd'],
+  slso8: ['#0d2b45', '#203c56', '#544e68', '#8d697a', '#d08159', '#ffaa5e', '#ffd4a3', '#ffecd6'],
 };
 
 // ---------- 色相 / 亮度 ----------
@@ -60,35 +93,84 @@ function rampPalette(n, hue, sat, shift) {
 }
 
 // ---------- 取色 ----------
-const nearestIdx = (pal, r, g, b) => {
+const nearestLabIdx = (palLab, L, A, B) => {
   let best = 0, bd = Infinity;
-  for (let i = 0; i < pal.length; i++) {
-    const d = (pal[i][0] - r) ** 2 * 0.3 + (pal[i][1] - g) ** 2 * 0.59 + (pal[i][2] - b) ** 2 * 0.11;
+  for (let i = 0; i < palLab.length; i++) {
+    const d = (palLab[i][0] - L) ** 2 + (palLab[i][1] - A) ** 2 + (palLab[i][2] - B) ** 2;
     if (d < bd) { bd = d; best = i; }
   }
   return best;
 };
 
-function medianCut(pixels, count) {
-  let boxes = [pixels];
-  while (boxes.length < count) {
-    boxes.sort((a, b) => b.length - a.length);
-    const box = boxes.shift();
-    if (!box || box.length < 2) break;
-    const ranges = [0, 1, 2].map(c => { let lo = 255, hi = 0; for (const p of box) { lo = Math.min(lo, p[c]); hi = Math.max(hi, p[c]); } return hi - lo; });
-    const ch = ranges.indexOf(Math.max(...ranges));
-    if (ranges[ch] === 0) break;
-    box.sort((a, b) => a[ch] - b[ch]);
+// 中位切分 + k-means，全部在 OKLab 里做。
+// 切分时按“跨度 × sqrt(像素数)”挑盒子，让大片平色先分到，而不是被零碎噪点带跑。
+function extractPalette(small, count) {
+  const total = small.w * small.h;
+  const step = Math.max(1, Math.floor(total / 24000));
+  const labs = [];
+  for (let i = 0; i < total; i += step) {
+    const j = i * 4;
+    if (small.data[j + 3] < 8) continue;
+    labs.push(rgbToOklab(small.data[j], small.data[j + 1], small.data[j + 2]));
+  }
+  if (!labs.length) return [[0, 0, 0], [255, 255, 255]];
+
+  const k = clamp(Math.round(count), 2, 32);
+  let boxes = [labs];
+  while (boxes.length < k) {
+    let bi = -1, bestScore = 0, axis = 0;
+    for (let i = 0; i < boxes.length; i++) {
+      const box = boxes[i];
+      if (box.length < 2) continue;
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (const p of box) for (let c = 0; c < 3; c++) { if (p[c] < lo[c]) lo[c] = p[c]; if (p[c] > hi[c]) hi[c] = p[c]; }
+      for (let c = 0; c < 3; c++) {
+        const score = (hi[c] - lo[c]) * Math.sqrt(box.length);
+        if (score > bestScore) { bestScore = score; bi = i; axis = c; }
+      }
+    }
+    if (bi < 0 || bestScore < 1e-5) break;
+    const box = boxes[bi].slice().sort((a, b) => a[axis] - b[axis]);
     const mid = box.length >> 1;
-    boxes.push(box.slice(0, mid), box.slice(mid));
+    boxes.splice(bi, 1, box.slice(0, mid), box.slice(mid));
   }
+
+  let centers = boxes.map(box => {
+    let L = 0, A = 0, B = 0;
+    for (const p of box) { L += p[0]; A += p[1]; B += p[2]; }
+    const n = box.length || 1;
+    return [L / n, A / n, B / n];
+  });
+
+  // k-means 精修：只做 8 轮，手机上也不拖。
+  for (let iter = 0; iter < 8; iter++) {
+    const sums = centers.map(() => [0, 0, 0, 0]);
+    for (const p of labs) {
+      let bi = 0, bd = Infinity;
+      for (let c = 0; c < centers.length; c++) {
+        const d = labDist2(p, centers[c]);
+        if (d < bd) { bd = d; bi = c; }
+      }
+      const s = sums[bi]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++;
+    }
+    let changed = false;
+    centers = centers.map((c, i) => {
+      const s = sums[i];
+      if (!s[3]) return c;
+      const next = [s[0] / s[3], s[1] / s[3], s[2] / s[3]];
+      if (labDist2(next, c) > 1e-10) changed = true;
+      return next;
+    });
+    if (!changed) break;
+  }
+
+  centers.sort((a, b) => a[0] - b[0]);
   const out = [];
-  for (const box of boxes) {
-    if (!box.length) continue;
-    const c = [0, 1, 2].map(ch => box.reduce((s, p) => s + p[ch], 0) / box.length);
-    if (!out.some(o => Math.abs(o[0] - c[0]) + Math.abs(o[1] - c[1]) + Math.abs(o[2] - c[2]) < 3)) out.push(c);
+  for (const c of centers) {
+    const rgb = oklabToRgb(c[0], c[1], c[2]);
+    if (!out.some(o => labDist2(rgbToOklab(o[0], o[1], o[2]), c) < 0.0002)) out.push(rgb);
   }
-  return out;
+  return out.length >= 2 ? out : [[0, 0, 0], [255, 255, 255]];
 }
 
 function parseCustomPalette(value) {
@@ -199,16 +281,7 @@ function paletteFor(p, small) {
   }
   const fixed = PALETTES[p.palette];
   if (fixed) return fixed.map(hex);
-  // 自适配：从像素格里取样，长边太大时按步长抽样，手机上也跑得动。
-  const samples = [], total = small.w * small.h;
-  const stride = Math.max(1, Math.floor(total / 48000));
-  for (let i = 0, k = 0; i < total; i++, k++) {
-    if (k % stride) continue;
-    const j = i * 4;
-    if (small.data[j + 3]) samples.push([small.data[j], small.data[j + 1], small.data[j + 2]]);
-  }
-  const pal = medianCut(samples.length ? samples : [[0, 0, 0]], clamp(n, 2, 32));
-  return pal.length ? pal : [[0, 0, 0], [255, 255, 255]];
+  return extractPalette(small, clamp(n, 2, 32));
 }
 
 // ---------- 抖动 ----------
@@ -237,14 +310,27 @@ const KERNELS = {
 
 function quantize(small, pal, p, rng) {
   const { w, h, data: d } = small;
+  const palLab = pal.map(c => rgbToOklab(c[0], c[1], c[2]));
+  const cache = new Map();
+  const pick = (r, g, b) => {
+    r = clamp(Math.round(r), 0, 255); g = clamp(Math.round(g), 0, 255); b = clamp(Math.round(b), 0, 255);
+    const key = (r << 16) | (g << 8) | b;
+    let idx = cache.get(key);
+    if (idx === undefined) {
+      idx = nearestLabIdx(palLab, ...rgbToOklab(r, g, b));
+      cache.set(key, idx);
+    }
+    return idx;
+  };
   const set = (i, c) => { d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; };
+
   if (p.dither === 'bayer2' || p.dither === 'bayer4' || p.dither === 'bayer8') {
     const n = p.dither === 'bayer8' ? 8 : p.dither === 'bayer4' ? 4 : 2;
     const m = bayerMatrix(n), cell = Math.max(1, Math.round(p.bayerSize)), spread = p.spread;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const j = (y * w + x) * 4; if (!d[j + 3]) continue;
       const t = ((m[Math.floor(y / cell) % n][Math.floor(x / cell) % n] + 0.5) / (n * n) - 0.5) * spread;
-      set(j, pal[nearestIdx(pal, d[j] + t, d[j + 1] + t, d[j + 2] + t)]);
+      set(j, pal[pick(d[j] + t, d[j + 1] + t, d[j + 2] + t)]);
     }
     return;
   }
@@ -252,7 +338,7 @@ function quantize(small, pal, p, rng) {
     for (let i = 0; i < d.length; i += 4) {
       if (!d[i + 3]) continue;
       const t = (rng() - 0.5) * p.spread;
-      set(i, pal[nearestIdx(pal, d[i] + t, d[i + 1] + t, d[i + 2] + t)]);
+      set(i, pal[pick(d[i] + t, d[i + 1] + t, d[i + 2] + t)]);
     }
     return;
   }
@@ -268,7 +354,7 @@ function quantize(small, pal, p, rng) {
       for (let s = 0; s < w; s++) {
         const x = ltr ? s : w - 1 - s, j = (y * w + x) * 4;
         if (!d[j + 3]) continue;
-        const c = pal[nearestIdx(pal, buf[j], buf[j + 1], buf[j + 2])];
+        const c = pal[pick(buf[j], buf[j + 1], buf[j + 2])];
         const er = buf[j] - c[0], eg = buf[j + 1] - c[1], eb = buf[j + 2] - c[2];
         set(j, c);
         const dir = ltr ? 1 : -1;
@@ -277,7 +363,7 @@ function quantize(small, pal, p, rng) {
     }
     return;
   }
-  for (let i = 0; i < d.length; i += 4) if (d[i + 3]) set(i, pal[nearestIdx(pal, d[i], d[i + 1], d[i + 2])]);
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3]) set(i, pal[pick(d[i], d[i + 1], d[i + 2])]);
 }
 
 // ---------- 像素描边 / 边缘受光 ----------
@@ -285,6 +371,7 @@ function rimLight(small, pal, strength) {
   if (strength <= 0) return;
   const { w, h, data: d } = small, copy = new Uint8ClampedArray(d);
   const sorted = [...pal].sort((a, b) => lum(a[0], a[1], a[2]) - lum(b[0], b[1], b[2]));
+  const sortedLab = sorted.map(c => rgbToOklab(c[0], c[1], c[2]));
   const opaque = i => copy[i + 3] > 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4;
@@ -292,7 +379,7 @@ function rimLight(small, pal, strength) {
     const top = y > 0 ? i - w * 4 : -1, left = x > 0 ? i - 4 : -1;
     const openTop = top < 0 || !opaque(top), openLeft = left < 0 || !opaque(left);
     if (!openTop && !openLeft) continue;
-    const idx = nearestIdx(sorted, d[i], d[i + 1], d[i + 2]);
+    const idx = nearestLabIdx(sortedLab, ...rgbToOklab(d[i], d[i + 1], d[i + 2]));
     const next = sorted[Math.min(sorted.length - 1, idx + 1)];
     const k = clamp01(strength) * (openTop && openLeft ? 0.9 : 0.55);
     d[i] += (next[0] - d[i]) * k; d[i + 1] += (next[1] - d[i + 1]) * k; d[i + 2] += (next[2] - d[i + 2]) * k;
@@ -350,18 +437,18 @@ export const PIXEL_STYLE = {
     { ...range('alphaCut', '透明阈值', 0.05, 0.95, 0.01, 0.5, { group: 'base' }), show: p => p.hard },
     range('posterize', '色阶压扁', 0, 12, 1, 0, { group: 'base' }),
     // 颜色
-    choice('palette', '调色板', [['auto', '自动取色'], ['gameboy', 'Game Boy'], ['pico8', 'PICO-8'], ['nes', 'NES'], ['c64', 'C64'], ['cga', 'CGA'], ['green', '绿单色'], ['amber', '琥珀'], ['ice', '冰蓝'], ['sepia', '旧照片'], ['mono', '黑白'], ['ramp', '单色渐变'], ['custom', '自定义色表']], 'auto', { group: 'color' }),
+    choice('palette', '调色板', [['auto', '自动取色'], ['ramp', '单色渐变'], ['custom', '自定义色表'], ['sweetie16', 'Sweetie 16'], ['endesga32', 'Endesga 32'], ['resurrect64', 'Resurrect 64'], ['apollo', 'Apollo'], ['nyx8', 'Nyx 8'], ['slso8', 'SLSO 8'], ['gameboy', 'Game Boy'], ['pico8', 'PICO-8'], ['nes', 'NES'], ['c64', 'C64'], ['cga', 'CGA'], ['green', '绿单色'], ['amber', '琥珀'], ['ice', '冰蓝'], ['sepia', '旧照片'], ['mono', '黑白']], 'auto', { group: 'color' }),
     { ...range('colors', '自动色数', 2, 32, 1, 16, { group: 'color' }), show: p => p.palette === 'auto' || p.palette === 'ramp' },
     { ...range('rampHue', '渐变主色相', 0, 360, 1, 210, { group: 'color' }), show: p => p.palette === 'ramp' },
     { ...range('rampSat', '渐变饱和', 0, 1, 0.01, 0.65, { group: 'color' }), show: p => p.palette === 'ramp' },
     { ...range('rampShift', '明暗色相偏移', -60, 60, 1, 24, { group: 'color' }), show: p => p.palette === 'ramp' },
     { ...text('customPalette', '自定义色表', '#0c0b10, #1d2b53, #ff004d, #ffec27, #29adff, #fff1e8', { group: 'color' }), show: p => p.palette === 'custom' },
-    range('contrast', '对比', 0.5, 2.5, 0.01, 1.35, { group: 'color' }),
-    range('saturate', '饱和', 0, 2.5, 0.01, 1.25, { group: 'color' }),
+    range('contrast', '对比', 0.5, 2.5, 0.01, 1.22, { group: 'color' }),
+    range('saturate', '饱和', 0, 2.5, 0.01, 1.18, { group: 'color' }),
     range('brightness', '明度', -0.4, 0.4, 0.01, 0, { group: 'color' }),
     range('gamma', '伽马', 0.5, 2, 0.01, 1, { group: 'color' }),
     // 抖动
-    choice('dither', '抖动', [['bayer2', 'Bayer 2×2'], ['bayer4', 'Bayer 4×4'], ['bayer8', 'Bayer 8×8'], ['floyd', 'Floyd–Steinberg'], ['atkinson', 'Atkinson'], ['sierra', 'Sierra'], ['burkes', 'Burkes'], ['noise', '随机噪点'], ['none', '不抖动']], 'bayer4', { group: 'dither' }),
+    choice('dither', '抖动', [['none', '不抖动（干净像素）'], ['bayer2', 'Bayer 2×2'], ['bayer4', 'Bayer 4×4'], ['bayer8', 'Bayer 8×8'], ['floyd', 'Floyd–Steinberg'], ['atkinson', 'Atkinson'], ['sierra', 'Sierra'], ['burkes', 'Burkes'], ['noise', '随机噪点']], 'none', { group: 'dither' }),
     { ...range('spread', '抖动幅度', 0, 160, 1, 80, { group: 'dither' }), show: p => p.dither !== 'none' && !['floyd', 'atkinson', 'sierra', 'burkes'].includes(p.dither) },
     { ...range('bayerSize', '抖动格子', 1, 4, 1, 1, { group: 'dither' }), show: p => p.dither.startsWith('bayer') },
     { ...toggle('serpentine', '蛇形扫描', true, { group: 'dither' }), show: p => ['floyd', 'atkinson', 'sierra', 'burkes'].includes(p.dither) },
@@ -369,7 +456,7 @@ export const PIXEL_STYLE = {
     toggle('outline', '深色描边', true, { group: 'line' }),
     { ...range('outlineWidth', '描边宽度', 1, 3, 1, 1, { group: 'line' }), show: p => p.outline },
     { ...color('outlineColor', '描边色', '#0a0a0f', { group: 'line' }), show: p => p.outline },
-    { ...range('rim', '边缘受光', 0, 1, 0.01, 0.25, { group: 'line' }), show: p => p.outline },
+    { ...range('rim', '边缘受光', 0, 1, 0.01, 0.18, { group: 'line' }), show: p => p.outline },
     // 背景
     choice('bgMode', '背景', [['transparent', '透明'], ['color', '纯色']], 'transparent', { group: 'bg' }),
     { ...color('bgColor', '背景色', '#0c0b10', { group: 'bg' }), show: p => p.bgMode === 'color' },
@@ -379,15 +466,18 @@ export const PIXEL_STYLE = {
 
 // 预设是参数组，不是另一套代码：切换预设只改滑块，之后仍可继续手调。
 export const PIXEL_PRESETS = [
-  { id: 'gb', name: '游戏男孩', en: 'GAME BOY', swatch: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'], patch: { palette: 'gameboy', colors: 4, block: 8, sampler: 'average', contrast: 1.3, saturate: 1.05, brightness: 0, dither: 'bayer4', spread: 70, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.2, posterize: 0 } },
+  { id: 'clean', name: '干净 16 色', en: 'CLEAN 16', swatch: ['#1a1c2c', '#5d275d', '#ef7d57', '#ffcd75', '#41a6f6', '#f4f4f4'], patch: { palette: 'auto', colors: 16, block: 8, sampler: 'average', contrast: 1.22, saturate: 1.18, brightness: 0, dither: 'none', outline: true, outlineWidth: 1, rim: 0.18, posterize: 0 } },
+  { id: 'sweetie', name: 'Sweetie 16', en: 'SWEETIE 16', swatch: ['#1a1c2c', '#b13e53', '#ef7d57', '#a7f070', '#41a6f6', '#f4f4f4'], patch: { palette: 'sweetie16', colors: 16, block: 6, sampler: 'average', contrast: 1.18, saturate: 1.2, brightness: 0, dither: 'none', outline: true, outlineWidth: 1, rim: 0.2 } },
+  { id: 'gb', name: '游戏男孩', en: 'GAME BOY', swatch: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'], patch: { palette: 'gameboy', colors: 4, block: 8, sampler: 'average', contrast: 1.3, saturate: 1.05, brightness: 0, dither: 'bayer4', spread: 42, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.2, posterize: 0 } },
   { id: 'pico', name: 'PICO-8', en: 'PICO-8', swatch: ['#1d2b53', '#7e2553', '#ff004d', '#ffec27', '#29adff', '#00e436'], patch: { palette: 'pico8', colors: 16, block: 6, sampler: 'average', contrast: 1.22, saturate: 1.28, brightness: 0, dither: 'floyd', serpentine: true, outline: true, outlineWidth: 1, rim: 0.22 } },
   { id: 'nes', name: 'NES 精灵', en: 'NES SPRITE', swatch: ['#000000', '#f83800', '#fca044', '#3cbcfc', '#fcfcfc'], patch: { palette: 'nes', colors: 54, block: 5, sampler: 'dominant', contrast: 1.4, saturate: 1.3, brightness: 0, dither: 'atkinson', serpentine: true, outline: true, outlineWidth: 1, rim: 0.3 } },
-  { id: 'c64', name: 'C64 记忆', en: 'C64 MEMORY', swatch: ['#352879', '#6c5eb5', '#b8c76f', '#9ad284', '#68372b'], patch: { palette: 'c64', colors: 16, block: 10, sampler: 'average', contrast: 1.12, saturate: 0.85, brightness: 0, dither: 'bayer4', spread: 62, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.12 } },
-  { id: 'onebit', name: '1-BIT 黑白', en: '1-BIT', swatch: ['#000000', '#ffffff'], patch: { palette: 'mono', colors: 2, block: 5, sampler: 'average', contrast: 1.75, saturate: 0.2, brightness: 0, dither: 'bayer8', spread: 140, bayerSize: 1, outline: false, outlineWidth: 1, rim: 0, posterize: 0 } },
-  { id: 'amber', name: '琥珀终端', en: 'AMBER CRT', swatch: ['#1a0d00', '#5c2f00', '#b06600', '#ffb340', '#ffe6b0'], patch: { palette: 'amber', colors: 5, block: 5, sampler: 'average', contrast: 1.5, saturate: 0.4, brightness: 0.02, dither: 'bayer4', spread: 92, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.18 } },
-  { id: 'ice', name: '冰蓝终端', en: 'ICE CRT', swatch: ['#050b18', '#1b4f7a', '#4f9fd4', '#a8e4ff', '#f2ffff'], patch: { palette: 'ice', colors: 6, block: 7, sampler: 'average', contrast: 1.35, saturate: 0.8, brightness: 0, dither: 'bayer8', spread: 96, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.35 } },
-  { id: 'modern', name: '现代高彩', en: 'MODERN HI-COLOR', swatch: ['#0b0b10', '#ff5e8a', '#ffd166', '#48d7c4', '#eaf6ff'], patch: { palette: 'auto', colors: 24, block: 4, sampler: 'average', contrast: 1.18, saturate: 1.38, brightness: 0, dither: 'floyd', serpentine: true, outline: false, outlineWidth: 1, rim: 0.3 } },
-  { id: 'dirty', name: '脏像素', en: 'DIRTY PIXEL', swatch: ['#120d0a', '#5a3825', '#a2683f', '#d8a35c', '#f0d9a8'], patch: { palette: 'auto', colors: 8, block: 9, sampler: 'dominant', contrast: 1.6, saturate: 0.95, brightness: -0.03, dither: 'noise', spread: 130, outline: true, outlineWidth: 2, rim: 0.15, posterize: 6 } },
+  { id: 'c64', name: 'C64 记忆', en: 'C64 MEMORY', swatch: ['#352879', '#6c5eb5', '#b8c76f', '#9ad284', '#68372b'], patch: { palette: 'c64', colors: 16, block: 10, sampler: 'average', contrast: 1.12, saturate: 0.85, brightness: 0, dither: 'bayer4', spread: 42, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.12 } },
+  { id: 'onebit', name: '1-BIT 黑白', en: '1-BIT', swatch: ['#000000', '#ffffff'], patch: { palette: 'mono', colors: 2, block: 5, sampler: 'average', contrast: 1.75, saturate: 0.2, brightness: 0, dither: 'bayer8', spread: 105, bayerSize: 1, outline: false, outlineWidth: 1, rim: 0, posterize: 0 } },
+  { id: 'amber', name: '琥珀终端', en: 'AMBER CRT', swatch: ['#1a0d00', '#5c2f00', '#b06600', '#ffb340', '#ffe6b0'], patch: { palette: 'amber', colors: 5, block: 5, sampler: 'average', contrast: 1.5, saturate: 0.4, brightness: 0.02, dither: 'bayer4', spread: 58, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.18 } },
+  { id: 'ice', name: '冰蓝终端', en: 'ICE CRT', swatch: ['#050b18', '#1b4f7a', '#4f9fd4', '#a8e4ff', '#f2ffff'], patch: { palette: 'ice', colors: 6, block: 7, sampler: 'average', contrast: 1.35, saturate: 0.8, brightness: 0, dither: 'bayer8', spread: 64, bayerSize: 1, outline: true, outlineWidth: 1, rim: 0.35 } },
+  { id: 'modern', name: '现代高彩', en: 'MODERN HI-COLOR', swatch: ['#0b0b10', '#ff5e8a', '#ffd166', '#48d7c4', '#eaf6ff'], patch: { palette: 'auto', colors: 24, block: 4, sampler: 'average', contrast: 1.18, saturate: 1.38, brightness: 0, dither: 'none', outline: false, outlineWidth: 1, rim: 0.25 } },
+  { id: 'ramp', name: '单色渐变', en: 'RAMP', swatch: ['#08141e', '#20394f', '#4f8fba', '#a8e4ff'], patch: { palette: 'ramp', colors: 8, block: 6, sampler: 'average', rampHue: 210, rampSat: 0.65, rampShift: 24, contrast: 1.2, saturate: 1.15, brightness: 0, dither: 'none', outline: true, outlineWidth: 1, rim: 0.22 } },
+  { id: 'dirty', name: '脏像素', en: 'DIRTY PIXEL', swatch: ['#120d0a', '#5a3825', '#a2683f', '#d8a35c', '#f0d9a8'], patch: { palette: 'auto', colors: 8, block: 9, sampler: 'dominant', contrast: 1.6, saturate: 0.95, brightness: -0.03, dither: 'noise', spread: 110, outline: true, outlineWidth: 2, rim: 0.15, posterize: 6 } },
 ];
 
 export function defaults() {
@@ -398,6 +488,6 @@ export function defaults() {
 }
 
 export function applyPreset(params, preset) {
-  // 预设是干净起点：染色归零，种子保留，切完还能继续手调。
-  return { ...params, ...preset.patch, tintMix: 0, seed: params.seed };
+  // 预设是完整起点：从默认值重建，避免继承上一个预设的色阶/背景等隐藏参数。
+  return { ...defaults(), ...preset.patch, seed: params.seed };
 }

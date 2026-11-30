@@ -17,10 +17,11 @@ await page.evaluate(() => document.querySelector('#btn-cutout-ok').click());
 await page.waitForFunction(() => !document.querySelector('#view-art').hidden);
 await page.evaluate(() => document.querySelector('#btn-art-add').click());
 await page.waitForFunction(() => !document.querySelector('#view-bench').hidden);
-await page.evaluate(() => document.querySelector('#bench-tabs [data-tab="text"]').click());
-await page.waitForFunction(() => { const el = document.querySelector('#pd-status'); return el && !el.textContent.includes('载入中'); }, { timeout: 30000 });
-const status = await page.$eval('#pd-status', e => e.textContent);
-console.log('status:', status);
+const asset = await page.evaluate(async () => {
+  const r = await fetch('models/isnet/config.json');
+  return { status: r.status, ok: r.ok, type: r.headers.get('content-type') };
+});
+console.log('model config:', asset);
 console.log('bad:', bad.length ? bad.join('\n') : 'none');
 await browser.close();
-process.exit(status.includes('组词义') && !bad.length ? 0 : 1);
+process.exit(asset.ok && !bad.length ? 0 : 1);

@@ -101,3 +101,91 @@ export function fitImage(source, max) {
   ctx.drawImage(source, 0, 0, c.width, c.height);
   return ctx.getImageData(0, 0, c.width, c.height);
 }
+
+// 引导滤波：用原图亮度做 guide，把模型蒙版在发丝/轮廓附近重新贴合。
+// 只改 0.01–0.99 的过渡带，实心区域和全透明区域保持不动。
+export function refineMask(image, mask, strength = 0.6, radius = 4, eps = 0.004) {
+  const { width: w, height: h, data } = image;
+  const n = w * h;
+  if (strength <= 0 || !n) return mask.slice();
+  const I = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const j = i * 4;
+    I[i] = (0.2126 * data[j] + 0.7152 * data[j + 1] + 0.0722 * data[j + 2]) / 255;
+  }
+  const boxMean = src => {
+    const integral = new Float64Array((w + 1) * (h + 1));
+    for (let y = 0; y < h; y++) {
+      let row = 0;
+      for (let x = 0; x < w; x++) {
+        row += src[y * w + x];
+        integral[(y + 1) * (w + 1) + (x + 1)] = integral[y * (w + 1) + (x + 1)] + row;
+      }
+    }
+    const out = new Float32Array(n);
+    for (let y = 0; y < h; y++) {
+      const y0 = Math.max(0, y - radius), y1 = Math.min(h, y + radius + 1);
+      for (let x = 0; x < w; x++) {
+        const x0 = Math.max(0, x - radius), x1 = Math.min(w, x + radius + 1);
+        const sum = integral[y1 * (w + 1) + x1] - integral[y0 * (w + 1) + x1]
+          - integral[y1 * (w + 1) + x0] + integral[y0 * (w + 1) + x0];
+        out[y * w + x] = sum / ((x1 - x0) * (y1 - y0));
+      }
+    }
+    return out;
+  };
+  const meanI = boxMean(I), meanP = boxMean(mask);
+  const IP = new Float32Array(n), II = new Float32Array(n);
+  for (let i = 0; i < n; i++) { IP[i] = I[i] * mask[i]; II[i] = I[i] * I[i]; }
+  const meanIP = boxMean(IP), meanII = boxMean(II);
+  const a = new Float32Array(n), b = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const variance = Math.max(0, meanII[i] - meanI[i] * meanI[i]);
+    a[i] = (meanIP[i] - meanI[i] * meanP[i]) / (variance + eps);
+    b[i] = meanP[i] - a[i] * meanI[i];
+  }
+  const meanA = boxMean(a), meanB = boxMean(b);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const q = Math.min(1, Math.max(0, meanA[i] * I[i] + meanB[i]));
+    out[i] = mask[i] + (q - mask[i]) * strength;
+  }
+  return out;
+}
+
+// 去掉与主体不相连的背景碎块：只保留最大连通域，以及足够大的次连通域。
+// 阈值按最大主体的面积比例算，避免把人手里的小道具一刀切掉。
+export function cleanMask(mask, w, h, minRatio = 0.004, minPixels = 96) {
+  const n = w * h;
+  const stack = new Int32Array(n);
+  const flood = (startIndex, seen, collect) => {
+    let top = 0, size = 0;
+    const pixels = collect ? [] : null;
+    stack[top++] = startIndex; seen[startIndex] = 1;
+    while (top) {
+      const p = stack[--top]; size++;
+      if (pixels) pixels.push(p);
+      const x = p % w, y = (p / w) | 0;
+      if (x > 0 && !seen[p - 1] && mask[p - 1] > 0.5) { seen[p - 1] = 1; stack[top++] = p - 1; }
+      if (x + 1 < w && !seen[p + 1] && mask[p + 1] > 0.5) { seen[p + 1] = 1; stack[top++] = p + 1; }
+      if (y > 0 && !seen[p - w] && mask[p - w] > 0.5) { seen[p - w] = 1; stack[top++] = p - w; }
+      if (y + 1 < h && !seen[p + w] && mask[p + w] > 0.5) { seen[p + w] = 1; stack[top++] = p + w; }
+    }
+    return { size, pixels };
+  };
+  let largest = 0;
+  const seen = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (seen[i] || mask[i] <= 0.5) continue;
+    const { size } = flood(i, seen, false);
+    if (size > largest) largest = size;
+  }
+  const threshold = Math.max(minPixels, largest * minRatio);
+  seen.fill(0);
+  for (let i = 0; i < n; i++) {
+    if (seen[i] || mask[i] <= 0.5) continue;
+    const { size, pixels } = flood(i, seen, true);
+    if (size < threshold) for (const p of pixels) mask[p] = 0;
+  }
+  return mask;
+}

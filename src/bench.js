@@ -20,7 +20,6 @@ export function createBench(canvasEl, project, hooks = {}) {
   canvas.on('selection:updated', e => emitSelect(e.selected?.[0]));
   canvas.on('selection:cleared', () => emitSelect(null));
   canvas.on('object:modified', () => hooks.onChange?.());
-  canvas.on('text:changed', () => hooks.onChange?.());
 
   function fit() {
     // 面板切换时舞台可能被挤到极小，这种瞬间不适配，避免算出离谱的缩放。
@@ -67,33 +66,6 @@ export function createBench(canvasEl, project, hooks = {}) {
     });
   }
 
-  // 一句长诗横排时会比底板还宽：按比例缩到画布内，不裁字。
-  function fitText(t) {
-    const maxW = project.canvas.w * 0.9, maxH = project.canvas.h * 0.82;
-    // getScaledWidth 已经含缩放；旧写法拿未缩放宽度算，反复改字号会把字越缩越小。
-    const k = Math.min(1, maxW / Math.max(1, t.getScaledWidth()), maxH / Math.max(1, t.getScaledHeight()));
-    if (k < 1) t.set({ scaleX: t.scaleX * k, scaleY: t.scaleY * k });
-  }
-
-  function applyTransform(obj, item) {
-    // 新建的规格里可以没有变换字段，统一给默认值，避免 undefined 算成 NaN。
-    obj.set({ left: item.left ?? obj.left, top: item.top ?? obj.top, originX: 'left', originY: 'top', scaleX: item.scaleX ?? 1, scaleY: item.scaleY ?? 1, angle: item.angle ?? 0, flipX: Boolean(item.flipX), opacity: item.opacity ?? 1 });
-    if (item.shadow) obj.shadow = new fabric.Shadow({ color: item.shadow.color, blur: item.shadow.blur, offsetX: item.shadow.offsetX, offsetY: item.shadow.offsetY });
-    else obj.shadow = null;
-  }
-
-  function makeText(item) {
-    const display = item.vertical ? [...item.text].join('\n') : item.text;
-    const t = new fabric.IText(display, {
-      left: item.left, top: item.top, originX: 'left', originY: 'top',
-      fontFamily: item.font, fontSize: item.size, fill: item.color, lineHeight: item.line, charSpacing: item.spacing, textAlign: item.align ?? 'left',
-      strokeWidth: item.strokeW, stroke: item.strokeW > 0 ? item.stroke : '', paintFirst: 'stroke',
-    });
-    t.af = { type: 'text', id: item.id, text: item.text, vertical: item.vertical, font: item.font, size: item.size, color: item.color, line: item.line, spacing: item.spacing, align: item.align ?? 'left', stroke: item.stroke, strokeW: item.strokeW };
-    applyTransform(t, item);
-    return t;
-  }
-
   async function makeImage(material, item = {}) {
     const img = await fabric.FabricImage.fromURL(material.art);
     img.imageSmoothing = false; // 像素素材放大时保持硬边，不进插值
@@ -114,10 +86,10 @@ export function createBench(canvasEl, project, hooks = {}) {
       background = null;
       await setBackground(project.background);
       for (const item of project.items) {
-        let obj = null;
-        if (item.type === 'text') obj = makeText(item);
-        else { const m = project.materials.find(x => x.id === item.materialId); if (m) obj = await makeImage(m, item); }
-        if (obj) canvas.add(obj);
+        if (item.type !== 'image') continue;
+        const material = project.materials.find(x => x.id === item.materialId);
+        if (!material) continue;
+        canvas.add(await makeImage(material, item));
       }
       canvas.requestRenderAll();
     },
@@ -128,16 +100,6 @@ export function createBench(canvasEl, project, hooks = {}) {
       canvas.requestRenderAll();
       hooks.onChange?.();
       return img;
-    },
-    addText(spec) {
-      const t = makeText({ ...spec, id: uid(), left: project.canvas.w * 0.5 - spec.size * 1.5, top: project.canvas.h * 0.12 });
-      fitText(t);
-      t.set({ left: Math.max(project.canvas.w * 0.06, (project.canvas.w - t.width * t.scaleX) / 2) });
-      canvas.add(t);
-      canvas.setActiveObject(t);
-      canvas.requestRenderAll();
-      hooks.onChange?.();
-      return t;
     },
     selected() { return canvas.getActiveObject(); },
     act(name) {
@@ -161,17 +123,6 @@ export function createBench(canvasEl, project, hooks = {}) {
       if (!o) return;
       o.shadow = SHADOWS[name] ? new fabric.Shadow({ ...SHADOWS[name] }) : null;
       canvas.requestRenderAll(); hooks.onChange?.();
-    },
-    applyTextStyle(patch) {
-      const o = canvas.getActiveObject();
-      if (!o || o.af?.type !== 'text') return false;
-      const item = { ...o.af, ...patch, left: o.left, top: o.top, scaleX: o.scaleX, scaleY: o.scaleY, angle: o.angle, flipX: o.flipX, opacity: o.opacity, shadow: o.shadow ? { color: o.shadow.color, blur: o.shadow.blur, offsetX: o.shadow.offsetX, offsetY: o.shadow.offsetY } : null };
-      canvas.remove(o);
-      const t = makeText(item);
-      fitText(t);
-      canvas.add(t); canvas.setActiveObject(t); canvas.requestRenderAll();
-      hooks.onChange?.();
-      return true;
     },
     collect() {
       return canvas.getObjects().filter(o => o.af).map(o => ({

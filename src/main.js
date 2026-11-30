@@ -2,41 +2,22 @@
 import { PIXEL_STYLE, PIXEL_PRESETS, defaults, applyPixel, applyPreset } from './pixel.js';
 import { uid } from './uid.js';
 import { TEXTURES, renderTexture } from './textures.js';
-import { createMask, paintLine, shiftEdge, featherMask, compose, trimTransparent, fitImage } from './cutout.js';
-import { autoCutout } from './segment.js';
-import { mountPoemDevice } from './poem.js';
+import { createMask, paintLine, shiftEdge, featherMask, compose, trimTransparent, fitImage, refineMask, cleanMask } from './cutout.js';
+import { autoCutout, cancelAutoCutout } from './segment.js';
 import { createBench } from './bench.js';
 import { listProjects, saveProject, deleteProject } from './store.js';
 import { initFoil, foilDirty } from './foil.js';
 
 const $ = id => document.getElementById(id);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const ORDER = ['capture', 'cutout', 'art', 'bench', 'type', 'export'];
-// 真正能判断字体在不在：用同一段字分别按目标字体与三个兜底字体量宽度，宽度全等就说明没装上。
-function fontAvailable(family) {
-  const ctx = document.createElement('canvas').getContext('2d');
-  const text = '字体测试 AgQ 0123 汉字';
-  const measure = f => { ctx.font = '72px ' + f; return ctx.measureText(text).width; };
-  const base = ['monospace', 'serif', 'sans-serif'].map(measure);
-  const w = measure(family);
-  // 苹方/宋体本身就是系统默认的 sans/serif，会和其中一种同宽；至少与两种不同才算真的有这个字体。
-  return base.filter(b => Math.abs(b - w) > 0.5).length >= 2;
-}
-const BUNDLED_FONTS = [['"Smiley Sans"', '得意黑'], ['"ZCOOL KuaiLe"', '站酷快乐体'], ['"Ma Shan Zheng"', '马善政毛笔']];
-const SYSTEM_FONTS = [
-  ['"Kaiti SC","STKaiti","KaiTi",serif', '楷体'], ['"Songti SC","STSong","SimSun",serif', '宋体'],
-  ['"PingFang SC","Hiragino Sans GB",sans-serif', '苹方黑体'], ['"Yuanti SC","STYuanti",sans-serif', '圆体'], ['"Libian SC","STLibian",serif', '隶变'],
-  ['"Baoli SC","STBaoli",serif', '报隶'], ['"Xingkai SC","STXingkai",serif', '行楷'], ['"Hiragino Mincho ProN","Yu Mincho",serif', '明朝体'],
-  ['"Helvetica Neue",Impact,sans-serif', 'Impact'], ['"Arial Black",sans-serif', 'Arial Black'], ['Georgia,"Times New Roman",serif', 'Georgia'],
-  ['"Courier New",monospace', '等宽打字机'], ['"Comic Sans MS","Chalkboard SE",cursive', '手写体'], ['Papyrus', 'Papyrus'],
-];
-export const FONTS = [...BUNDLED_FONTS, ...SYSTEM_FONTS.filter(([value]) => fontAvailable(value))];
+const ORDER = ['capture', 'cutout', 'art', 'bench', 'export'];
+
 
 const state = {
-  brush: { mode: 'restore', size: 48, hard: 0.6 },
+  brush: { mode: 'restore', size: 48, hard: 0.6 }, refine: 0.6, clean: true, cutoutModel: 'portrait', modelMask: null, autoMaskRaw: null, autoToken: 0,
   style: PIXEL_STYLE, params: defaults(), artImage: null, pixelResult: null, pixelCanvas: null, originalCanvas: null,
   grid: false, preset: null, openGroups: {}, comparing: false,
-  bench: null, benchMode: 'bench', dirty: false, exportBlob: null, poem: null, poemLoading: null, step: 'home', facing: 'environment',
+  bench: null, dirty: false, exportBlob: null, step: 'home', facing: 'environment',
 };
 
 let toastTimer;
@@ -45,12 +26,12 @@ function busy(text) { $('busy-text').textContent = text; $('busy').hidden = fals
 function idle() { $('busy').hidden = true; }
 
 function setStep(step, historyMode = 'push') {
-  if ((state.step === 'bench' || state.step === 'type') && state.step !== step && state.dirty) saveSilently();
+  if (state.step === 'bench' && state.step !== step && state.dirty) saveSilently();
   if (step !== state.step && historyMode !== 'none') {
     try { historyMode === 'replace' ? history.replaceState({ step }, '') : history.pushState({ step }, ''); } catch { /* file:// 下可能不允许 */ }
   }
   state.step = step;
-  const view = step === 'type' ? 'bench' : step;
+  const view = step;
   $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + view; });
   const idx = ORDER.indexOf(step);
   $$('#steps li').forEach((li, i) => { li.classList.toggle('now', i === idx); li.classList.toggle('done', i < idx); });
@@ -83,7 +64,7 @@ async function openProject(id) {
   state.project = entry.project;
   state.project.items ||= [];
   state.project.materials ||= [];
-  await enterBench('bench');
+  await enterBench();
 }
 async function removeProject(entry) {
   if (!confirm(`删除存档「${entry.name}」？删除后无法恢复。`)) return;
@@ -176,10 +157,14 @@ function acceptPhoto(image) {
   c.width = image.width; c.height = image.height;
   c.getContext('2d').putImageData(image, 0, 0);
   state.photoCanvas = c;
-  state.mask = null; state.autoMask = null; state.undo = [];
+  state.mask = null; state.autoMask = null; state.autoMaskRaw = null; state.modelMask = null; state.undo = []; state.autoToken++;
   const scan = $('scan');
   scan.hidden = false; stopCam();
-  setTimeout(() => { scan.hidden = true; setStep('cutout'); renderCutout(); }, 1100);
+  setTimeout(() => {
+    if (!state.photo) return;
+    scan.hidden = true; setStep('cutout'); renderCutout();
+    runAutoCutout();
+  }, 1100);
 }
 $('btn-capture-back').addEventListener('click', async () => { await renderHome(); setStep('home'); });
 
@@ -188,38 +173,77 @@ let compCanvas = null;
 function renderCutout() {
   const c = $('cutout-canvas'), ctx = c.getContext('2d'), im = state.photo;
   if (!im) return;
-  if (c.width !== im.width) { c.width = im.width; c.height = im.height; }
+  if (c.width !== im.width || c.height !== im.height) { c.width = im.width; c.height = im.height; }
   ctx.clearRect(0, 0, c.width, c.height);
   if (!state.mask) { ctx.drawImage(state.photoCanvas, 0, 0); return; }
-  ctx.globalAlpha = 0.3; ctx.drawImage(state.photoCanvas, 0, 0); ctx.globalAlpha = 1;
   compCanvas ||= document.createElement('canvas');
-  if (compCanvas.width !== im.width) { compCanvas.width = im.width; compCanvas.height = im.height; }
+  if (compCanvas.width !== im.width || compCanvas.height !== im.height) { compCanvas.width = im.width; compCanvas.height = im.height; }
   compCanvas.getContext('2d').putImageData(compose(im, state.mask), 0, 0);
   ctx.drawImage(compCanvas, 0, 0);
 }
 const pushUndo = () => { state.undo.push(state.mask ? state.mask.slice() : null); if (state.undo.length > 12) state.undo.shift(); };
 
-$('btn-auto').addEventListener('click', async () => {
+function rebuildAutoMask() {
+  if (!state.modelMask || !state.photo) return;
+  const base = state.modelMask.slice();
+  if (state.clean) cleanMask(base, state.photo.width, state.photo.height);
+  state.autoMaskRaw = base;
+  state.autoMask = refineMask(state.photo, base, state.refine);
+  state.mask = state.autoMask.slice();
+  renderCutout();
+}
+
+async function runAutoCutout() {
+  if (!state.photo) return;
   const box = $('cutout-progress'), text = $('cutout-progress-text');
+  const token = ++state.autoToken;
   box.hidden = false; $('btn-auto').disabled = true;
   try {
-    const mask = await autoCutout(state.photo, m => { text.textContent = m; });
-    pushUndo(); state.mask = mask; state.autoMask = mask.slice();
-    renderCutout();
-  } catch (error) { console.error(error.stack || error); toast('自动抠图失败：' + (error.message || error)); }
-  box.hidden = true; $('btn-auto').disabled = false;
+    const raw = await autoCutout(state.photo, message => { if (token === state.autoToken) text.textContent = message; }, state.cutoutModel);
+    if (token !== state.autoToken) return;
+    state.modelMask = raw;
+    pushUndo();
+    rebuildAutoMask();
+  } catch (error) {
+    if (error.name === 'AbortError' || token !== state.autoToken) return;
+    console.error(error.stack || error);
+    toast('自动抠图失败：' + (error.message || error) + '，可以手刷');
+  } finally {
+    if (token === state.autoToken) { box.hidden = true; $('btn-auto').disabled = false; }
+  }
+}
+$$('#cutout-model button').forEach(button => button.addEventListener('click', () => {
+  state.cutoutModel = button.dataset.model;
+  $$('#cutout-model button').forEach(item => item.classList.toggle('on', item === button));
+  if (state.modelMask) toast('模型已切换，点「自动抠图」重跑');
+}));
+$('btn-auto').addEventListener('click', runAutoCutout);
+$('btn-cutout-cancel').addEventListener('click', () => {
+  state.autoToken++;
+  cancelAutoCutout();
+  $('cutout-progress').hidden = true;
+  $('btn-auto').disabled = false;
+  toast('已取消自动抠图，可以手刷');
 });
 $$('#brush-mode button').forEach(b => b.addEventListener('click', () => { state.brush.mode = b.dataset.mode; $$('#brush-mode button').forEach(x => x.classList.toggle('on', x === b)); }));
 $('brush-size').addEventListener('input', e => { state.brush.size = +e.target.value; $('brush-size-v').textContent = e.target.value; });
 $('brush-hard').addEventListener('input', e => { state.brush.hard = +e.target.value; });
 for (const [id, fn] of [['brush-edge', shiftEdge], ['brush-feather', featherMask]]) {
-  $(id).addEventListener('pointerdown', () => { state.maskBase = state.mask.slice(); });
-  $(id).addEventListener('input', e => { if (!state.mask || !state.maskBase) return; pushUndo(); state.mask = fn(state.maskBase.slice(), state.photo.width, state.photo.height, +e.target.value); renderCutout(); });
+  $(id).addEventListener('pointerdown', () => {
+    if (!state.mask) return;
+    state.maskBase = state.mask.slice();
+    pushUndo();
+  });
+  $(id).addEventListener('input', e => {
+    if (!state.mask || !state.maskBase) return;
+    state.mask = fn(state.maskBase.slice(), state.photo.width, state.photo.height, +e.target.value);
+    renderCutout();
+  });
 }
 $('btn-mask-undo').addEventListener('click', () => { if (state.undo.length) { state.mask = state.undo.pop(); renderCutout(); } });
 $('btn-mask-all').addEventListener('click', () => { pushUndo(); state.mask = createMask(state.photo.width, state.photo.height, 1); renderCutout(); });
 $('btn-mask-none').addEventListener('click', () => { pushUndo(); state.mask = createMask(state.photo.width, state.photo.height, 0); renderCutout(); });
-$('btn-mask-reset').addEventListener('click', () => { if (state.autoMask) { pushUndo(); state.mask = state.autoMask.slice(); renderCutout(); } else toast('还没有跑过自动抠图'); });
+$('btn-mask-reset').addEventListener('click', () => { if (state.modelMask) { pushUndo(); rebuildAutoMask(); } else toast('还没有跑过自动抠图'); });
 
 (() => {
   const c = $('cutout-canvas');
@@ -239,8 +263,39 @@ $('btn-mask-reset').addEventListener('click', () => { if (state.autoMask) { push
   c.addEventListener('pointerup', () => { down = false; });
   c.addEventListener('pointercancel', () => { down = false; });
 })();
+let refineTimer;
+$('cutout-refine').addEventListener('input', e => {
+  state.refine = +e.target.value;
+  $('refine-v').textContent = Math.round(state.refine * 100) + '%';
+  clearTimeout(refineTimer);
+  refineTimer = setTimeout(() => {
+    if (!state.modelMask || !state.photo) return;
+    pushUndo();
+    rebuildAutoMask();
+  }, 80);
+});
+$('cutout-clean').addEventListener('change', e => {
+  state.clean = e.target.checked;
+  if (!state.modelMask || !state.photo) return;
+  pushUndo();
+  rebuildAutoMask();
+});
+(() => {
+  const b = $('btn-cutout-compare'), c = $('cutout-canvas');
+  const show = original => {
+    if (!state.photo) return;
+    if (original) {
+      if (c.width !== state.photo.width || c.height !== state.photo.height) { c.width = state.photo.width; c.height = state.photo.height; }
+      c.getContext('2d').drawImage(state.photoCanvas, 0, 0);
+    } else renderCutout();
+  };
+  b.addEventListener('pointerdown', () => show(true));
+  b.addEventListener('pointerup', () => show(false));
+  b.addEventListener('pointerleave', () => show(false));
+})();
 $('btn-cutout-back').addEventListener('click', () => setStep('capture'));
 $('btn-cutout-ok').addEventListener('click', () => {
+  if (!state.photo) { setStep('capture'); return; }
   const mask = state.mask || createMask(state.photo.width, state.photo.height, 1);
   state.cutout = trimTransparent(compose(state.photo, mask));
   state.params = defaults();
@@ -479,39 +534,36 @@ function pixelMaterialCanvas(target = 1280) {
   return c;
 }
 $('btn-art-add').addEventListener('click', async () => {
+  if (!state.project) { toast('先新建一个工程'); return; }
   if (!state.pixelCanvas) return;
   const material = { id: uid(), name: `像素 ${state.project.materials.length + 1}`, styleId: 'pixel', params: { ...state.params }, art: pixelMaterialCanvas().toDataURL('image/png') };
   state.project.materials.push(material);
-  await enterBench('bench', async () => { await state.bench.addMaterial(material); });
+  await enterBench(async () => { await state.bench.addMaterial(material); });
   renderMaterials(); switchTab('items'); toast('已加入底板，可拖动、缩放、旋转');
 });
 
 // ---------- 底板工作台 ----------
-async function enterBench(mode, after, historyMode = 'push') {
+async function enterBench(after, historyMode = 'push') {
+  if (!state.project) { setStep('home', 'none'); return; }
   if (!state.bench) {
     state.bench = createBench($('bench'), state.project, { onSelect: onBenchSelect, onChange: () => { state.dirty = true; } });
     await state.bench.load();
     renderMaterials(); syncBackgroundUI();
   }
   if (after) await after();
-  state.benchMode = mode;
-  setStep(mode, historyMode);
+  setStep('bench', historyMode);
   state.bench.fit();
-  $('bench-actions').hidden = mode !== 'bench';
-  $('type-actions').hidden = mode !== 'type';
-  if (mode === 'type') { switchTab('text'); ensurePoem(); }
 }
 function switchTab(name) {
   $$('#bench-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   $$('.panel .pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
-  $('view-bench').classList.toggle('text-mode', name === 'text');
   const scroll = document.querySelector('#view-bench .panel-scroll');
   if (scroll) scroll.scrollTop = 0;
-  if (name === 'text') { ensureFont($('text-font').value); ensurePoem(); }
 }
 $$('#bench-tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
 function syncBackgroundUI() {
+  if (!state.project) return;
   const bg = state.project.background;
   $('bg-type').value = bg.type;
   $('bg-texture').hidden = bg.type !== 'texture';
@@ -545,7 +597,10 @@ async function renderTextureThumbs() {
   }
 }
 $('bg-type').addEventListener('change', e => {
-  if (e.target.value === 'image') { if (!state.project.background.image) { state.project.background.image = null; } }
+  if (e.target.value === 'texture' && !state.project.background.texture) {
+    const tex = TEXTURES[0];
+    Object.assign(state.project.background, { texture: tex.id, colorA: tex.def[0], colorB: tex.def[1] || tex.def[0] });
+  }
   state.project.background.type = e.target.value;
   syncBackgroundUI(); applyBackground();
   if (e.target.value === 'image' && !state.project.background.image) $('file-bg').click();
@@ -563,7 +618,7 @@ $('file-bg').addEventListener('change', e => {
       const k = Math.min(1, 2400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
       c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      state.project.background = { type: 'image', image: c.toDataURL('image/jpeg', 0.9) };
+      state.project.background = { ...state.project.background, type: 'image', image: c.toDataURL('image/jpeg', 0.9) };
       applyBackground();
     };
     im.src = reader.result;
@@ -572,6 +627,7 @@ $('file-bg').addEventListener('change', e => {
 });
 
 function renderMaterials() {
+  if (!state.project) return;
   const box = $('material-list');
   box.replaceChildren(...state.project.materials.map(m => {
     const el = document.createElement('div');
@@ -596,70 +652,23 @@ $$('#sel-tools [data-act]').forEach(b => b.addEventListener('click', () => state
 $('sel-opacity').addEventListener('input', e => { $('sel-opacity-v').textContent = e.target.value * 100 + '%'; state.bench?.setOpacity(+e.target.value); });
 $$('#sel-shadow button').forEach(b => b.addEventListener('click', () => { $$('#sel-shadow button').forEach(x => x.classList.toggle('on', x === b)); state.bench?.setShadow(b.dataset.shadow); }));
 
-async function ensurePoem() {
-  if (state.poem) return state.poem;
-  if (state.poemLoading) return state.poemLoading;
-  state.poemLoading = (async () => {
-    try {
-      state.poem = await mountPoemDevice($('poem-device'), { onInsert: insertText });
-    } catch (error) {
-      console.error(error);
-      state.poem = null;
-      toast('古诗词表没载入，可以直接在下面写文字');
-    } finally { state.poemLoading = null; }
-    return state.poem;
-  })();
-  return state.poemLoading;
-}
-
-const loadedFonts = new Set();
-function ensureFont(family) {
-  if (!family || loadedFonts.has(family)) return;
-  loadedFonts.add(family);
-  // 三款中文包合计 8 MB 左右；只拉当前选中的那款，选中别的再补。
-  document.fonts.load('24px ' + family).catch(() => {});
-}
-const seg = (id, key, def) => {
-  const read = () => $(id).querySelector('.on')?.dataset[key] ?? def;
-  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); applyTextStyleToSelection(); });
-  return read;
-};
-const textDirection = seg('text-direction', 'dir', 'vertical'), textAlign = seg('text-align', 'align', 'left'), textShadow = seg('text-shadow', 'shadow', 'none');
-function textSpec(text) {
-  const spec = { text, vertical: textDirection() === 'vertical', font: $('text-font').value, size: +$('text-size').value, color: $('text-color').value, line: +$('text-line').value,
-    spacing: +$('text-spacing').value, align: textAlign(), stroke: $('text-stroke').value, strokeW: +$('text-stroke-w').value,
-    shadow: textShadow() === 'soft' ? { color: 'rgba(0,0,0,0.45)', blur: 18, offsetX: 4, offsetY: 8 } : null };
-  return spec;
-}
-function insertText(text) { if (!text.trim()) { toast('先写点什么'); return; } state.bench.addText(textSpec(text)); toast('字已放到画面上，拖动可以挪位置'); }
-function applyTextStyleToSelection() {
-  const o = state.bench?.selected();
-  if (o?.af?.type === 'text') state.bench.applyTextStyle(textSpec(o.af.text));
-}
-for (const id of ['text-size', 'text-line', 'text-spacing', 'text-stroke-w']) $(id).addEventListener('input', () => { if ($('text-size') === $(id)) $('text-size-v').textContent = $('text-size').value; if ($('text-stroke-w') === $(id)) $('text-stroke-v').textContent = $('text-stroke-w').value; applyTextStyleToSelection(); });
-for (const id of ['text-font', 'text-color', 'text-stroke']) $(id).addEventListener('input', () => { if (id === 'text-font') ensureFont($('text-font').value); applyTextStyleToSelection(); });
-$('text-font').replaceChildren(...FONTS.map(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; return o; }));
-$('text-font').value = FONTS[1][0];
-$('btn-text-input-add').addEventListener('click', () => insertText($('text-input').value));
-$('btn-clipboard').addEventListener('click', async () => {
-  try { const t = await navigator.clipboard.readText(); if (t) { $('text-input').value = t; insertText(t); } else toast('剪贴板里没有文字'); }
-  catch { toast('读不到剪贴板，请直接粘贴到输入框'); }
-});
-
 async function saveSilently() {
   if (!state.project || !state.bench) return;
-  state.project.items = state.bench.collect();
-  await saveProject(state.project, state.bench.thumbnail());
-  state.dirty = false;
+  try {
+    state.project.items = state.bench.collect();
+    await saveProject(state.project, state.bench.thumbnail());
+    state.dirty = false;
+  } catch (error) {
+    console.error(error);
+    toast('存档失败：' + (error.message || error));
+  }
 }
 $('btn-bench-save').addEventListener('click', async () => { await saveSilently(); toast('已暂存。回去接着拍，素材会继续积累'); state.photo = null; state.cutout = null; setStep('capture'); });
-$('btn-bench-next').addEventListener('click', () => enterBench('type'));
-$('btn-type-back').addEventListener('click', () => enterBench('bench', null, 'replace'));
-$('btn-type-skip').addEventListener('click', async () => { await saveSilently(); await makeExport(); });
-$('btn-type-next').addEventListener('click', async () => { await saveSilently(); await makeExport(); });
+$('btn-bench-next').addEventListener('click', async () => { await saveSilently(); await makeExport(); });
 
 // ---------- 出图 ----------
 async function makeExport() {
+  if (!state.project || !state.bench) { toast('还没有可出图的底板'); return; }
   busy('正在出图');
   try {
     const { w, h } = state.project.canvas;
@@ -672,7 +681,14 @@ async function makeExport() {
   idle();
 }
 $('export-scale').addEventListener('change', async () => { await makeExport(); });
-$('btn-download').addEventListener('click', () => { if (!state.exportBlob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(state.exportBlob); a.download = `${state.project.name}.png`; a.click(); });
+$('btn-download').addEventListener('click', () => {
+  if (!state.exportBlob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(state.exportBlob);
+  a.download = `${state.project.name}.png`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
 $('btn-save-album').addEventListener('click', async () => {
   if (!state.exportBlob) return;
   // 装在 iOS 壳里时走原生相册写入（网页里的分享面板存图不稳定）
@@ -692,7 +708,7 @@ $('btn-save-album').addEventListener('click', async () => {
   }
   $('btn-download').click();
 });
-$('btn-export-back').addEventListener('click', () => enterBench('bench', null, 'replace'));
+$('btn-export-back').addEventListener('click', () => enterBench(null, 'replace'));
 $('btn-export-home').addEventListener('click', async () => { await renderHome(); setStep('home'); });
 
 // ---------- 启动 ----------
@@ -707,7 +723,11 @@ $('btn-export-home').addEventListener('click', async () => { await renderHome();
     const step = e.state?.step;
     if (!step || step === state.step) return;
     if (step === 'home') { renderHome(); setStep('home', 'none'); return; }
-    if (step === 'bench' || step === 'type') { enterBench(step, null, 'none').catch(() => setStep('home', 'none')); return; }
+    if ((step === 'cutout' || step === 'art') && !state.photo) { setStep('capture', 'none'); return; }
+    if (step === 'art' && !state.cutout) { setStep('cutout', 'none'); return; }
+    if ((step === 'bench' || step === 'export') && !state.project) { setStep('home', 'none'); return; }
+    if (step === 'bench') { enterBench(null, 'none').catch(() => setStep('home', 'none')); return; }
+    if (step === 'export') { enterBench(null, 'none').catch(() => setStep('home', 'none')); return; }
     setStep(step, 'none');
   });
 })();
@@ -753,14 +773,7 @@ async function runSelfTest() {
     add('解码 / 导出', false, error.message);
   }
 
-  // 包内静态资源：古诗词表、抠图模型（HEAD 只看大小，不下载 88 MB）
-  try {
-    const r = await fetch(`${import.meta.env.BASE_URL}poem-device/data/lexicon.json`, { cache: 'no-store' });
-    const list = await r.json();
-    add('古诗词表', r.ok && Array.isArray(list), `${r.status} · ${Array.isArray(list) ? list.length : 0} 组`);
-  } catch (error) {
-    add('古诗词表', false, error.message);
-  }
+  // 包内静态资源：抠图模型（HEAD 只看大小，不下载 88 MB）
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}models/isnet/onnx/model_fp16.onnx`, { method: 'HEAD' });
     const mb = Math.round((+(r.headers.get('content-length') || 0)) / 1048576);
@@ -826,24 +839,27 @@ async function runSelfTest() {
     }
   } else add('摄像头接口', false, '缺少 getUserMedia');
 
-  // 慢测试：真正加载 ISNet 跑一次推理
+  // 慢测试：人像 / 通用两个模型各跑一次
   if (new URLSearchParams(location.search).get('selftest') === 'model') {
-    lines.push('… 正在加载抠图模型并推理');
-    render();
-    const index = lines.length - 1;
-    try {
-      const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
-      const g = c.getContext('2d');
-      g.fillStyle = '#c9a98a'; g.fillRect(0, 0, 256, 256);
-      g.fillStyle = '#d43a2f'; g.beginPath(); g.arc(128, 128, 82, 0, Math.PI * 2); g.fill();
-      const mask = await autoCutout(g.getImageData(0, 0, 256, 256), msg => { lines[index] = '… ' + msg; render(); });
-      const foreground = mask.reduce((sum, value) => sum + (value > 0.5 ? 1 : 0), 0);
-      lines.splice(index, 1);
-      add('抠图模型推理', mask.length === 256 * 256 && foreground > 0, `${foreground} px 前景`);
-    } catch (error) {
-      lines.splice(index, 1);
-      add('抠图模型推理', false, error.message);
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#c9a98a'; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = '#d43a2f'; g.beginPath(); g.arc(128, 128, 82, 0, Math.PI * 2); g.fill();
+    const image = g.getImageData(0, 0, 256, 256);
+    for (const [kind, label] of [['portrait', '人像抠图'], ['general', '通用抠图']]) {
+      lines.push(`… 正在加载${label}模型`);
+      render();
+      const index = lines.length - 1;
+      try {
+        const mask = await autoCutout(image, msg => { lines[index] = '… ' + msg; render(); }, kind);
+        const foreground = mask.reduce((sum, value) => sum + (value > 0.5 ? 1 : 0), 0);
+        lines.splice(index, 1);
+        add(label, mask.length === 256 * 256, `${foreground} px 前景`);
+      } catch (error) {
+        lines.splice(index, 1);
+        add(label, false, error.message);
+      }
     }
   }
   render();

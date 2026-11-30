@@ -1,4 +1,4 @@
-// 全流程验证：驱动本机 Chrome 走一遍 拍摄 → 抠图 → 像素装置 → 底板 → 暂存 → 古诗 → 出图。
+// 全流程验证：驱动本机 Chrome 走一遍 拍摄 → 抠图 → 像素装置 → 底板 → 暂存 → 出图。
 // 用法：先 `npm run build && node server.mjs &`，再 `node tests/e2e.mjs`。截图落在 /tmp/artforge-e2e/。
 import puppeteer from 'puppeteer-core';
 import { mkdirSync } from 'node:fs';
@@ -60,7 +60,7 @@ await step('确认素材，进入像素装置', async () => {
   console.log('  ·', stats);
 });
 
-await step('九个像素预设逐个出图', async () => {
+await step('十二个像素预设逐个出图', async () => {
   const total = await page.$$eval('#preset-strip .preset', els => els.length);
   console.log(`  · 共 ${total} 个预设`);
   for (let i = 0; i < total; i++) {
@@ -126,33 +126,14 @@ await step('暂存并继续拍 → 首页出现存档', async () => {
   await shot('08-home-archive');
 });
 
-await step('重新打开存档，产出 → 排版', async () => {
+await step('重新打开存档，出图', async () => {
   await page.click('.project');
   await visible('#view-bench');
   await new Promise(r => setTimeout(r, 1200));
   await page.click('#btn-bench-next');
-  await visible('#type-actions');
-});
-
-await step('古诗装置：白话换字并放到画面', async () => {
-  await page.waitForFunction(() => /组词义对应|未能载入/.test(document.getElementById('pd-status')?.textContent || ''), { timeout: 30000 });
-  await page.type('#pd-input', '今天我很累，只想一个人安静地待着。');
-  await page.click('#pd-run');
-  await visible('#pd-map');
-  await page.click('.pd-token');
-  await visible('#pd-cards');
-  await page.click('.pd-card .pd-choice');
-  await shot('09-poem-device');
-  await page.click('#pd-insert');
-  await new Promise(r => setTimeout(r, 800));
-  await shot('10-type');
-});
-
-await step('出图', async () => {
-  await page.click('#btn-type-next');
   await visible('#view-export');
   await page.waitForFunction(() => { const im = document.getElementById('export-preview'); return im.src.startsWith('blob:') && im.naturalWidth > 0; }, { timeout: 60000 });
-  await shot('11-export');
+  await shot('09-export');
   const size = await page.$eval('#export-preview', im => `${im.naturalWidth}×${im.naturalHeight}`);
   console.log(`  · 出图尺寸 ${size}`);
 });

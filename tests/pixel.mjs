@@ -1,4 +1,4 @@
-// 像素工坊回归：上传 → 直接取整张素材 → 像素装置 → 预设 → 底板 → 文字 → 出图。
+// 像素工坊回归：上传 → 直接取整张素材 → 像素装置 → 预设 → 底板 → 出图。
 // 用法：npm run build && node server.mjs &，再 node tests/pixel.mjs [base]
 import puppeteer from 'puppeteer-core';
 import { mkdirSync } from 'node:fs';
@@ -76,43 +76,14 @@ await step('加入底板', async () => {
   await shot('05-bench');
 });
 
-await step('文字：古诗词表 + 直接写', async () => {
-  await page.click('#bench-tabs [data-tab="text"]');
-  await page.waitForFunction(() => {
-    const el = document.querySelector('#pd-status');
-    return el && !el.textContent.includes('载入中');
-  }, { timeout: 30000 });
-  const status = await page.$eval('#pd-status', el => el.textContent);
-  console.log('  ·', status);
-  await page.type('#pd-input', '夜深了，城市的灯还亮着。');
-  await page.click('#pd-run');
-  await new Promise(r => setTimeout(r, 400));
-  const mapCount = await page.$$eval('#pd-map .pd-token', els => els.length);
-  console.log('  · 词块', mapCount);
-  await shot('06-poem');
-  await page.click('#pd-insert');
-  await new Promise(r => setTimeout(r, 400));
-  const textObjects = await page.evaluate(() => window.artforge.bench.canvas.getObjects().filter(o => o.af?.type === 'text').length);
-  console.log('  · 画面文字对象', textObjects);
-  await page.evaluate(() => { const d = document.querySelector('#text-input').closest('details'); if (d) d.open = true; });
-  await page.$eval('#text-input', el => { el.value = '像素不死'; });
-  await page.click('#btn-text-input-add');
-  await new Promise(r => setTimeout(r, 300));
-  const textObjects2 = await page.evaluate(() => window.artforge.bench.canvas.getObjects().filter(o => o.af?.type === 'text').length);
-  console.log('  · 直接写后文字对象', textObjects2);
-  await shot('07-text');
-});
-
 await step('出图', async () => {
   await page.click('#btn-bench-next');
-  await visible('#type-actions');
-  await page.click('#btn-type-next');
   await visible('#view-export');
   await page.waitForFunction(() => document.getElementById('export-preview').src.startsWith('blob:'));
-  await shot('08-export');
+  await shot('06-export');
 });
 
-await step('手机竖屏：像素与文字布局', async () => {
+await step('手机竖屏：像素与底板布局', async () => {
   const mp = await browser.newPage();
   await mp.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   mp.on('pageerror', e => { errors.push('mobile: ' + String(e)); console.log('  ✗ mobile pageerror', String(e).slice(0, 500)); });
@@ -138,9 +109,9 @@ await step('手机竖屏：像素与文字布局', async () => {
   await mp.waitForFunction(() => !document.querySelector('#view-bench').hidden);
   await new Promise(r => setTimeout(r, 800));
   await mp.screenshot({ path: `${out}/m04-bench.png` });
-  await mp.click('#bench-tabs [data-tab="text"]');
-  await mp.waitForFunction(() => { const el = document.querySelector('#pd-status'); return el && !el.textContent.includes('载入中'); }, { timeout: 30000 });
-  await mp.screenshot({ path: `${out}/m05-text.png` });
+  await mp.click('#btn-bench-next');
+  await mp.waitForFunction(() => !document.querySelector('#view-export').hidden);
+  await mp.screenshot({ path: `${out}/m05-export.png` });
   await mp.close();
 });
 
